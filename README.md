@@ -1,0 +1,85 @@
+# Helium Prism New Tab
+
+![Helium Prism New Tab](docs/assets/helium-prism-readme.png)
+
+**[Download latest release](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)**
+
+A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — combining the **Helium Prism WebGL2 Shimmer**, an interactive **3D dithered Helium logo**, **10,000+ offline `!bangs`**, live search suggestions, quick-access tray, and 5 built-in productivity tools (**Inline Calculator**, **Quick Scratchpad**, **Synced Pomodoro Focus Timer**, **Opt-in Weather**, and **JSON Backup & Restore**).
+
+---
+
+## Showcase
+
+### Clean Default Start Page (Dark + Prism Shimmer + 3D Logo + JetBrains Mono)
+![Default Start Page](assets/showcase-main.png)
+
+### Productivity Widgets (Pomodoro Focus Timer, Inline Calculator, Weather & Scratchpad)
+![Productivity Widgets](assets/showcase-widgets.png)
+
+### Customize Drawer (Widgets, Fonts, Appearance & JSON Backup)
+![Customize Drawer](assets/showcase-customize.png)
+
+---
+
+## Features
+
+### Search, Bangs & Instant Tools
+- **Inline Search Calculator:** Evaluate arithmetic expressions right inside the search dropdown (e.g. `(1920 / 16) * 9`, `2 ^ 10`, `sqrt(144)`, `20% of 450`, or `= 0.1 + 0.2`) and press **Enter** to copy the result to clipboard. Built with a pure recursive-descent parser (zero `eval()`, strict MV3 CSP compliant).
+- **10,000+ Offline `!bangs` & Live Suggestions:** Type `!` to autocomplete bangs locally from the bundled catalog (e.g. `!yt`, `!gh`, `!w`), or type normally for live suggestions. Press `/` or `Ctrl/Cmd+K` to focus search anytime.
+- **Quick-Access Tray & Pinned Sites:** Subtle quick-access tray tucked beneath the search bar plus up to 8 synced pinned shortcuts below the clock.
+
+### Minimal Zero-Clutter Widgets (All Individually Toggleable)
+- **Quick Scratchpad (`Alt+N`):** Slide-over monospace notepad with debounced autosave across open new tabs (`chrome.storage.local`), live word & character counter, **Copy**, and 2-step safe **Clear**.
+- **Synced Focus / Pomodoro Timer:** Compact top-left pill (`25:00`) that expands on click with **Start/Pause**, **Reset**, **Focus/Break** mode switching, customizable durations (`5–90 min` / `1–30 min`), live tab-title countdown (`24:15 · Focus`), cross-tab timestamp sync, and a gentle optional Web Audio chime.
+- **Privacy-First Weather (Off by Default):** Optional inline readout beside the date (`Tuesday, December 8 · 14°C Clear`). Zero network requests until enabled with a manual city; fetches via [Open-Meteo](https://open-meteo.com/) with 30-minute local caching, `°C`/`°F` selector, zero API keys, and zero geolocation.
+- **JSON Backup & Restore:** 1-click **Export JSON** and schema-validated **Import JSON** in **Customize → Backup & restore** covering all preferences, pinned sites, fonts, widgets, and scratchpad notes.
+
+### Appearance & Performance
+- **Helium Prism WebGL2 Shimmer & 3D Dithered Logo:** Ships out of the box with **Dark + Prism Shimmer + 3D Helium Logo + JetBrains Mono** (all customizable: Light/Dark/System, Theme/Shimmer/Solid/Personal Photo backgrounds, custom installed fonts, 37 interface languages).
+- **Zero-FOUC Startup:** Synchronous `bootstrap.js` paints the saved theme, font, wallpaper, and pinned sites before first paint.
+
+---
+
+## Installation (Unpacked)
+
+1. Download the latest ZIP from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** and extract it.
+2. Open `chrome://extensions` (or `helium://extensions`) in your browser.
+3. Enable **Developer mode** (top-right toggle).
+4. Click **Load unpacked** and select the extracted folder (or `dist/` when building from source).
+5. Open a new tab and confirm keeping the new-tab change.
+
+*(For the full default typography, install [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono/releases) on your system, or pick any installed font in **Customize → Fonts**.)*
+
+---
+
+## Building from Source
+
+Requires [Bun](https://bun.sh) 1.4.5+:
+
+```bash
+bun install --frozen-lockfile
+bun run build
+```
+
+Other scripts:
+- `bun run dev` — build, watch `src/`, and preview on `http://127.0.0.1:4173`
+- `bun run lint` — run Oxlint (`--deny-warnings`)
+- `bun test` — run unit & build tests
+- `bun run package` — build and create release ZIP + SHA-256 checksum in `release/`
+
+---
+
+## Helium Prism Suite
+
+Matching extensions built for a cohesive Helium browser setup:
+- **[helium-prism-new-tab](https://github.com/bibitupa-b/helium-prism-new-tab)** — Start page with Prism Shimmer, 3D logo, bangs & productivity widgets
+- **[helium-youtube-prism](https://github.com/bibitupa-b/helium-youtube-prism)** — Zero-blur ASCII-2 / TUI + Prism Shimmer + live distraction toggles for `youtube.com`
+- **[helium-ytmusic-prism](https://github.com/bibitupa-b/helium-ytmusic-prism)** — Zero-blur ASCII-2 / TUI + Prism Shimmer + `ncmpcpp` queue for `music.youtube.com`
+
+---
+
+## License & Credits
+
+- Built upon [exsesx/helium-new-tab](https://github.com/exsesx/helium-new-tab) (MIT License, Copyright © 2026 Oleh Vanin) with 3D logo, suggestions, and quick-access tray inspired by [mlemlabs/custom-helium-start](https://github.com/mlemlabs/custom-helium-start).
+- Bundles the [Helium Prism](https://github.com/imputnet/helium-prism) WebGL Shimmer renderer and shaders (`GPL-3.0-only`) alongside [OGL](https://github.com/oframe/ogl) (`Unlicense`), so the built extension is distributed under **GPL-3.0-only** as a whole (see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+- Unofficial community project, not affiliated with or endorsed by Helium or imput.

@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+
+dist/
+
+release/
+.idea/
+.env
+.env.*
+*.pem
+*.key
+*.crx
+test-results/
+playwright-report/

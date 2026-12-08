@@ -1,0 +1,1378 @@
+:root,
+:root[data-color-ink="dark"]:not([data-wallpaper]) #search-form {
+  --shimmer-base: #f4f7ff;
+  --solid-default: #dbe4ff;
+  --shimmer-band: #acbbff;
+  --text: #292b2b;
+  --secondary: #555858;
+  --muted: #666969;
+  --accent: #3d4fc4;
+  --surface: #fff;
+  --panel: #f3f3f3;
+  --search-bg: #ebebeb;
+  --search-focus-bg: #fff;
+  --search-focus-ring: #4157d2;
+  --toggle-thumb: #fff;
+  /* Off switches keep at least 3:1 contrast against the panel and the tinted rows. */
+  --toggle-off: #767979;
+  --tint: #e6e7e7;
+  --border: #d8dada;
+  --error: #b3261e;
+  /* Flip favicons cached in the other theme's color; see markIconTone. */
+  --light-icon-filter: invert(1) hue-rotate(180deg);
+  --dark-icon-filter: none;
+  font-family: var(--interface-font, system-ui, sans-serif);
+  font-synthesis: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shimmer-base: #151932;
+    --solid-default: #242c48;
+    --shimmer-band: #2d3c7f;
+    --text: #e3e5e5;
+    --secondary: #c3c6c6;
+    --muted: #acb0b0;
+    --accent: #bdc4ff;
+    --surface: #353737;
+    --panel: #242626;
+    --search-bg: #353737;
+    --search-focus-bg: #3b3c3c;
+    --search-focus-ring: #7a95f8;
+    --toggle-thumb: #1e2020;
+    --toggle-off: #8a8e8e;
+    --tint: #303232;
+    --border: #454848;
+    --error: #ffb4ab;
+    --light-icon-filter: none;
+    --dark-icon-filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+:root[data-theme="dark"],
+:root[data-color-ink="light"]:not([data-wallpaper]) #search-form {
+  --shimmer-base: #151932;
+  --solid-default: #242c48;
+  --shimmer-band: #2d3c7f;
+  --text: #e3e5e5;
+  --secondary: #c3c6c6;
+  --muted: #acb0b0;
+  --accent: #bdc4ff;
+  --surface: #353737;
+  --panel: #242626;
+  --search-bg: #353737;
+  --search-focus-bg: #3b3c3c;
+  --search-focus-ring: #7a95f8;
+  --toggle-thumb: #1e2020;
+  --toggle-off: #8a8e8e;
+  --tint: #303232;
+  --border: #454848;
+  --error: #ffb4ab;
+  --light-icon-filter: none;
+  --dark-icon-filter: invert(1) hue-rotate(180deg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  font-size: 14px;
+}
+
+:root:is([data-wallpaper], [data-color-ink]) body {
+  background: transparent;
+}
+
+@media (forced-colors: none) {
+  :root[data-backdrop="shimmer"]:not([data-wallpaper]) {
+    background-color: var(--shimmer-base);
+  }
+
+  :root[data-backdrop="shimmer"]:not([data-wallpaper]) body {
+    isolation: isolate;
+    background: var(--shimmer-base);
+  }
+
+  :root[data-backdrop="shimmer"]:not([data-wallpaper]) body::before {
+    content: "";
+    position: fixed;
+    inset: -6% 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(126deg, transparent 10%, var(--shimmer-band) 51%, transparent 92%) 0
+      0 / clamp(76px, 8vw, 116px) 100% repeat-x;
+    --shimmer-mask: linear-gradient(125deg, #000b 8%, #0005 32%, #000 68%, #0007);
+    -webkit-mask-image: var(--shimmer-mask);
+    mask-image: var(--shimmer-mask);
+  }
+
+  :root[data-backdrop="shimmer"]:not([data-wallpaper])
+    :is(.day-period, #date, .pinned-title, footer, .settings-button) {
+    color: var(--text);
+  }
+}
+
+#shimmer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+:root[data-color-ink="dark"]:not([data-wallpaper]),
+:root[data-photo-ink="dark"] {
+  --page-ink: #000;
+  --page-halo: #ffffffb3;
+}
+
+:root[data-color-ink="light"]:not([data-wallpaper]),
+:root[data-photo-ink="light"] {
+  --page-ink: #fff;
+  --page-halo: #000a;
+}
+
+/* A mostly transparent photo sits on the theme's page color, so it keeps the theme's text. */
+:root[data-wallpaper]:not([data-photo-ink]) {
+  --page-ink: var(--text);
+  --page-halo: transparent;
+}
+
+:root:is([data-wallpaper], [data-color-ink])
+  :is(.helium-logo, .clock-block, .day-period, #date, .pinned-title) {
+  color: var(--page-ink);
+}
+
+:root[data-wallpaper] :is(.clock-block, .pinned-title) {
+  text-shadow:
+    0 1px 3px var(--page-halo),
+    0 0 10px var(--page-halo);
+}
+
+:root[data-wallpaper] .helium-logo {
+  filter: drop-shadow(0 1px 3px var(--page-halo));
+}
+
+:root[data-wallpaper] :is(.settings-button, .keyboard-hint) {
+  background: var(--surface);
+  border-radius: 9px;
+}
+
+:root[data-wallpaper] .keyboard-hint {
+  padding: 5px 8px;
+}
+
+:root[data-color-ink]:not([data-wallpaper]) footer {
+  --muted: var(--page-ink);
+  --accent: var(--page-ink);
+  --bg: var(--page-color);
+  --border: currentColor;
+  --tint: var(--page-ink);
+  --text: var(--page-color);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s,
+    color 0.15s,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button {
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: clamp(48px, 25svh, 300px) 24px 40px;
+  min-width: 0;
+}
+
+.start {
+  width: min(100%, 640px);
+  text-align: center;
+}
+
+.helium-logo {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 28px;
+}
+
+.helium-logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.clock-block {
+  margin-top: 36px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(34px, 8vw, 48px);
+  font-family: var(--clock-font, system-ui, sans-serif);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.15em;
+}
+
+.day-period {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+#date {
+  margin: 7px 0 0;
+  font-family: var(--date-font, system-ui, sans-serif);
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: var(--secondary);
+  min-height: 1.3em;
+}
+
+#search-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  padding-inline: 18px 6px;
+  border: 2px solid transparent;
+  /* Scale Helium’s 8px radius on a 28px omnibox to our 54px search field. */
+  border-radius: 16px;
+  background: var(--search-bg);
+  height: 54px;
+}
+
+#search-form:focus-within {
+  border-color: var(--search-focus-ring);
+  background: var(--search-focus-bg);
+}
+
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  #search-form {
+    padding-inline: 19px 7px;
+    border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  }
+
+  #search-form:focus-within {
+    border-color: var(--search-focus-ring);
+    box-shadow: inset 0 0 0 1px var(--search-focus-ring);
+  }
+
+  :root[data-backdrop="shimmer"]:not([data-wallpaper]) #search-form {
+    background: color-mix(in srgb, var(--search-bg) 82%, var(--shimmer-band));
+  }
+
+  :root[data-backdrop="shimmer"]:not([data-wallpaper]) #search-form:focus-within {
+    background: color-mix(in srgb, var(--search-focus-bg) 82%, var(--shimmer-band));
+  }
+}
+
+.search-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--secondary);
+  width: 20px;
+  height: 20px;
+}
+
+.search-icon > svg {
+  width: 19px;
+  height: 19px;
+  transition: opacity 160ms ease;
+}
+
+.search-icon > svg.is-hidden {
+  opacity: 0;
+}
+
+.search-favicon {
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  /* Soften square icons like app icons do, without cutting much of their corners. */
+  border-radius: 25%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.search-favicon.is-visible {
+  opacity: 1;
+}
+
+@starting-style {
+  .search-favicon.is-visible {
+    opacity: 0;
+  }
+}
+
+.search-favicon.is-light,
+.site-favicon.is-light {
+  filter: var(--light-icon-filter);
+}
+
+.search-favicon.is-dark,
+.site-favicon.is-dark {
+  filter: var(--dark-icon-filter);
+}
+
+/* Like Helium's omnibox keyword mode: the service name, then a divider before the query. */
+.search-service {
+  flex-shrink: 0;
+  max-width: 30%;
+  overflow: hidden;
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 24px;
+  font-family: var(--search-font, var(--interface-font, system-ui));
+  white-space: nowrap;
+  transition: opacity 160ms ease;
+  /* A scroll timeline is active only while the name overflows, so only cut-off names fade. */
+  animation: fade-cut-off-name linear both;
+  animation-timeline: scroll(self inline);
+}
+
+@keyframes fade-cut-off-name {
+  from,
+  to {
+    mask-image: linear-gradient(to right, #000 calc(100% - 2em), transparent);
+  }
+}
+
+@starting-style {
+  .search-service {
+    opacity: 0;
+  }
+}
+
+#search-form:has(.search-service:not([hidden])) .search-icon {
+  color: var(--accent);
+}
+
+/* The divider sits on the input so the name's fade never reaches it. */
+#search-form:has(.search-service:not([hidden])) #search {
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--secondary) 40%, transparent);
+}
+
+#search {
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  outline: none;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-family: var(--search-font, var(--interface-font, system-ui));
+}
+
+#search::placeholder {
+  color: var(--secondary);
+}
+
+.search-submit {
+  background: transparent;
+  color: var(--secondary);
+  border-radius: 9px;
+  height: 40px;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.search-submit:hover {
+  background: var(--border);
+}
+
+/* A slight press confirms the click without moving anything around it. */
+@media (prefers-reduced-motion: no-preference) {
+  .search-submit:active,
+  .settings-button:active,
+  .close-button:active,
+  .pinned-site:active .site-icon {
+    transform: scale(0.97);
+  }
+}
+
+/* One centered row of up to eight sites under the date, last on the page, as far below it as
+   the clock is below search. Narrow windows wrap it into two. */
+.pinned-sites {
+  margin-top: 36px;
+}
+
+/* The row adds about 100px, so start the page half of that higher to keep it balanced. */
+@media (min-height: 421px) {
+  main:has(.pinned-sites:not([hidden])) {
+    padding-top: clamp(48px, calc(25svh - 50px), 250px);
+  }
+}
+
+.pinned-sites ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The icon square reacts to hover, focus, and presses; the label only brightens. */
+.pinned-site {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 76px;
+}
+
+.pinned-site:focus-visible {
+  outline: none;
+}
+
+.pinned-site:focus-visible .site-icon {
+  outline: 2px solid var(--page-ink, var(--accent));
+  outline-offset: 2px;
+}
+
+.pinned-site:hover .site-icon {
+  background: var(--tile-hover-bg);
+}
+
+.pinned-title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 16px;
+  transition: color 0.15s;
+}
+
+.pinned-site:hover .pinned-title,
+.pinned-site:focus-visible .pinned-title {
+  color: var(--text);
+}
+
+/* Letter tiles take their site's pastel; see site-tiles.js. Hover shifts a
+   tile's own surface, darker on light pages and lighter on dark ones, so neither state ever
+   matches the page. */
+.site-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 1;
+  background: var(--tile-bg);
+  color: var(--tile-text);
+  transition:
+    background-color 0.15s,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.site-icon:not(.has-favicon) {
+  --tile-bg: var(--tone);
+  --tile-text: var(--tone-text);
+  --tile-hover-bg: color-mix(in srgb, var(--tone), #000 6%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-icon:not(.has-favicon) {
+    --tile-bg: var(--tone-dark);
+    --tile-text: var(--tone-dark-text);
+    --tile-hover-bg: color-mix(in srgb, var(--tone-dark), #fff 7%);
+  }
+
+  :root:not([data-theme="light"]) .site-icon.has-favicon {
+    --tile-hover-bg: color-mix(in srgb, var(--search-bg), var(--text) 12%);
+  }
+}
+
+:root[data-theme="dark"] .site-icon:not(.has-favicon) {
+  --tile-bg: var(--tone-dark);
+  --tile-text: var(--tone-dark-text);
+  --tile-hover-bg: color-mix(in srgb, var(--tone-dark), #fff 7%);
+}
+
+:root[data-theme="dark"] .site-icon.has-favicon {
+  --tile-hover-bg: color-mix(in srgb, var(--search-bg), var(--text) 12%);
+}
+
+/* Favicons rest on the search field's surface. Its focused surface matches the page in
+   some appearances, so hover derives from the resting one instead. */
+.site-icon.has-favicon {
+  --tile-bg: var(--search-bg);
+  --tile-hover-bg: color-mix(in srgb, var(--search-bg), #000 6%);
+}
+
+.site-favicon {
+  width: 24px;
+  height: 24px;
+  /* Soften square icons like app icons do, as the search field's favicon does. */
+  border-radius: 25%;
+  object-fit: contain;
+  transition: opacity 160ms ease;
+}
+
+@starting-style {
+  .site-favicon {
+    opacity: 0;
+  }
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  gap: 12px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.keyboard-hint {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+kbd {
+  flex-shrink: 0;
+  font-family: var(--mono-font, monospace);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  width: 21px;
+  height: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.settings-button {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.settings-button:hover {
+  background: var(--tint);
+  color: var(--text);
+}
+
+.settings-button circle {
+  fill: var(--bg);
+}
+
+.toast {
+  position: fixed;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 12px;
+  font-size: 12px;
+  text-align: center;
+  max-width: 90%;
+}
+
+/* Screen readers announce only live regions that stay in the page, so hide it visually. */
+.toast:empty,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 400px) {
+  main {
+    padding-inline: 16px;
+  }
+
+  footer {
+    padding: 12px 16px;
+  }
+
+  #search-form {
+    gap: 8px;
+  }
+
+  .pinned-site {
+    width: 64px;
+  }
+
+  .pinned-sites .site-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-height: 420px) {
+  main {
+    padding-block: 24px;
+  }
+
+  .helium-logo {
+    margin-bottom: 18px;
+  }
+
+  .clock-block,
+  .pinned-sites {
+    margin-top: 20px;
+  }
+}
+
+@media (pointer: coarse) {
+  /* Touch screens usually have no keyboard for the "/" shortcut; keep the footer layout. */
+  .keyboard-hint {
+    visibility: hidden;
+  }
+
+  .settings-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Reserve the clock's space until its real text is ready; never paint a placeholder. */
+.clock-block:not([data-ready]) {
+  visibility: hidden;
+}
+
+:root[data-show-clock="false"] h1,
+:root[data-show-date="false"] #date,
+:root[data-show-clock="false"][data-show-date="false"] .clock-block {
+  display: none;
+}
+
+:root[data-show-pinned-sites="false"] .pinned-sites {
+  display: none;
+}
+
+/* Helium Prism's Shimmer settings, read by its renderer from the canvas. */
+#shimmer {
+  --shimmer-alpha: 0.35;
+  --shimmer-grain-alpha: 0.15;
+  --shimmer-grain-luminance: 220;
+  --shimmer-grain-contrast: 34;
+  --shimmer-grain-saturation: 8;
+  --shimmer-intro-alpha: 0.6;
+  --shimmer-speed-up-shine-boost: 0.3;
+  --shimmer-highlight: var(--shimmer-band);
+  --shimmer-start: var(--shimmer-base);
+  image-rendering: pixelated;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #shimmer {
+    --shimmer-alpha: 0.7;
+    --shimmer-grain-luminance: 144;
+    --shimmer-grain-contrast: 64;
+    --shimmer-grain-saturation: 32;
+    --shimmer-intro-alpha: 1;
+    --shimmer-speed-up-shine-boost: 0.15;
+  }
+}
+
+:root[data-theme="dark"] #shimmer {
+  --shimmer-alpha: 0.7;
+  --shimmer-grain-luminance: 144;
+  --shimmer-grain-contrast: 64;
+  --shimmer-grain-saturation: 32;
+  --shimmer-intro-alpha: 1;
+  --shimmer-speed-up-shine-boost: 0.15;
+}
+
+:root[data-backdrop="shimmer"]:not([data-wallpaper]):is([data-shimmer-intro], :has(#shimmer)) body {
+  background: #fbfcff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-backdrop="shimmer"]:not([data-theme="light"], [data-wallpaper]):is(
+      [data-shimmer-intro],
+      :has(#shimmer)
+    )
+    body {
+    background: #0e1123;
+  }
+}
+
+:root[data-theme="dark"][data-backdrop="shimmer"]:not([data-wallpaper]):is(
+    [data-shimmer-intro],
+    :has(#shimmer)
+  )
+  body {
+  background: #0e1123;
+}
+
+:root[data-backdrop="shimmer"]:not([data-wallpaper]):is([data-shimmer-intro], :has(#shimmer))
+  body::before {
+  content: none;
+}
+
+/* --- Ported from custom-helium-start (Repo 1 + Repo 3 integration) --- */
+
+.helium-logo.has-3d-logo {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.helium-logo.has-3d-logo > svg {
+  display: none;
+}
+
+#app-3d {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  transition:
+    transform 0.45s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    filter 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, filter, opacity;
+}
+
+#app-3d.focused {
+  transform: scale(1.14);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent))
+    drop-shadow(0 0 24px color-mix(in srgb, var(--accent) 22%, transparent));
+}
+
+#app-3d.active {
+  transform: scale(0.95);
+}
+
+#app-3d.searching {
+  opacity: 0.45;
+  transform: scale(0.86) translateY(-4px);
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+#search-form {
+  position: relative;
+  z-index: 20;
+}
+
+.suggestions-dropdown {
+  position: absolute;
+  top: calc(54px + 8px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.985);
+  transition:
+    opacity 0.14s cubic-bezier(0.2, 0, 0, 1),
+    visibility 0.14s cubic-bezier(0.2, 0, 0, 1),
+    transform 0.14s cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+
+.suggestions-dropdown.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    padding-left 0.12s ease;
+}
+
+.suggestion-item:hover,
+.suggestion-item.selected {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  padding-left: 18px;
+}
+
+.suggestion-search-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.suggestion-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestion-bang-trigger {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--mono-font, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.suggestion-bang-name {
+  color: var(--secondary);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-tray {
+  width: 92%;
+  margin: -6px auto 0;
+  padding-top: 6px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  overflow: hidden;
+  border-radius: 0 0 18px 18px;
+  background: color-mix(in srgb, var(--search-bg) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-top: none;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-wrapper:focus-within .tab-tray {
+  transform: translateY(8px);
+  opacity: 0.22;
+  filter: blur(5px);
+}
+
+.search-wrapper.has-suggestions .tab-tray,
+.search-wrapper.is-searching .tab-tray {
+  pointer-events: none;
+  opacity: 0.08;
+}
+
+.tab-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 12px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.12s ease;
+}
+
+.tab-link + .tab-link {
+  border-left: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.tab-link:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.tab-link:active {
+  transform: scale(0.97);
+}
+
+.tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.tab-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tab-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-show-tab-tray="false"] .tab-tray {
+  display: none;
+}
+
+/* --- Helium Prism New Tab: Inline Calculator, Weather, Pomodoro & Scratchpad --- */
+
+.suggestion-calc {
+  justify-content: space-between;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.suggestion-calc-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-family: var(--mono-font, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.suggestion-calc-value {
+  font-family: var(--mono-font, monospace);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.suggestion-calc-hint {
+  font-family: var(--mono-font, monospace);
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.date-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.weather-inline {
+  font-family: var(--date-font, var(--interface-font));
+  font-size: 14px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-inline::before {
+  content: "·";
+  margin-right: 8px;
+  opacity: 0.6;
+}
+
+:root[data-show-date="false"] .weather-inline::before {
+  content: none;
+  margin-right: 0;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scratchpad-button.has-note::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+:root[data-show-scratchpad="false"] .scratchpad-button,
+:root[data-show-scratchpad="false"] .scratchpad-drawer,
+:root[data-show-pomodoro="false"] .pomodoro-widget {
+  display: none !important;
+}
+
+/* Top-left compact Focus / Pomodoro pill */
+.pomodoro-widget {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pomodoro-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--secondary);
+  font-family: var(--mono-font, monospace);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  opacity: 0.72;
+  transition:
+    opacity 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.pomodoro-pill svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.pomodoro-pill:hover,
+.pomodoro-widget[data-status="running"] .pomodoro-pill,
+.pomodoro-widget[data-status="paused"] .pomodoro-pill {
+  opacity: 1;
+  color: var(--text);
+}
+
+.pomodoro-widget[data-status="running"] .pomodoro-pill {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}
+
+.pomodoro-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  min-width: 190px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+.pomodoro-panel[hidden] {
+  display: none;
+}
+
+.pomodoro-actions,
+.pomodoro-meta {
+  display: flex;
+  gap: 6px;
+}
+
+.pomodoro-btn,
+.pomodoro-chip {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
+  font-family: var(--interface-font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.pomodoro-btn:hover,
+.pomodoro-chip:hover {
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.pomodoro-btn-primary {
+  background: var(--accent);
+  color: #0b0e1f;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.pomodoro-btn-primary:hover {
+  filter: brightness(1.08);
+  background: var(--accent);
+}
+
+.pomodoro-chip {
+  font-size: 11px;
+  color: var(--secondary);
+}
+
+/* Slide-over Scratchpad Drawer */
+.scratchpad-drawer {
+  position: fixed;
+  right: 20px;
+  bottom: 66px;
+  z-index: 60;
+  width: min(332px, calc(100vw - 40px));
+  height: min(370px, calc(100vh - 120px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+}
+
+.scratchpad-drawer[hidden] {
+  display: none;
+}
+
+.scratchpad-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.scratchpad-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scratchpad-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.scratchpad-kbd {
+  font-family: var(--mono-font, monospace);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  color: var(--muted);
+}
+
+.scratchpad-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--secondary);
+  cursor: pointer;
+}
+
+.scratchpad-icon-btn:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  color: var(--text);
+}
+
+.scratchpad-icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.scratchpad-textarea {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  padding: 14px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono-font, monospace);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.scratchpad-textarea::placeholder {
+  color: var(--muted);
+}
+
+.scratchpad-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.scratchpad-stats {
+  font-family: var(--mono-font, monospace);
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.scratchpad-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.scratchpad-action {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--secondary);
+  font-family: var(--interface-font);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.scratchpad-action:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.scratchpad-action.is-danger {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fca5a5;
+}

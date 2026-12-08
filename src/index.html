@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Paint the canvas before external assets load, using the saved appearance below. -->
+    <style>
+      :root {
+        color-scheme: light;
+        --dark-bg: #272929;
+        --bg: #fff;
+        background: var(--bg);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: var(--dark-bg);
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: var(--dark-bg);
+      }
+
+      :root[data-background="blend"] {
+        --dark-bg: #1e2020;
+      }
+
+      :root[data-color-ink] {
+        background-color: var(--page-color);
+      }
+
+      :root[data-wallpaper] {
+        background-color: var(--bg);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <title data-i18n="newTab">New Tab</title>
+
+    <!-- The build embeds these tiny assets so favicon selection needs no file request or script. -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon-light.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="32x32"
+      href="assets/favicon-dark.svg"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <script src="bootstrap.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="assets/app.js"></script>
+  </head>
+
+  <body>
+    <div id="pomodoro-widget" class="pomodoro-widget" data-status="idle" data-mode="focus">
+      <button
+        id="pomodoro-pill"
+        class="pomodoro-pill"
+        type="button"
+        aria-expanded="false"
+        aria-controls="pomodoro-panel"
+        aria-label="Focus timer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="13" r="7.5" />
+          <path d="M12 9.5v4l2.5 1.5M9.5 3h5" stroke-linecap="round" />
+        </svg>
+        <span id="pomodoro-time" class="pomodoro-time">25:00</span>
+      </button>
+      <div id="pomodoro-panel" class="pomodoro-panel" hidden>
+        <div class="pomodoro-actions">
+          <button id="pomodoro-start" class="pomodoro-btn pomodoro-btn-primary" type="button">
+            Start
+          </button>
+          <button id="pomodoro-reset" class="pomodoro-btn" type="button">Reset</button>
+        </div>
+        <div class="pomodoro-meta">
+          <button id="pomodoro-mode" class="pomodoro-chip" type="button">Focus</button>
+          <button id="pomodoro-sound" class="pomodoro-chip" type="button" aria-pressed="true">
+            Chime: On
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="start" aria-label="New tab" data-i18n-label="newTab">
+        <div class="helium-logo" role="img" aria-label="Helium">
+          <svg viewBox="0 0 256 256" aria-hidden="true">
+            <path
+              id="helium-mark"
+              d="M152.62 237.85L128 256L103.38 237.85L114.568 151.248L45.05 204.22L17 192L20.425 161.635L101.128 128L20.425 94.365L17 64L45.05 51.78L114.568 104.752L103.38 18.15L128 0L152.62 18.15L141.432 104.752L210.95 51.78L239 64L235.575 94.365L154.872 128L235.575 161.635L239 192L210.95 204.22L141.432 151.248L152.62 237.85Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+
+        <div class="search-wrapper">
+          <form id="search-form" role="search" autocomplete="off">
+            <span id="search-icon" class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 4.5 4.5" />
+              </svg>
+            </span>
+            <span id="search-service" class="search-service" hidden></span>
+            <input
+              id="search"
+              type="text"
+              role="combobox"
+              aria-label="Search or type a URL"
+              aria-describedby="search-service"
+              aria-autocomplete="list"
+              aria-controls="suggestions-list"
+              aria-expanded="false"
+              data-i18n-label="searchPlaceholder"
+              placeholder="Search or type a URL"
+              data-i18n-placeholder="searchPlaceholder"
+              spellcheck="false"
+              autocapitalize="off"
+              enterkeyhint="search"
+            />
+            <button class="search-submit" type="submit" aria-label="Search" data-i18n-label="search">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </button>
+          </form>
+          <ul
+            id="suggestions-list"
+            class="suggestions-dropdown"
+            role="listbox"
+            aria-label="Search suggestions"
+          ></ul>
+          <nav id="tab-tray" class="tab-tray" aria-label="Quick links"></nav>
+        </div>
+
+        <div class="clock-block" id="clock-block">
+          <h1>
+            <span class="visually-hidden" data-i18n="currentTime">Current time</span>
+            <time id="clock" dir="auto"></time>
+          </h1>
+          <div class="date-row">
+            <p id="date" dir="auto"></p>
+            <span id="weather-inline" class="weather-inline" hidden></span>
+          </div>
+        </div>
+
+        <!-- bootstrap.js fills this before the first paint when sites are pinned. -->
+        <nav
+          id="pinned-sites"
+          class="pinned-sites"
+          aria-label="Pinned sites"
+          data-i18n-label="pinnedSites"
+          hidden
+        ></nav>
+      </section>
+    </main>
+
+    <footer>
+      <span class="keyboard-hint">
+        <kbd>/</kbd>
+        <span data-i18n="toSearch">to search</span>
+      </span>
+      <div class="footer-actions">
+        <button
+          class="settings-button scratchpad-button"
+          id="open-scratchpad"
+          type="button"
+          aria-expanded="false"
+          aria-controls="scratchpad-drawer"
+          aria-label="Scratchpad (Alt+N)"
+          title="Scratchpad (Alt+N)"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M5 4h11l3 3v13H5z" />
+            <path d="M8.5 10.5h7M8.5 14h5" stroke-linecap="round" />
+          </svg>
+          <span>Notes</span>
+        </button>
+        <button
+          class="settings-button"
+          id="open-settings"
+          aria-label="Customize new tab"
+          data-i18n-label="customize"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 17h16" />
+            <circle cx="9" cy="7" r="3" />
+            <circle cx="15" cy="17" r="3" />
+          </svg>
+          <span data-i18n="customize">Customize</span>
+        </button>
+      </div>
+    </footer>
+
+    <aside id="scratchpad-drawer" class="scratchpad-drawer" aria-label="Scratchpad" hidden>
+      <div class="scratchpad-header">
+        <div class="scratchpad-title-wrap">
+          <h2 class="scratchpad-title">Scratchpad</h2>
+          <kbd class="scratchpad-kbd">Alt+N</kbd>
+        </div>
+        <button id="scratchpad-close" class="scratchpad-icon-btn" type="button" aria-label="Close scratchpad">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <textarea
+        id="scratchpad-input"
+        class="scratchpad-textarea"
+        placeholder="Jot down quick notes, links, or tasks… Saved locally across new tabs."
+        spellcheck="false"
+      ></textarea>
+      <div class="scratchpad-footer">
+        <span id="scratchpad-stats" class="scratchpad-stats">0 words · 0 chars</span>
+        <div class="scratchpad-controls">
+          <button id="scratchpad-copy" class="scratchpad-action" type="button">Copy</button>
+          <button id="scratchpad-clear" class="scratchpad-action" type="button">Clear</button>
+        </div>
+      </div>
+    </aside>
+
+    <p id="status" class="toast" role="status"></p>
+  </body>
+</html>

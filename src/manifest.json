@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Helium Prism New Tab",
+  "minimum_chrome_version": "117",
+  "description": "Helium Prism New Tab: 3D dithered logo, WebGL2 Shimmer, live suggestions, inline calculator, 10,000+ offline bangs, quick scratchpad, focus timer, opt-in weather & JSON backup.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": ["search", "storage"],
+  "optional_permissions": ["favicon"],
+  "host_permissions": ["https://suggestqueries.google.com/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  },
+  "icons": {
+    "16": "assets/extension-icon-16.png",
+    "32": "assets/extension-icon-32.png",
+    "48": "assets/extension-icon-48.png",
+    "96": "assets/extension-icon-96.png",
+    "128": "assets/extension-icon-128.png",
+    "256": "assets/extension-icon-256.png"
+  }
+}

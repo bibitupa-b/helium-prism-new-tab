@@ -1,6 +1,8 @@
 dialog {
   --group-inset: 16px;
   --control-height: 36px;
+  --tint: color-mix(in srgb, var(--shimmer-base, #151932) 52%, color-mix(in srgb, var(--accent) 12%, transparent));
+  --border: color-mix(in srgb, var(--accent) 22%, color-mix(in srgb, var(--text) 14%, transparent));
   position: fixed;
   inset: 12px 12px 12px auto;
   margin: 0;
@@ -11,12 +13,17 @@ dialog {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 24px;
-  background: var(--panel);
+  background: color-mix(in srgb, var(--shimmer-base, var(--panel)) 72%, transparent);
+  backdrop-filter: blur(30px) saturate(140%);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
   outline: none;
   border-radius: 18px;
-  box-shadow: -12px 0 60px #0002;
+  box-shadow:
+    -12px 0 60px rgba(0, 0, 0, 0.36),
+    0 0 36px color-mix(in srgb, var(--accent) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
   transform: translateX(100%);
   opacity: 0;
   transition:
@@ -35,7 +42,9 @@ dialog[open] {
 }
 
 dialog::backdrop {
-  background: #00000030;
+  background: rgba(8, 10, 24, 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   opacity: 0;
   transition:
     opacity 220ms ease,
@@ -132,8 +141,8 @@ h2 {
 
 .settings-group:not(.appearance-group) {
   padding-inline: var(--group-inset);
-  background: color-mix(in srgb, var(--panel), var(--surface) 45%);
-  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--shimmer-base, var(--panel)) 42%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
   border-radius: 14px;
 }
 

@@ -114,7 +114,7 @@ body {
   }
 
   :root[data-backdrop="shimmer"]:not([data-wallpaper])
-    :is(.day-period, #date, .pinned-title, footer, .settings-button) {
+    :is(.day-period, #date, .weather-inline, .pinned-title, footer, .settings-button) {
     color: var(--text);
   }
 }
@@ -147,7 +147,7 @@ body {
 }
 
 :root:is([data-wallpaper], [data-color-ink])
-  :is(.helium-logo, .clock-block, .day-period, #date, .pinned-title) {
+  :is(.helium-logo, .clock-block, .day-period, #date, .weather-inline, .pinned-title) {
   color: var(--page-ink);
 }
 
@@ -277,12 +277,13 @@ h1 {
 }
 
 #date {
-  margin: 7px 0 0;
+  margin: 0;
   font-family: var(--date-font, system-ui, sans-serif);
   font-size: 15px;
+  line-height: 1.35;
   letter-spacing: 0.01em;
   color: var(--secondary);
-  min-height: 1.3em;
+  min-height: 1.35em;
 }
 
 #search-form {
@@ -306,20 +307,39 @@ h1 {
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
   #search-form {
     padding-inline: 19px 7px;
-    border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+    background: color-mix(in srgb, var(--search-bg) 56%, transparent);
+    backdrop-filter: blur(22px) saturate(130%);
+    -webkit-backdrop-filter: blur(22px) saturate(130%);
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.2),
+      0 0 18px color-mix(in srgb, var(--accent) 10%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
+  }
+
+  #search-form:hover {
+    border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    box-shadow:
+      0 10px 32px rgba(0, 0, 0, 0.24),
+      0 0 24px color-mix(in srgb, var(--accent) 20%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent);
   }
 
   #search-form:focus-within {
     border-color: var(--search-focus-ring);
-    box-shadow: inset 0 0 0 1px var(--search-focus-ring);
+    background: color-mix(in srgb, var(--search-focus-bg) 68%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--search-focus-ring),
+      0 0 24px color-mix(in srgb, var(--search-focus-ring) 42%, transparent),
+      0 12px 36px rgba(0, 0, 0, 0.28);
   }
 
   :root[data-backdrop="shimmer"]:not([data-wallpaper]) #search-form {
-    background: color-mix(in srgb, var(--search-bg) 82%, var(--shimmer-band));
+    background: color-mix(in srgb, var(--shimmer-base) 54%, color-mix(in srgb, var(--shimmer-band) 26%, transparent));
   }
 
   :root[data-backdrop="shimmer"]:not([data-wallpaper]) #search-form:focus-within {
-    background: color-mix(in srgb, var(--search-focus-bg) 82%, var(--shimmer-band));
+    background: color-mix(in srgb, var(--shimmer-base) 68%, color-mix(in srgb, var(--shimmer-band) 32%, transparent));
   }
 }
 
@@ -1083,28 +1103,184 @@ kbd {
 
 .date-row {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0;
+  margin-top: 8px;
 }
 
 .weather-inline {
-  font-family: var(--date-font, var(--interface-font));
-  font-size: 14px;
+  font-family: var(--date-font, system-ui, sans-serif);
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
   color: var(--secondary);
   font-variant-numeric: tabular-nums;
 }
 
 .weather-inline::before {
   content: "·";
-  margin-right: 8px;
-  opacity: 0.6;
+  margin-inline: 9px;
+  opacity: 0.55;
 }
 
 :root[data-show-date="false"] .weather-inline::before {
   content: none;
-  margin-right: 0;
+  margin-inline: 0;
+}
+
+/* Unified Helium Prism Frosted Glass + Soft Indigo Glow across all surfaces */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .clock-block h1 {
+    text-shadow:
+      0 0 28px color-mix(in srgb, var(--accent) 26%, transparent),
+      0 2px 14px rgba(0, 0, 0, 0.24);
+  }
+
+  .date-row {
+    text-shadow:
+      0 0 18px color-mix(in srgb, var(--accent) 20%, transparent),
+      0 1px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .tab-tray {
+    background: color-mix(in srgb, var(--shimmer-base) 44%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 20%, color-mix(in srgb, var(--text) 12%, transparent));
+    backdrop-filter: blur(22px) saturate(130%);
+    -webkit-backdrop-filter: blur(22px) saturate(130%);
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.18),
+      0 0 20px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .suggestions-dropdown {
+    background: color-mix(in srgb, var(--shimmer-base) 72%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 32%, color-mix(in srgb, var(--text) 14%, transparent));
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    box-shadow:
+      0 16px 44px rgba(0, 0, 0, 0.3),
+      0 0 28px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+
+  .pinned-sites .site-icon.has-favicon {
+    background: color-mix(in srgb, var(--shimmer-base) 52%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.2),
+      0 0 16px color-mix(in srgb, var(--accent) 10%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.2s ease,
+      transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .pinned-sites .site-icon:not(.has-favicon) {
+    border: 1px solid color-mix(in srgb, #fff 12%, transparent);
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.18),
+      0 0 14px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .pinned-site:hover .site-icon {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow:
+      0 8px 26px rgba(0, 0, 0, 0.26),
+      0 0 22px color-mix(in srgb, var(--accent) 34%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent);
+    transform: translateY(-2px);
+  }
+
+  .pinned-sites {
+    transition:
+      opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+      filter 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .start:has(.search-wrapper.has-suggestions) .pinned-sites,
+  .start:has(.search-wrapper.is-searching) .pinned-sites {
+    opacity: 0.35;
+    filter: blur(3px);
+  }
+
+  .settings-button {
+    border: 1px solid transparent;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .settings-button:hover {
+    background: color-mix(in srgb, var(--shimmer-base) 56%, color-mix(in srgb, var(--accent) 14%, transparent));
+    border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.2),
+      0 0 18px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  kbd {
+    background: color-mix(in srgb, var(--shimmer-base) 56%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 28%, color-mix(in srgb, var(--text) 16%, transparent));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .pomodoro-pill {
+    background: color-mix(in srgb, var(--shimmer-base) 54%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 24%, color-mix(in srgb, var(--text) 12%, transparent));
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    box-shadow:
+      0 6px 22px rgba(0, 0, 0, 0.18),
+      0 0 16px color-mix(in srgb, var(--accent) 12%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
+  }
+
+  .pomodoro-pill:hover,
+  .pomodoro-widget[data-status="running"] .pomodoro-pill {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow:
+      0 8px 26px rgba(0, 0, 0, 0.24),
+      0 0 24px color-mix(in srgb, var(--accent) 34%, transparent);
+  }
+
+  .pomodoro-panel {
+    background: color-mix(in srgb, var(--shimmer-base) 68%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 32%, color-mix(in srgb, var(--text) 14%, transparent));
+    backdrop-filter: blur(26px) saturate(140%);
+    -webkit-backdrop-filter: blur(26px) saturate(140%);
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.28),
+      0 0 26px color-mix(in srgb, var(--accent) 18%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
+  }
+
+  .scratchpad-drawer {
+    background: color-mix(in srgb, var(--shimmer-base) 68%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 34%, color-mix(in srgb, var(--text) 14%, transparent));
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    box-shadow:
+      0 20px 56px rgba(0, 0, 0, 0.34),
+      0 0 32px color-mix(in srgb, var(--accent) 20%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 12%, transparent);
+  }
+
+  .toast {
+    background: color-mix(in srgb, var(--shimmer-base) 80%, transparent);
+    color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.28),
+      0 0 24px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
 }
 
 .footer-actions {
@@ -1145,20 +1321,25 @@ kbd {
   gap: 8px;
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, color-mix(in srgb, var(--text) 14%, transparent));
+  background: color-mix(in srgb, var(--shimmer-base, var(--surface)) 54%, transparent);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.2),
+    0 0 18px color-mix(in srgb, var(--accent) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
   color: var(--secondary);
   font-family: var(--mono-font, monospace);
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  opacity: 0.72;
+  opacity: 0.78;
   transition:
     opacity 0.16s ease,
     border-color 0.16s ease,
+    box-shadow 0.18s ease,
     color 0.16s ease,
     background-color 0.16s ease;
 }
@@ -1188,11 +1369,14 @@ kbd {
   padding: 10px;
   min-width: 190px;
   border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, color-mix(in srgb, var(--text) 14%, transparent));
+  background: color-mix(in srgb, var(--shimmer-base, var(--surface)) 66%, transparent);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.3),
+    0 0 26px color-mix(in srgb, var(--accent) 20%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
 }
 
 .pomodoro-panel[hidden] {
@@ -1253,11 +1437,14 @@ kbd {
   display: flex;
   flex-direction: column;
   border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.34);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, color-mix(in srgb, var(--text) 14%, transparent));
+  background: color-mix(in srgb, var(--shimmer-base, var(--surface)) 66%, transparent);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, 0.36),
+    0 0 34px color-mix(in srgb, var(--accent) 22%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 12%, transparent);
   overflow: hidden;
 }
 

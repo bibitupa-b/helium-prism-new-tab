@@ -98,6 +98,7 @@ test("pinned sites are off unless turned on", () => {
 test("keeps a valid dark background style", () => {
   expect(readPreferences(null).background).toBe("helium");
   expect(readPreferences({ background: "blend" }).background).toBe("blend");
+  expect(readPreferences({ background: "oled" }).background).toBe("oled");
   expect(readPreferences({ background: "separate" }).background).toBe("helium");
 });
 
@@ -106,4 +107,82 @@ test("accepts only a six-digit page color", () => {
   expect(readPreferences({ pageColor: "#DDEEFF" }).pageColor).toBe("#ddeeff");
   expect(readPreferences({ backdrop: "shimmer" }).backdrop).toBe("shimmer");
   expect(readPreferences({ pageColor: "transparent" }).pageColor).toBe("");
+});
+
+test("validates layout, clock position, search bar, and quick-access tray preferences", () => {
+  const defaults = readPreferences(null);
+
+  expect(defaults.clockPosition).toBe("below");
+  expect(defaults.showSearchBar).toBe(true);
+  expect(defaults.tabTrayMode).toBe("auto");
+  expect(defaults.layoutOffsetX).toBe(0);
+  expect(defaults.layoutOffsetY).toBe(0);
+
+  const custom = readPreferences({
+    clockPosition: "above",
+    showSearchBar: false,
+    tabTrayMode: "pinned",
+    layoutOffsetX: -25,
+    layoutOffsetY: 18,
+  });
+
+  expect(custom.clockPosition).toBe("above");
+  expect(custom.showSearchBar).toBe(false);
+  expect(custom.tabTrayMode).toBe("pinned");
+  expect(custom.layoutOffsetX).toBe(-25);
+  expect(custom.layoutOffsetY).toBe(18);
+
+  const clamped = readPreferences({
+    clockPosition: "left",
+    showSearchBar: "no",
+    tabTrayMode: "recent",
+    layoutOffsetX: 999,
+    layoutOffsetY: -999,
+  });
+
+  expect(clamped.clockPosition).toBe("below");
+  expect(clamped.showSearchBar).toBe(true);
+  expect(clamped.tabTrayMode).toBe("auto");
+  expect(clamped.layoutOffsetX).toBe(35);
+  expect(clamped.layoutOffsetY).toBe(-20);
+
+  const invalidOffsets = readPreferences({
+    layoutOffsetX: true,
+    layoutOffsetY: "",
+  });
+
+  expect(invalidOffsets.layoutOffsetX).toBe(0);
+  expect(invalidOffsets.layoutOffsetY).toBe(0);
+});
+
+test("validates accent and shimmer color preferences", () => {
+  const defaults = readPreferences(null);
+
+  expect(defaults.accentMode).toBe("prism");
+  expect(defaults.customAccentColor).toBe("");
+  expect(defaults.shimmerMode).toBe("auto");
+  expect(defaults.shimmerBaseColor).toBe("");
+  expect(defaults.shimmerBandColor).toBe("");
+
+  const custom = readPreferences({
+    accentMode: "custom",
+    customAccentColor: "#FF8800",
+    shimmerMode: "custom",
+    shimmerBaseColor: "#000000",
+    shimmerBandColor: "#1A1A2E",
+  });
+
+  expect(custom.accentMode).toBe("custom");
+  expect(custom.customAccentColor).toBe("#ff8800");
+  expect(custom.shimmerMode).toBe("custom");
+  expect(custom.shimmerBaseColor).toBe("#000000");
+  expect(custom.shimmerBandColor).toBe("#1a1a2e");
+
+  expect(readPreferences({ accentMode: "monochrome" }).accentMode).toBe("monochrome");
+  expect(readPreferences({ accentMode: "wallpaper" }).accentMode).toBe("wallpaper");
+  expect(readPreferences({ shimmerMode: "oled" }).shimmerMode).toBe("oled");
+  expect(readPreferences({ accentMode: "rainbow", customAccentColor: "red" })).toMatchObject({
+    accentMode: "prism",
+    customAccentColor: "",
+  });
 });

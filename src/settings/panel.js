@@ -1,12 +1,18 @@
 import markup from "./panel.html" with { type: "text" };
 import { createTimeFormatter } from "../lib/clock.js";
 import {
+  accentModes,
   backdrops,
+  DEFAULT_CUSTOM_ACCENT,
   DEFAULT_PAGE_COLOR,
+  DEFAULT_SHIMMER_BAND,
+  DEFAULT_SHIMMER_BASE,
   fontFamily,
   fonts,
   PINNED_SITES_LIMIT,
+  shimmerModes,
   siteHost,
+  tabTrayModes,
 } from "../lib/model.js";
 import {
   addPinnedSite,
@@ -67,16 +73,75 @@ export function createSettings({
   const photoChoice = dialog.querySelector('input[name="backdrop"][value="photo"]');
   const wallpaperError = find("wallpaper-error");
   const pageColor = find("page-color");
+  const customAccentColor = find("custom-accent-color");
+  const shimmerBaseColor = find("shimmer-base-color");
+  const shimmerBandColor = find("shimmer-band-color");
+  const layoutOffsetX = find("layout-offset-x");
+  const layoutOffsetY = find("layout-offset-y");
+  const resetLayoutButton = find("reset-layout-position");
 
   function clearWallpaperError() {
     delete wallpaperError.dataset.i18n;
     wallpaperError.textContent = "";
   }
 
+  function formatOffset(value) {
+    const num = Number(value) || 0;
+
+    return num > 0 ? `+${num}%` : `${num}%`;
+  }
+
+  function syncSliderVisual(slider, outputId) {
+    const min = slider.min || "0";
+    const max = slider.max || "100";
+    const label = formatOffset(slider.value);
+
+    slider.style.setProperty("--attr-min", min);
+    slider.style.setProperty("--attr-max", max);
+    slider.style.setProperty("--control-value", slider.value);
+    slider.setAttribute("aria-valuetext", label);
+    find(outputId).textContent = label;
+  }
+
   chooseWallpaper.addEventListener("click", () => wallpaper.click());
 
   pageColor.addEventListener("change", () => {
     onChange("pageColor", pageColor.value);
+    sync();
+  });
+
+  for (const [input, key] of [
+    [customAccentColor, "customAccentColor"],
+    [shimmerBaseColor, "shimmerBaseColor"],
+    [shimmerBandColor, "shimmerBandColor"],
+  ]) {
+    input.addEventListener("input", () => {
+      onChange(key, input.value);
+    });
+    input.addEventListener("change", () => {
+      onChange(key, input.value);
+      sync();
+    });
+  }
+
+  for (const [slider, key, outputId] of [
+    [layoutOffsetX, "layoutOffsetX", "layout-offset-x-value"],
+    [layoutOffsetY, "layoutOffsetY", "layout-offset-y-value"],
+  ]) {
+    slider.addEventListener("input", () => {
+      syncSliderVisual(slider, outputId);
+      onChange(key, Number(slider.value));
+      updateLayoutSummary();
+    });
+    slider.addEventListener("change", () => {
+      onChange(key, Number(slider.value));
+      sync();
+    });
+  }
+
+  resetLayoutButton.addEventListener("click", () => {
+    onChange("layoutOffsetX", 0);
+    onChange("layoutOffsetY", 0);
     sync();
   });
 
@@ -128,15 +193,20 @@ export function createSettings({
   const fields = [
     ["language", "language"],
     ["background", "background"],
+    ["accent-mode", "accentMode"],
+    ["shimmer-mode", "shimmerMode"],
     ["show-clock", "showClock"],
+    ["clock-position", "clockPosition"],
     ["time-format", "timeFormat"],
     ["show-seconds", "showSeconds"],
     ["show-date", "showDate"],
+    ["show-search-bar", "showSearchBar"],
     ["type-to-search", "typeToSearch"],
     ["show-3d-logo", "show3dLogo"],
     ["show-suggestions", "showSuggestions"],
     ["show-calculator", "showCalculator"],
     ["show-tab-tray", "showTabTray"],
+    ["tab-tray-mode", "tabTrayMode"],
     ["show-scratchpad", "showScratchpad"],
     ["show-pomodoro", "showPomodoro"],
     ["pomodoro-focus-minutes", "pomodoroFocusMinutes"],
@@ -150,19 +220,31 @@ export function createSettings({
 
   const showsClock = (preferences) => preferences.showClock;
   const showsDate = (preferences) => preferences.showDate;
-  const showsPinnedSites = (preferences) => preferences.showPinnedSites;
+  const showsClockBlock = (preferences) => preferences.showClock || preferences.showDate;
+  const showsSearchBar = (preferences) => preferences.showSearchBar;
+  const showsTabTray = (preferences) => preferences.showTabTray;
+  const usesPinnedSites = (preferences) =>
+    preferences.showPinnedSites ||
+    (preferences.showTabTray && preferences.tabTrayMode === tabTrayModes.pinned);
   const showsPomodoro = (preferences) => preferences.showPomodoro;
 
   const dependencies = [
+    ["clock-position", (preferences) => showsClockBlock(preferences) && showsSearchBar(preferences)],
     ["time-format", showsClock],
     ["show-seconds", showsClock],
     ["clock-font", showsClock],
     ["clock-custom-font", showsClock],
     ["date-font", showsDate],
     ["date-custom-font", showsDate],
+    ["type-to-search", showsSearchBar],
+    ["show-suggestions", showsSearchBar],
+    ["show-calculator", showsSearchBar],
+    ["search-font", showsSearchBar],
+    ["search-custom-font", showsSearchBar],
+    ["tab-tray-mode", showsTabTray],
     ["pomodoro-focus-minutes", showsPomodoro],
     ["pomodoro-break-minutes", showsPomodoro],
-    ["pinned-site-controls", showsPinnedSites],
+    ["pinned-site-controls", usesPinnedSites],
   ];
 
   // Render each custom name in its own font, so a missing font is visible while typing.
@@ -278,10 +360,17 @@ export function createSettings({
     const sites = getPinnedSites();
     const state = JSON.stringify([sites, showsSiteFavicons()]);
     const preferences = getPreferences();
-    const searchHint = preferences.typeToSearch ? translator.text("typeToSearch") : "/";
-    find("search-summary").textContent = preferences.showPinnedSites
-      ? `${translator.text("pinnedSites")} · ${sites.length}`
-      : searchHint;
+    let searchSummary;
+
+    if (usesPinnedSites(preferences)) {
+      searchSummary = `${translator.text("pinnedSites")} · ${sites.length}`;
+    } else if (!preferences.showSearchBar) {
+      searchSummary = "—";
+    } else {
+      searchSummary = preferences.typeToSearch ? translator.text("typeToSearch") : "/";
+    }
+
+    find("search-summary").textContent = searchSummary;
 
     if (state === renderedSites) {
       return;
@@ -444,6 +533,16 @@ export function createSettings({
     });
   }
 
+  function updateLayoutSummary() {
+    const preferences = getPreferences();
+    const x = preferences.layoutOffsetX;
+    const y = preferences.layoutOffsetY;
+
+    resetLayoutButton.disabled = x === 0 && y === 0;
+    find("layout-summary").textContent =
+      x === 0 && y === 0 ? "0%, 0%" : `${formatOffset(x)}, ${formatOffset(y)}`;
+  }
+
   function summarizeFonts() {
     const prefs = getPreferences();
     const families = ["ui", "mono"].map((key) =>
@@ -465,12 +564,26 @@ export function createSettings({
     thumbnail.style.backgroundImage = savedPhoto ? `url("${savedPhoto.preview}")` : "";
     thumbnail.firstElementChild.toggleAttribute("hidden", Boolean(savedPhoto));
     pageColor.value = preferences.pageColor || DEFAULT_PAGE_COLOR;
+    customAccentColor.value = preferences.customAccentColor || DEFAULT_CUSTOM_ACCENT;
+    shimmerBaseColor.value = preferences.shimmerBaseColor || DEFAULT_SHIMMER_BASE;
+    shimmerBandColor.value = preferences.shimmerBandColor || DEFAULT_SHIMMER_BAND;
     const swatch =
       preferences.backdrop === backdrops.solid ? pageColor.value : preferences.pageColor;
     dialog.style.setProperty("--swatch", swatch);
+    const showsShimmer = !hasPhoto && preferences.backdrop === backdrops.shimmer;
     find("color-row").hidden = hasPhoto || preferences.backdrop !== backdrops.solid;
     find("dark-background-row").hidden = hasPhoto || preferences.backdrop !== backdrops.theme;
+    find("shimmer-mode-row").hidden = !showsShimmer;
+    find("shimmer-custom-colors").hidden =
+      !showsShimmer || preferences.shimmerMode !== shimmerModes.custom;
+    find("custom-accent-row").hidden = preferences.accentMode !== accentModes.custom;
     translator.apply(dialog);
+
+    layoutOffsetX.value = String(preferences.layoutOffsetX);
+    layoutOffsetY.value = String(preferences.layoutOffsetY);
+    syncSliderVisual(layoutOffsetX, "layout-offset-x-value");
+    syncSliderVisual(layoutOffsetY, "layout-offset-y-value");
+    updateLayoutSummary();
 
     for (const choice of choices) {
       if (choice.name === "backdrop") {
@@ -639,9 +752,18 @@ export function createSettings({
   document.body.append(dialog);
 
   return {
-    open() {
+    open(sectionId) {
       sync();
       dialog.showModal();
+
+      if (sectionId) {
+        const section = find(sectionId);
+
+        if (section) {
+          section.open = true;
+          section.scrollIntoView({ block: "nearest" });
+        }
+      }
     },
 
     // Show changes that arrive from another tab or device while the panel is open.

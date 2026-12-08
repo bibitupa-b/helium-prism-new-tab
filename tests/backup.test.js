@@ -11,6 +11,13 @@ describe("settings JSON backup", () => {
         weatherCity: "Berlin",
         weatherUnit: "C",
         pomodoroFocusMinutes: 30,
+        clockPosition: "above",
+        showSearchBar: false,
+        tabTrayMode: "pinned",
+        layoutOffsetX: -12,
+        layoutOffsetY: 16,
+        accentMode: "monochrome",
+        shimmerMode: "oled",
       },
       pinnedSites: [{ url: "https://github.com/", title: "GitHub" }],
       scratchpad: "Ship Helium Prism New Tab",
@@ -23,6 +30,13 @@ describe("settings JSON backup", () => {
     expect(parsed.preferences.showWeather).toBe(true);
     expect(parsed.preferences.weatherCity).toBe("Berlin");
     expect(parsed.preferences.pomodoroFocusMinutes).toBe(30);
+    expect(parsed.preferences.clockPosition).toBe("above");
+    expect(parsed.preferences.showSearchBar).toBe(false);
+    expect(parsed.preferences.tabTrayMode).toBe("pinned");
+    expect(parsed.preferences.layoutOffsetX).toBe(-12);
+    expect(parsed.preferences.layoutOffsetY).toBe(16);
+    expect(parsed.preferences.accentMode).toBe("monochrome");
+    expect(parsed.preferences.shimmerMode).toBe("oled");
     expect(parsed.pinnedSites).toEqual([{ url: "https://github.com/", title: "GitHub" }]);
     expect(parsed.scratchpad).toBe("Ship Helium Prism New Tab");
   });

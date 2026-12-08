@@ -1,3 +1,7 @@
+import { PINNED_SITES_LIMIT, tabTrayModes } from "./model.js";
+import { showSiteFavicons } from "./site-favicons.js";
+import { createSiteIcon } from "./site-tiles.js";
+
 const STORAGE_KEY = "helium_h_history";
 
 const DEFAULT_TABS = [
@@ -53,7 +57,16 @@ function normalizeUrl(url) {
   }
 }
 
-export function createTabTray(container) {
+export function createTabTray(
+  container,
+  {
+    getMode = () => tabTrayModes.auto,
+    getPinnedSites = () => [],
+    showsFavicons = () => false,
+    onOpenSettings = null,
+    getEmptyLabel = () => "Add pinned sites in Customize",
+  } = {},
+) {
   function trackVisit(url, name) {
     if (!url || !/^https?:\/\//i.test(url)) {
       return;
@@ -84,16 +97,62 @@ export function createTabTray(container) {
       history.push({ url, name: label, count: 1, lastVisit: Date.now() });
     }
 
-    history.sort((a, b) => (b.count || 0) - (a.count || 0) || (b.lastVisit || 0) - (a.lastVisit || 0));
+    history.sort(
+      (a, b) => (b.count || 0) - (a.count || 0) || (b.lastVisit || 0) - (a.lastVisit || 0),
+    );
     saveHistory(history);
-    render();
+
+    if (getMode() === tabTrayModes.auto) {
+      render();
+    }
   }
 
-  function render() {
-    if (!container) {
+  function renderPinnedMode() {
+    const sites = getPinnedSites().slice(0, PINNED_SITES_LIMIT);
+    container.dataset.mode = tabTrayModes.pinned;
+    container.dataset.count = String(sites.length);
+
+    if (sites.length === 0) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "tab-empty-button";
+      button.dataset.i18n = "quickAccessEmpty";
+      button.textContent = getEmptyLabel();
+      button.addEventListener("click", () => onOpenSettings?.());
+      container.replaceChildren(button);
+
       return;
     }
 
+    const fragment = document.createDocumentFragment();
+
+    for (const site of sites) {
+      const link = document.createElement("a");
+      link.href = site.url;
+      link.rel = "noopener noreferrer";
+      link.className = "tab-link";
+      link.title = site.title;
+
+      const icon = createSiteIcon(site);
+      icon.classList.add("tab-site-icon");
+      link.append(icon);
+
+      const label = document.createElement("span");
+      label.className = "tab-name";
+      label.textContent = site.title;
+      link.append(label);
+
+      fragment.append(link);
+    }
+
+    container.replaceChildren(fragment);
+
+    if (showsFavicons()) {
+      void showSiteFavicons(container);
+    }
+  }
+
+  function renderAutoMode() {
     const items = [...readHistory()];
 
     if (items.length < 4) {
@@ -115,6 +174,9 @@ export function createTabTray(container) {
       return def?.icon ? { ...item, icon: def.icon } : item;
     });
 
+    container.dataset.mode = tabTrayModes.auto;
+    container.dataset.count = String(trayItems.length);
+
     const fragment = document.createDocumentFragment();
 
     for (const item of trayItems) {
@@ -122,6 +184,7 @@ export function createTabTray(container) {
       link.href = item.url;
       link.rel = "noopener noreferrer";
       link.className = "tab-link";
+      link.title = item.name;
 
       if (item.icon) {
         const iconWrap = document.createElement("span");
@@ -148,6 +211,18 @@ export function createTabTray(container) {
     }
 
     container.replaceChildren(fragment);
+  }
+
+  function render() {
+    if (!container) {
+      return;
+    }
+
+    if (getMode() === tabTrayModes.pinned) {
+      renderPinnedMode();
+    } else {
+      renderAutoMode();
+    }
   }
 
   render();

@@ -1,4 +1,10 @@
-import { applyWallpaper, readWallpaper, useDarkInk, WALLPAPER_KEY } from "../lib/wallpaper.js";
+import {
+  applyWallpaper,
+  extractAccentFromPixels,
+  readWallpaper,
+  useDarkInk,
+  WALLPAPER_KEY,
+} from "../lib/wallpaper.js";
 import { showWallpaperFile } from "../lib/wallpaper-file.js";
 
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
@@ -19,9 +25,7 @@ function scale(bitmap, ratio) {
   return canvas;
 }
 
-// Returns undefined when the ink depends on the appearance behind transparent parts, so the
-// page keeps the theme's own text colors.
-function photoUsesDarkInk(canvas) {
+function sampleCenterPixels(canvas) {
   const size = 16;
   const sample = new OffscreenCanvas(size, size).getContext("2d");
   sample.drawImage(
@@ -35,8 +39,22 @@ function photoUsesDarkInk(canvas) {
     size,
     size,
   );
-  const pixels = sample.getImageData(0, 0, size, size).data;
-  const count = size * size;
+
+  return sample.getImageData(0, 0, size, size).data;
+}
+
+function sampleFullPixels(canvas) {
+  const size = 16;
+  const sample = new OffscreenCanvas(size, size).getContext("2d");
+  sample.drawImage(canvas, 0, 0, canvas.width, canvas.height, 0, 0, size, size);
+
+  return sample.getImageData(0, 0, size, size).data;
+}
+
+// Returns undefined when the ink depends on the appearance behind transparent parts, so the
+// page keeps the theme's own text colors.
+function photoUsesDarkInk(pixels) {
+  const count = pixels.length / 4;
   const sums = [0, 0, 0];
   let coverage = 0;
 
@@ -104,7 +122,8 @@ export async function saveWallpaper(file) {
 
   try {
     const small = scale(bitmap, Math.min(1, 512 / Math.max(bitmap.width, bitmap.height)));
-    const darkInk = photoUsesDarkInk(small);
+    const darkInk = photoUsesDarkInk(sampleCenterPixels(small));
+    const { accentLight, accentDark } = extractAccentFromPixels(sampleFullPixels(small));
     const preview = await dataUrl(await small.convertToBlob({ type: "image/webp", quality: 0.68 }));
     // Every new tab decodes this file, so pixels the screen cannot show cost memory for nothing.
     // Scaling the shorter side to the screen's longer side keeps `cover` sharp in any
@@ -123,7 +142,7 @@ export async function saveWallpaper(file) {
     await writer.close();
 
     const previous = getSavedWallpaper()?.id;
-    const stored = JSON.stringify({ id, preview, darkInk });
+    const stored = JSON.stringify({ id, preview, darkInk, accentLight, accentDark });
     localStorage.setItem(WALLPAPER_KEY, stored);
     applyWallpaper(stored);
     await showWallpaperFile(id);

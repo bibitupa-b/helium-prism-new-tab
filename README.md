@@ -26,7 +26,8 @@ A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — comb
 ### Search, Bangs & Instant Tools
 - **Inline Search Calculator:** Evaluate arithmetic expressions right inside the search dropdown (e.g. `(1920 / 16) * 9`, `2 ^ 10`, `sqrt(144)`, `20% of 450`, or `= 0.1 + 0.2`) and press **Enter** to copy the result to clipboard. Built with a pure recursive-descent parser (zero `eval()`, strict MV3 CSP compliant).
 - **10,000+ Offline `!bangs` & Live Suggestions:** Type `!` to autocomplete bangs locally from the bundled catalog (e.g. `!yt`, `!gh`, `!w`), or type normally for live suggestions. Press `/` or `Ctrl/Cmd+K` to focus search anytime.
-- **Quick-Access Tray & Pinned Sites:** Subtle quick-access tray tucked beneath the search bar plus up to 8 synced pinned shortcuts below the clock.
+- **Quick-Access Tray & Pinned Sites:** Switch the quick-access tray between **Recent / Auto** and your **Pinned sites** (all up to 8 shortcuts in a balanced frosted-glass grid), or toggle the search bar off completely when you prefer the browser omnibox.
+- **Flexible Layout & Positioning:** Place the clock **above or below** the search bar, and adjust horizontal (`X`) and vertical (`Y`) UI offsets to frame personal wallpapers cleanly.
 
 ### Minimal Zero-Clutter Widgets (All Individually Toggleable)
 - **Quick Scratchpad (`Alt+N`):** Slide-over monospace notepad with debounced autosave across open new tabs (`chrome.storage.local`), live word & character counter, **Copy**, and 2-step safe **Clear**.
@@ -35,7 +36,7 @@ A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — comb
 - **JSON Backup & Restore:** 1-click **Export JSON** and schema-validated **Import JSON** in **Customize → Backup & restore** covering all preferences, pinned sites, fonts, widgets, and scratchpad notes.
 
 ### Appearance & Performance
-- **Helium Prism WebGL2 Shimmer & 3D Dithered Logo:** Ships out of the box with **Dark + Prism Shimmer + 3D Helium Logo + JetBrains Mono** (all customizable: Light/Dark/System, Theme/Shimmer/Solid/Personal Photo backgrounds, custom installed fonts, 37 interface languages).
+- **Helium Prism WebGL2 Shimmer, Color Styles & 3D Dithered Logo:** Ships out of the box with **Dark + Prism Shimmer + 3D Helium Logo + JetBrains Mono**, plus full color customization: **Prism**, **Monochrome**, **Match wallpaper** (adaptive accent extraction), **Custom** accent color, **OLED Black** (`#000000`) theme/shimmer, custom Shimmer base & highlight colors, Light/Dark/System, custom installed fonts, and 37 interface languages.
 - **Zero-FOUC Startup:** Synchronous `bootstrap.js` paints the saved theme, font, wallpaper, and pinned sites before first paint.
 
 ---

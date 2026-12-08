@@ -87,8 +87,44 @@
           <select id="background">
             <option value="blend" data-i18n="backgroundBlend">Blended</option>
             <option value="helium" data-i18n="backgroundHelium">Helium</option>
+            <option value="oled" data-i18n="backgroundOled">OLED Black</option>
           </select>
         </span>
+      </div>
+      <div id="shimmer-mode-row" class="setting" hidden>
+        <label for="shimmer-mode" data-i18n="shimmerColors">Shimmer colors</label>
+        <span class="select-control">
+          <select id="shimmer-mode">
+            <option value="auto" data-i18n="automatic">Automatic</option>
+            <option value="oled" data-i18n="backgroundOled">OLED Black</option>
+            <option value="custom" data-i18n="accentCustom">Custom</option>
+          </select>
+        </span>
+      </div>
+      <div id="shimmer-custom-colors" class="shimmer-color-rows" hidden>
+        <div class="setting">
+          <label for="shimmer-base-color" data-i18n="shimmerBaseColor">Shimmer base</label>
+          <input id="shimmer-base-color" type="color" />
+        </div>
+        <div class="setting">
+          <label for="shimmer-band-color" data-i18n="shimmerHighlightColor">Shimmer highlight</label>
+          <input id="shimmer-band-color" type="color" />
+        </div>
+      </div>
+      <div id="accent-mode-row" class="setting">
+        <label for="accent-mode" data-i18n="colorStyle">Color style</label>
+        <span class="select-control">
+          <select id="accent-mode">
+            <option value="prism" data-i18n="accentPrism">Prism</option>
+            <option value="monochrome" data-i18n="accentMonochrome">Monochrome</option>
+            <option value="wallpaper" data-i18n="accentWallpaper">Match wallpaper</option>
+            <option value="custom" data-i18n="accentCustom">Custom</option>
+          </select>
+        </span>
+      </div>
+      <div id="custom-accent-row" class="setting" hidden>
+        <label for="custom-accent-color" data-i18n="accentColor">Accent color</label>
+        <input id="custom-accent-color" type="color" />
       </div>
     </fieldset>
 
@@ -110,6 +146,38 @@
   </div>
 
   <div class="settings-group">
+    <details class="settings-section" id="layout-settings">
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" />
+        </svg>
+        <span data-i18n="layoutPosition">Position</span>
+        <small id="layout-summary"></small>
+      </summary>
+
+      <div class="slider-setting">
+        <div class="slider-header">
+          <label for="layout-offset-x" data-i18n="positionHorizontal">Horizontal</label>
+          <output id="layout-offset-x-value" for="layout-offset-x">0%</output>
+        </div>
+        <input id="layout-offset-x" type="range" min="-35" max="35" step="1" value="0" />
+      </div>
+
+      <div class="slider-setting">
+        <div class="slider-header">
+          <label for="layout-offset-y" data-i18n="positionVertical">Vertical</label>
+          <output id="layout-offset-y-value" for="layout-offset-y">0%</output>
+        </div>
+        <input id="layout-offset-y" type="range" min="-20" max="35" step="1" value="0" />
+      </div>
+
+      <div class="layout-actions">
+        <button id="reset-layout-position" class="backup-button" type="button" data-i18n="resetPosition">
+          Reset
+        </button>
+      </div>
+    </details>
+
     <details class="settings-section" id="clock-settings">
       <summary>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -122,6 +190,16 @@
       <div class="setting">
         <label for="show-clock" data-i18n="showClock">Show clock</label>
         <input id="show-clock" type="checkbox" role="switch" />
+      </div>
+
+      <div class="setting">
+        <label for="clock-position" data-i18n="clockPosition">Clock position</label>
+        <span class="select-control">
+          <select id="clock-position">
+            <option value="below" data-i18n="clockBelow">Below search</option>
+            <option value="above" data-i18n="clockAbove">Above search</option>
+          </select>
+        </span>
       </div>
 
       <div class="setting">
@@ -156,6 +234,11 @@
         <small id="search-summary"></small>
       </summary>
       <div class="setting">
+        <label for="show-search-bar" data-i18n="showSearchBar">Show search bar</label>
+        <input id="show-search-bar" type="checkbox" role="switch" />
+      </div>
+
+      <div class="setting">
         <label for="type-to-search" data-i18n="typeToSearch">Type anywhere to search</label>
         <input
           id="type-to-search"
@@ -182,6 +265,16 @@
       <div class="setting">
         <label for="show-tab-tray">Quick-access tray</label>
         <input id="show-tab-tray" type="checkbox" role="switch" />
+      </div>
+
+      <div class="setting">
+        <label for="tab-tray-mode" data-i18n="quickAccessSource">Quick-access source</label>
+        <span class="select-control">
+          <select id="tab-tray-mode">
+            <option value="auto" data-i18n="quickAccessAuto">Recent / Auto</option>
+            <option value="pinned" data-i18n="pinnedSites">Pinned sites</option>
+          </select>
+        </span>
       </div>
 
       <div id="service-icons-setting">

@@ -4,7 +4,23 @@ export const PREFERENCES_KEY = "helium-tab";
 // Pinned sites sync as their own item, so the list stays within sync's per-item size limit.
 export const PINNED_SITES_KEY = "helium-tab-sites";
 export const DEFAULT_PAGE_COLOR = "#dbe4ff";
+export const DEFAULT_CUSTOM_ACCENT = "#7a95f8";
+export const DEFAULT_SHIMMER_BASE = "#151932";
+export const DEFAULT_SHIMMER_BAND = "#2d3c7f";
+
 export const backdrops = { theme: "theme", shimmer: "shimmer", solid: "solid" };
+export const clockPositions = { below: "below", above: "above" };
+export const tabTrayModes = { auto: "auto", pinned: "pinned" };
+export const accentModes = {
+  prism: "prism",
+  monochrome: "monochrome",
+  wallpaper: "wallpaper",
+  custom: "custom",
+};
+export const shimmerModes = { auto: "auto", oled: "oled", custom: "custom" };
+
+export const LAYOUT_OFFSET_X_LIMIT = { min: -35, max: 35 };
+export const LAYOUT_OFFSET_Y_LIMIT = { min: -20, max: 35 };
 
 export const fonts = {
   system: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
@@ -16,16 +32,26 @@ export const defaults = {
   background: "helium",
   backdrop: backdrops.shimmer,
   pageColor: "",
+  accentMode: accentModes.prism,
+  customAccentColor: "",
+  shimmerMode: shimmerModes.auto,
+  shimmerBaseColor: "",
+  shimmerBandColor: "",
   language: "auto",
   showClock: true,
+  clockPosition: clockPositions.below,
   timeFormat: "auto",
   showSeconds: false,
   showDate: true,
+  showSearchBar: true,
   showServiceIcons: false,
   typeToSearch: true,
   showPinnedSites: false,
   show3dLogo: true,
   showTabTray: true,
+  tabTrayMode: tabTrayModes.auto,
+  layoutOffsetX: 0,
+  layoutOffsetY: 0,
   showSuggestions: true,
   showCalculator: true,
   showScratchpad: true,
@@ -52,8 +78,12 @@ const componentFonts = ["inherit", "ui", "mono", "custom"];
 
 // Every accepted value of the preferences that pick one of a fixed set of choices.
 const ALLOWED = {
-  background: ["blend", "helium"],
+  background: ["blend", "helium", "oled"],
   backdrop: Object.values(backdrops),
+  accentMode: Object.values(accentModes),
+  shimmerMode: Object.values(shimmerModes),
+  clockPosition: Object.values(clockPositions),
+  tabTrayMode: Object.values(tabTrayModes),
   theme: ["system", "light", "dark"],
   timeFormat: ["auto", "12h", "24h"],
   weatherUnit: ["C", "F"],
@@ -63,6 +93,26 @@ const ALLOWED = {
   dateFont: componentFonts,
   searchFont: componentFonts,
 };
+
+const HEX_COLOR = /^#[\da-f]{6}$/i;
+
+function readHexColor(value) {
+  return typeof value === "string" && HEX_COLOR.test(value) ? value.toLowerCase() : "";
+}
+
+function readClampedInt(value, { min, max }) {
+  if (typeof value === "boolean" || value === null || value === "") {
+    return null;
+  }
+
+  const parsed = Number(value);
+
+  if (!Number.isFinite(parsed)) {
+    return null;
+  }
+
+  return Math.min(max, Math.max(min, Math.round(parsed)));
+}
 
 // When and on which device a synced item last changed; see createChangeOrder.
 function readChangeOrder(value, result) {
@@ -92,8 +142,12 @@ export function readPreferences(value) {
     result.language = value.language;
   }
 
-  if (typeof value.pageColor === "string" && /^#[\da-f]{6}$/i.test(value.pageColor)) {
-    result.pageColor = value.pageColor.toLowerCase();
+  for (const key of ["pageColor", "customAccentColor", "shimmerBaseColor", "shimmerBandColor"]) {
+    const color = readHexColor(value[key]);
+
+    if (color) {
+      result[key] = color;
+    }
   }
 
   if (typeof value.showClock === "boolean") {
@@ -103,6 +157,7 @@ export function readPreferences(value) {
   for (const key of [
     "showSeconds",
     "showDate",
+    "showSearchBar",
     "showServiceIcons",
     "typeToSearch",
     "showPinnedSites",
@@ -117,6 +172,18 @@ export function readPreferences(value) {
     if (typeof value[key] === "boolean") {
       result[key] = value[key];
     }
+  }
+
+  const offsetX = readClampedInt(value.layoutOffsetX, LAYOUT_OFFSET_X_LIMIT);
+
+  if (offsetX !== null) {
+    result.layoutOffsetX = offsetX;
+  }
+
+  const offsetY = readClampedInt(value.layoutOffsetY, LAYOUT_OFFSET_Y_LIMIT);
+
+  if (offsetY !== null) {
+    result.layoutOffsetY = offsetY;
   }
 
   if (Number.isFinite(Number(value.pomodoroFocusMinutes))) {

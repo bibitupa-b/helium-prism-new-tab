@@ -38,6 +38,10 @@ const DISPLAY_SIZE = 96;
 function isDarkSurface() {
   const root = document.documentElement;
 
+  if (root.dataset.backdrop === "shimmer" && root.dataset.shimmerMode === "oled" && !root.dataset.wallpaper) {
+    return true;
+  }
+
   if (root.dataset.photoInk === "light" || root.dataset.colorInk === "light") {
     return true;
   }
@@ -57,8 +61,84 @@ function isDarkSurface() {
   return matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
+function parseCssColor(value) {
+  const color = value.trim().toLowerCase();
+
+  if (color.startsWith("#")) {
+    const hex = color.slice(1);
+    const full =
+      hex.length === 3
+        ? hex
+            .split("")
+            .map((part) => part + part)
+            .join("")
+        : hex;
+
+    if (full.length === 6) {
+      return [
+        Number.parseInt(full.slice(0, 2), 16) / 255,
+        Number.parseInt(full.slice(2, 4), 16) / 255,
+        Number.parseInt(full.slice(4, 6), 16) / 255,
+      ];
+    }
+  }
+
+  const parts = color.match(/\d+(?:\.\d+)?/g);
+
+  if (parts && parts.length >= 3) {
+    return [
+      Math.min(1, Number(parts[0]) / 255),
+      Math.min(1, Number(parts[1]) / 255),
+      Math.min(1, Number(parts[2]) / 255),
+    ];
+  }
+
+  return null;
+}
+
+function mixRgb(color, target, amount) {
+  return color.map((channel, index) => channel + (target[index] - channel) * amount);
+}
+
 function paletteForTheme() {
-  if (isDarkSurface()) {
+  const root = document.documentElement;
+  const dark = isDarkSurface();
+  const mode = root.dataset.accentMode;
+
+  if (mode === "monochrome") {
+    if (dark) {
+      return {
+        highlight: [1.0, 1.0, 1.0],
+        shadow: [0.46, 0.46, 0.49],
+      };
+    }
+
+    return {
+      highlight: [0.36, 0.36, 0.39],
+      shadow: [0.12, 0.12, 0.14],
+    };
+  }
+
+  if (mode === "custom" || (mode === "wallpaper" && root.dataset.hasWallpaperAccent === "true")) {
+    const rawAccent = getComputedStyle(root).getPropertyValue("--accent");
+    const parsed = parseCssColor(rawAccent);
+
+    if (parsed) {
+      if (dark) {
+        return {
+          highlight: mixRgb(parsed, [1, 1, 1], 0.62),
+          shadow: mixRgb(parsed, [0, 0, 0], 0.28),
+        };
+      }
+
+      return {
+        highlight: parsed,
+        shadow: mixRgb(parsed, [0, 0, 0], 0.52),
+      };
+    }
+  }
+
+  if (dark) {
     return {
       highlight: [1.0, 1.0, 1.0],
       shadow: [0.5, 0.6, 0.9],
@@ -202,7 +282,16 @@ export function startLogo3D(container) {
   const themeObserver = new MutationObserver(updateColors);
   themeObserver.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-theme", "data-color-ink", "data-photo-ink", "data-backdrop"],
+    attributeFilter: [
+      "data-theme",
+      "data-color-ink",
+      "data-photo-ink",
+      "data-backdrop",
+      "data-accent-mode",
+      "data-has-wallpaper-accent",
+      "data-shimmer-mode",
+      "style",
+    ],
   });
 
   const colorScheme = matchMedia("(prefers-color-scheme: dark)");
@@ -214,6 +303,7 @@ export function startLogo3D(container) {
 
   return {
     canvas,
+    updateColors,
     stop() {
       stopped = true;
       cancelAnimationFrame(frame);

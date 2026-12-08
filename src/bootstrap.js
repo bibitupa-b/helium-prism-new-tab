@@ -1,11 +1,15 @@
 import { loadPinnedSites, loadPreferences, applyAppearance } from "./lib/preferences.js";
+import { tabTrayModes } from "./lib/model.js";
 import { renderPinnedSites } from "./lib/site-tiles.js";
 import { applyWallpaper, WALLPAPER_KEY } from "./lib/wallpaper.js";
 import { resolveLanguage, translate } from "./i18n/languages.js";
 
 const preferences = loadPreferences();
-// With pinned sites off, startup reads only the flag; app.js loads the kept list later.
-const pinned = preferences.showPinnedSites ? loadPinnedSites() : undefined;
+// Load pinned sites immediately when either the pinned-sites row or the pinned tray is active.
+const needsPinned =
+  preferences.showPinnedSites ||
+  (preferences.showTabTray && preferences.tabTrayMode === tabTrayModes.pinned);
+const pinned = needsPinned ? loadPinnedSites() : undefined;
 
 // The build embeds only the page's own short messages from each translation catalog.
 const selection = resolveLanguage(preferences.language, navigator.languages);
@@ -29,7 +33,7 @@ window.__heliumTabSites = pinned;
 
 // Draw pinned sites as soon as the parser adds their row, before its first paint, so the page
 // never shifts. Without sites, or while they are off, the row stays hidden and takes no space.
-if (pinned?.sites.length > 0) {
+if (preferences.showPinnedSites && pinned?.sites.length > 0) {
   const observer = new MutationObserver(() => {
     const row = document.getElementById("pinned-sites");
 

@@ -1,11 +1,16 @@
 import { createTranslator, languages, resolveLanguage } from "./i18n/index.js";
 import { createClock } from "./lib/clock.js";
 import {
+  accentModes,
   backdrops,
+  DEFAULT_CUSTOM_ACCENT,
+  DEFAULT_SHIMMER_BAND,
+  DEFAULT_SHIMMER_BASE,
   PINNED_SITES_KEY,
   PREFERENCES_KEY,
   readPinnedSites,
   readPreferences,
+  shimmerModes,
 } from "./lib/model.js";
 import { createSearchForm } from "./lib/search-form.js";
 import {
@@ -111,7 +116,16 @@ async function syncShimmer() {
 
 new MutationObserver(syncShimmer).observe(document.documentElement, {
   attributes: true,
-  attributeFilter: ["data-backdrop", "data-wallpaper", "data-theme"],
+  attributeFilter: [
+    "data-backdrop",
+    "data-wallpaper",
+    "data-theme",
+    "data-background",
+    "data-accent-mode",
+    "data-shimmer-mode",
+    "data-has-wallpaper-accent",
+    "style",
+  ],
 });
 shimmerMotion.addEventListener("change", syncShimmer);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncShimmer);
@@ -128,7 +142,13 @@ delete window.__heliumTabSites;
 
 const translator = createTranslator();
 const clock = createClock({ clock: $("clock"), date: $("date"), container: $("clock-block") });
-const tabTray = createTabTray($("tab-tray"));
+const tabTray = createTabTray($("tab-tray"), {
+  getMode: () => preferences.tabTrayMode,
+  getPinnedSites: () => pinned.sites,
+  showsFavicons: () => showsSiteFavicons(),
+  onOpenSettings: () => openSettings("search-settings"),
+  getEmptyLabel: () => translator.text("quickAccessEmpty"),
+});
 const scratchpad = createScratchpad({
   toggleButton: $("open-scratchpad"),
   drawer: $("scratchpad-drawer"),
@@ -291,12 +311,15 @@ function saveLocal(key = PREFERENCES_KEY, value = preferences) {
   }
 }
 
-// Typed font names wait for a pause; other changes sync at once so a quick close keeps them.
+// Continuous inputs (fonts, offsets, colors) wait for a pause; toggles sync immediately.
 function save(key) {
   saveLocal();
   syncWriter.write();
 
-  if (!key.endsWith("CustomFont")) {
+  const shouldDebounce =
+    key.endsWith("CustomFont") || key.startsWith("layoutOffset") || key.endsWith("Color");
+
+  if (!shouldDebounce) {
     syncWriter.flush();
   }
 }
@@ -325,6 +348,18 @@ function applyPreferences(updateAppearance = true) {
   void weather.update();
   void searchForm.updatePreview();
   void syncLogo3D();
+  logo3D?.updateColors();
+  shimmer?.updateColor();
+  tabTray.render();
+
+  if (!preferences.showSearchBar) {
+    if (document.activeElement === searchInput) {
+      searchInput.blur();
+    }
+
+    searchWrapper?.classList.remove("is-searching", "has-suggestions");
+    logo3D?.canvas.classList.remove("focused", "searching", "active");
+  }
 
   if (!preferences.showScratchpad && scratchpad.isOpen()) {
     scratchpad.close();
@@ -352,7 +387,7 @@ function loadSettingsStyle() {
   return settingsStyle;
 }
 
-$("open-settings").addEventListener("click", async () => {
+async function openSettings(sectionId) {
   if (settingsLoading) {
     return;
   }
@@ -392,6 +427,7 @@ $("open-settings").addEventListener("click", async () => {
         },
         onImportBackup(rawText) {
           const parsed = parseBackupPayload(rawText);
+
           if (parsed.error) {
             return { error: parsed.error };
           }
@@ -409,18 +445,23 @@ $("open-settings").addEventListener("click", async () => {
           }
 
           notify("Backup restored");
+
           return { ok: true };
         },
       });
     }
 
-    settings.open();
+    settings.open(sectionId);
   } catch {
     notify(translator.text("settingsError"));
   } finally {
     settingsLoading = false;
     $("open-settings").removeAttribute("aria-busy");
   }
+}
+
+$("open-settings").addEventListener("click", () => {
+  void openSettings();
 });
 
 function updatePreference(key, value) {
@@ -433,6 +474,20 @@ function updatePreference(key, value) {
     preferences.pageColor = getComputedStyle(document.documentElement)
       .getPropertyValue("--solid-default")
       .trim();
+  }
+
+  if (key === "accentMode" && value === accentModes.custom && !preferences.customAccentColor) {
+    preferences.customAccentColor = DEFAULT_CUSTOM_ACCENT;
+  }
+
+  if (key === "shimmerMode" && value === shimmerModes.custom) {
+    if (!preferences.shimmerBaseColor) {
+      preferences.shimmerBaseColor = DEFAULT_SHIMMER_BASE;
+    }
+
+    if (!preferences.shimmerBandColor) {
+      preferences.shimmerBandColor = DEFAULT_SHIMMER_BAND;
+    }
   }
 
   preferences[key] = value;
@@ -562,6 +617,8 @@ function renderSites() {
   if (showsSiteFavicons()) {
     void showSiteFavicons(row);
   }
+
+  tabTray.render();
 }
 
 if (showsSiteFavicons()) {

@@ -193,6 +193,10 @@ export function createSearchForm({
   });
 
   document.addEventListener("keydown", (event) => {
+    if (!getPreferences().showSearchBar) {
+      return;
+    }
+
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       input.focus();

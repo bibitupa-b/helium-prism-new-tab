@@ -108,7 +108,12 @@ for (const [name, colorScheme, preferences, background] of [
   ["dark device", "dark", { theme: "system", backdrop: "theme" }, "rgb(39, 41, 41)"],
   ["forced dark", "light", { theme: "dark", backdrop: "theme" }, "rgb(39, 41, 41)"],
   ["forced light", "dark", { theme: "light", backdrop: "theme" }, "rgb(255, 255, 255)"],
-  ["Blended dark", "dark", { theme: "dark", backdrop: "theme", background: "blend" }, "rgb(30, 32, 32)"],
+  [
+    "Blended dark",
+    "dark",
+    { theme: "dark", backdrop: "theme", background: "blend" },
+    "rgb(30, 32, 32)",
+  ],
   ["OLED black", "dark", { theme: "dark", backdrop: "theme", background: "oled" }, "rgb(0, 0, 0)"],
 ]) {
   test(`paints the ${name} background`, async ({ page }) => {

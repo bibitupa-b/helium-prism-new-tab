@@ -1,7 +1,11 @@
 dialog#settings {
   --group-inset: 16px;
   --control-height: 36px;
-  --tint: color-mix(in srgb, var(--shimmer-base, #151932) 52%, color-mix(in srgb, var(--accent) 12%, transparent));
+  --tint: color-mix(
+    in srgb,
+    var(--shimmer-base, #151932) 52%,
+    color-mix(in srgb, var(--accent) 12%, transparent)
+  );
   --border: color-mix(in srgb, var(--accent) 22%, color-mix(in srgb, var(--text) 14%, transparent));
   position: fixed;
   inset: 12px 12px 12px auto;

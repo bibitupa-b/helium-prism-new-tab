@@ -108,9 +108,9 @@ test("caches update checks for 24h unless forced", async () => {
 });
 
 test("shows OTA reminder only when native OTA and daily checks are off and not dismissed", () => {
-  expect(shouldShowOtaReminder({ hasNativeOta: false, checkUpdates: false, dismissed: false })).toBe(
-    true,
-  );
+  expect(
+    shouldShowOtaReminder({ hasNativeOta: false, checkUpdates: false, dismissed: false }),
+  ).toBe(true);
   expect(shouldShowOtaReminder({ hasNativeOta: true, checkUpdates: false, dismissed: false })).toBe(
     false,
   );

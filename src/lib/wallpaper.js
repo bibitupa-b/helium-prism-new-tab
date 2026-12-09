@@ -180,7 +180,7 @@ export function extractAccentFromPixels(pixels) {
 
     const midtoneBoost = Math.max(0.15, 1 - Math.abs(l - 0.5) * 1.4);
     const weight = alpha * s * s * midtoneBoost;
-    const index = Math.floor(((h % 360) + 360) % 360 / (360 / bucketCount)) % bucketCount;
+    const index = Math.floor((((h % 360) + 360) % 360) / (360 / bucketCount)) % bucketCount;
     const radians = (h * Math.PI) / 180;
     const bucket = buckets[index];
 

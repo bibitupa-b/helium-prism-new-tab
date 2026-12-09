@@ -1,11 +1,6 @@
 import { generateKeyPairSync } from "node:crypto";
 import { expect, test } from "bun:test";
-import {
-  buildUpdatesXml,
-  deriveExtensionId,
-  packCrx3,
-  verifyCrx3,
-} from "../scripts/crx3.js";
+import { buildUpdatesXml, deriveExtensionId, packCrx3, verifyCrx3 } from "../scripts/crx3.js";
 
 function createTestPrivateKey() {
   return generateKeyPairSync("rsa", {

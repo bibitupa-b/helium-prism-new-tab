@@ -13,6 +13,7 @@ The extension makes no external network requests by default. Translations, image
 and styles ship in the extension; custom fonts must already be installed on your device.
 
 ### Optional Updates & Weather
+
 - **Self-hosted CRX builds** include an `update_url` pointing to this repository's static GitHub Pages `updates.xml` feed so your browser can verify and apply signed `.crx` updates natively. Unpacked `.zip` builds omit `update_url`.
 - **Customize → Updates → Check for updates daily** is off by default. When enabled (or when you click **Check for updates** manually), the page fetches a static `latest.json` metadata file from GitHub Pages with no cookies, telemetry, or tracking identifiers.
 - **Customize → Widgets → Weather beside date** is off by default and only fetches from Open-Meteo after you enable it and enter a city manually.

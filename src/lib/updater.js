@@ -1,7 +1,5 @@
-export const LATEST_FEED_URL =
-  "https://bibitupa-b.github.io/helium-prism-new-tab/latest.json";
-export const REPO_RELEASES_URL =
-  "https://github.com/bibitupa-b/helium-prism-new-tab/releases";
+export const LATEST_FEED_URL = "https://bibitupa-b.github.io/helium-prism-new-tab/latest.json";
+export const REPO_RELEASES_URL = "https://github.com/bibitupa-b/helium-prism-new-tab/releases";
 
 const ALLOWED_REPO_PREFIX = "https://github.com/bibitupa-b/helium-prism-new-tab/";
 const UPDATE_CACHE_KEY = "helium_update_check";
@@ -79,9 +77,10 @@ export function validateLatestPayload(payload) {
   const releaseUrl = safeRepoUrl(payload.releaseUrl) || `${REPO_RELEASES_URL}/tag/v${version}`;
   const crxUrl = safeRepoUrl(payload.crxUrl);
   const zipUrl = safeRepoUrl(payload.zipUrl);
-  const tag = typeof payload.tag === "string" && /^v\d+\.\d+\.\d+$/.test(payload.tag)
-    ? payload.tag
-    : `v${version}`;
+  const tag =
+    typeof payload.tag === "string" && /^v\d+\.\d+\.\d+$/.test(payload.tag)
+      ? payload.tag
+      : `v${version}`;
   const publishedAt = typeof payload.publishedAt === "string" ? payload.publishedAt : "";
 
   return { version, tag, publishedAt, releaseUrl, crxUrl, zipUrl };

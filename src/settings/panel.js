@@ -235,7 +235,10 @@ export function createSettings({
   const showsPomodoro = (preferences) => preferences.showPomodoro;
 
   const dependencies = [
-    ["clock-position", (preferences) => showsClockBlock(preferences) && showsSearchBar(preferences)],
+    [
+      "clock-position",
+      (preferences) => showsClockBlock(preferences) && showsSearchBar(preferences),
+    ],
     ["time-format", showsClock],
     ["show-seconds", showsClock],
     ["clock-font", showsClock],
@@ -578,7 +581,8 @@ export function createSettings({
         const nextVersion = state.latest?.version ? `v${state.latest.version}` : "";
         statusEl.textContent = `${translator.text("updateAvailable")}: ${nextVersion}`.trim();
         statusEl.dataset.state = "available";
-        find("updates-summary").textContent = `${translator.text("updateAvailable")} · ${nextVersion}`;
+        find("updates-summary").textContent =
+          `${translator.text("updateAvailable")} · ${nextVersion}`;
         linksEl.hidden = false;
 
         if (state.latest?.crxUrl) {

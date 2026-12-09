@@ -305,10 +305,7 @@ export function evaluateExpression(rawInput) {
   }
 
   // Normalize "20% of 450" -> "(20 / 100) * 450"
-  const normalized = expr.replace(
-    /^(\d+(?:\.\d+)?)%\s+of\s+(.+)$/i,
-    "($1 / 100) * ($2)",
-  );
+  const normalized = expr.replace(/^(\d+(?:\.\d+)?)%\s+of\s+(.+)$/i, "($1 / 100) * ($2)");
 
   const tokens = tokenize(normalized);
 

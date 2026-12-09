@@ -60,7 +60,11 @@ test("extracts contrasting light and dark accents from chromatic pixels", () => 
   expect(accent.accentDark).toMatch(/^#[0-9a-f]{6}$/);
   expect(accent.accentLight).not.toBe(accent.accentDark);
 
-  const toRgb = (hex) => hex.slice(1).match(/../g).map((part) => Number.parseInt(part, 16));
+  const toRgb = (hex) =>
+    hex
+      .slice(1)
+      .match(/../g)
+      .map((part) => Number.parseInt(part, 16));
   const [lr, lg, lb] = toRgb(accent.accentLight);
   const [dr, dg, db] = toRgb(accent.accentDark);
 

@@ -139,7 +139,9 @@ function normalizeUrl(url) {
 
     return `${host}${path}`.toLowerCase();
   } catch {
-    return String(url || "").toLowerCase().replace(/\/$/, "");
+    return String(url || "")
+      .toLowerCase()
+      .replace(/\/$/, "");
   }
 }
 
@@ -250,7 +252,9 @@ export function createTabTray(
       }
     }
 
-    items.sort((a, b) => (b.count || 0) - (a.count || 0) || (b.lastVisit || 0) - (a.lastVisit || 0));
+    items.sort(
+      (a, b) => (b.count || 0) - (a.count || 0) || (b.lastVisit || 0) - (a.lastVisit || 0),
+    );
     const trayItems = items.slice(0, 4).map((item) => {
       const def = DEFAULT_TABS.find((d) => normalizeUrl(d.url) === normalizeUrl(item.url));
 

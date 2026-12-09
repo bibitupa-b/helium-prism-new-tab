@@ -38,7 +38,11 @@ const DISPLAY_SIZE = 96;
 function isDarkSurface() {
   const root = document.documentElement;
 
-  if (root.dataset.backdrop === "shimmer" && root.dataset.shimmerMode === "oled" && !root.dataset.wallpaper) {
+  if (
+    root.dataset.backdrop === "shimmer" &&
+    root.dataset.shimmerMode === "oled" &&
+    !root.dataset.wallpaper
+  ) {
     return true;
   }
 

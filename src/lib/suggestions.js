@@ -367,7 +367,10 @@ export function createSuggestions({
       clear();
     } else if (event.key === "Enter") {
       const selectedNode = selectedIndex >= 0 ? nodes[selectedIndex] : null;
-      if (selectedNode?.dataset.kind === "calc" || (activeCalc && selectedIndex === -1 && items.length === 0)) {
+      if (
+        selectedNode?.dataset.kind === "calc" ||
+        (activeCalc && selectedIndex === -1 && items.length === 0)
+      ) {
         event.preventDefault();
         event.stopPropagation();
         void copyCalcResult(activeCalc.raw);

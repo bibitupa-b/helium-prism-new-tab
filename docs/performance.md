@@ -9,20 +9,20 @@ Measured with `bun run metrics` (`scripts/metrics.js`) against the packaged exte
 - Unpacked `dist/`: **1713.3 KiB**
 - Distinct HTTP(S) URLs requested on startup: **0**
 
-| Default startup file | Uncompressed size |
-| --- | ---: |
-| `bootstrap.js` | 27.1 KiB |
-| `index.html` | 12.8 KiB |
-| `style.css` | 42.5 KiB |
-| `assets/app.js` (+ split chunks) | 122.5 KiB |
-| `assets/logo-3d-*.js` | 8.8 KiB |
-| `assets/shimmer-*.js` | 20.1 KiB |
-| **Total startup payload** | **233.9 KiB** |
+| Default startup file             | Uncompressed size |
+| -------------------------------- | ----------------: |
+| `bootstrap.js`                   |          27.1 KiB |
+| `index.html`                     |          12.8 KiB |
+| `style.css`                      |          42.5 KiB |
+| `assets/app.js` (+ split chunks) |         122.5 KiB |
+| `assets/logo-3d-*.js`            |           8.8 KiB |
+| `assets/shimmer-*.js`            |          20.1 KiB |
+| **Total startup payload**        |     **233.9 KiB** |
 
 | Metric (from navigation start) | First tab | Next 10: median | Next 10: p90 |
-| --- | ---: | ---: | ---: |
-| First contentful paint | 1068.0 ms | 186.0 ms | 284.0 ms |
-| Load event end | 312.5 ms | 123.5 ms | 231.4 ms |
+| ------------------------------ | --------: | --------------: | -----------: |
+| First contentful paint         | 1068.0 ms |        186.0 ms |     284.0 ms |
+| Load event end                 |  312.5 ms |        123.5 ms |     231.4 ms |
 
 ## Budgets (v1.3.0+)
 

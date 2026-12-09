@@ -1,4 +1,10 @@
-import { createHash, createPrivateKey, createPublicKey, createSign, createVerify } from "node:crypto";
+import {
+  createHash,
+  createPrivateKey,
+  createPublicKey,
+  createSign,
+  createVerify,
+} from "node:crypto";
 
 const CRX3_MAGIC = Buffer.from("Cr24", "ascii");
 const CRX3_VERSION = 3;

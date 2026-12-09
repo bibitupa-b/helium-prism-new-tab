@@ -47,6 +47,11 @@ bun run crx:keygen
 5. Before tagging a new release, add release highlights for the new version in `src/data/whats-new.json`
    so upgrading users see the one-time **What’s new** dialog.
 
+#### Recovering from a failed Pages deploy or bad CRX
+
+- **GitHub Pages deploy failed after release publication:** Go to **GitHub → Actions → Release → Run workflow** (`workflow_dispatch`) on `main` and enter the published tag (for example `v1.2.1`). The workflow re-verifies the published `.crx` (signature, SHA-256, Extension ID, manifest version, `update_url`, and monotonic version order) before redeploying `updates.xml` and `latest.json` under the shared `ota-pages-stable` concurrency group.
+- **A broken CRX was already installed by users:** Never overwrite or delete an existing tag to "roll back" `updates.xml` — Chromium ignores versions lower than or equal to the installed one, and the feed script refuses downgrades. Ship a fix under a strictly higher patch version (e.g. `v1.2.2`) so Helium pulls it cleanly.
+
 `bun run package` also creates these files locally in `release/`. The ZIP contains the
 contents of `dist/`, with `manifest.json` at its root. It includes privacy and license
 notices and contains no dependencies, tests, editor files, or credentials. Packaging

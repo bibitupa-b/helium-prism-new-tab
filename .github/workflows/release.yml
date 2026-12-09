@@ -3,27 +3,30 @@ name: Release
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Published release tag to re-verify and deploy to GitHub Pages (e.g. v1.2.1)"
+        required: true
+        type: string
 
 permissions: {}
 
 env:
   HUSKY: "0"
 
-concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   release:
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
     permissions:
       contents: write
       id-token: write
       attestations: write
-      pages: write
-    outputs:
-      has_pages: ${{ steps.check_pages.outputs.exists }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -41,19 +44,12 @@ jobs:
 
       - run: bun run build
 
-      - run: bun scripts/package.js
+      - name: Package and verify signed CRX3
+        run: bun scripts/package.js
         env:
           RELEASE_TAG: ${{ github.ref_name }}
+          REQUIRE_CRX: "1"
           CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
-
-      - name: Check OTA Pages output
-        id: check_pages
-        run: |
-          if [ -f pages/updates.xml ] && [ -f pages/latest.json ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Attest ZIP provenance
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
@@ -61,7 +57,6 @@ jobs:
           subject-path: release/*.zip
 
       - name: Attest CRX provenance
-        if: steps.check_pages.outputs.exists == 'true'
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
           subject-path: release/*.crx
@@ -75,45 +70,67 @@ jobs:
           cat <<EOF > release-install-notes.md
           ### Installation
 
-          #### Option 1: Signed \`.crx\` with Automatic GitHub OTA Updates (Recommended for Helium / Chromium)
+          #### Option 1: Signed \`.crx\` with Native GitHub OTA Updates (Verified on Helium)
           1. **Right-click** \`helium-prism-new-tab-${VERSION}.crx\` in the assets below and choose **Save link as…** (do **not** left-click the link directly, or Chromium will intercept it and show \`CRX_REQUIRED_PROOF_MISSING\`).
-          2. Open \`helium://extensions\` (or \`chrome://extensions\`) and enable **Developer mode**.
+          2. Open \`helium://extensions\` and enable **Developer mode**.
           3. Drag and drop the saved \`.crx\` file onto the extensions page and click **Add extension**.
-          4. Your browser will automatically check for signed OTA updates via GitHub Pages (\`updates.xml\`), or click **Update** on the extensions page anytime.
+          4. Helium checks signed OTA updates via GitHub Pages (\`updates.xml\`); click **Update** on \`helium://extensions\` anytime to apply a new release immediately.
 
           > **Switching from an unpacked install?** Export your settings in **Customize → Backup & restore → Export JSON**, remove the unpacked extension, install the \`.crx\`, and import your backup. Note that local Personal photo wallpapers are not included in v1 JSON backups.
 
-          #### Option 2: Unpacked \`.zip\` (Manual)
+          #### Option 2: Unpacked \`.zip\` (Chrome / Edge / Brave or manual installs)
           1. Download and extract \`helium-prism-new-tab-${VERSION}.zip\`.
-          2. Open \`helium://extensions\` (or \`chrome://extensions\`), enable **Developer mode**, click **Load unpacked**, and select the extracted folder.
+          2. Open \`chrome://extensions\` (or \`helium://extensions\`), enable **Developer mode**, click **Load unpacked**, and select the extracted folder.
           3. Check manually or enable daily release notifications in **Customize → Updates**.
 
           ---
           EOF
           gh release create "$RELEASE_TAG" release/* --verify-tag --title "Helium Prism New Tab $RELEASE_TAG" --notes-file release-install-notes.md --generate-notes
 
-      - name: Configure GitHub Pages
-        if: steps.check_pages.outputs.exists == 'true'
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-
-      - name: Upload OTA Pages artifact
-        if: steps.check_pages.outputs.exists == 'true'
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: pages
-
   deploy-pages:
     needs: release
-    if: needs.release.outputs.has_pages == 'true'
+    if: always() && (github.event_name == 'workflow_dispatch' || needs.release.result == 'success')
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
+    concurrency:
+      group: ota-pages-stable
+      cancel-in-progress: false
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: .bun-version
+
+      - run: bun install --frozen-lockfile
+
+      - name: Verify published CRX and generate OTA feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          EXISTING_TAGS="$(gh release list --exclude-drafts --exclude-pre-releases --limit 50 --json tagName)"
+          PUBLISHED_AT="$(gh release view "$TARGET_TAG" --json publishedAt --jq .publishedAt)"
+          RELEASE_TAG="$TARGET_TAG" \
+          EXISTING_RELEASE_TAGS="$EXISTING_TAGS" \
+          RELEASE_PUBLISHED_AT="$PUBLISHED_AT" \
+          bun scripts/deploy-ota-feed.js
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Upload OTA Pages artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: pages
+
       - name: Deploy OTA feed to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

@@ -50,18 +50,20 @@ A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — comb
 
 ## Installation
 
-### Option 1: Signed `.crx` with GitHub OTA Auto-Updates (Recommended for Helium / Chromium)
+### Option 1: Signed `.crx` with GitHub OTA Auto-Updates (Verified on Helium)
 
 1. Go to **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)**, **right-click** `helium-prism-new-tab-<version>.crx` and choose **Save link as…** to save it to disk.
    > **Important:** Do **not** left-click the `.crx` link directly — Chromium intercepts left-clicks on `.crx` links and shows `CRX_REQUIRED_PROOF_MISSING`. Always use **Right-click → Save link as…**.
-2. Open `helium://extensions` (or `chrome://extensions`) and enable **Developer mode** (top-right toggle).
+2. Open `helium://extensions` and enable **Developer mode** (top-right toggle).
 3. Drag and drop the saved `.crx` file onto the extensions page and click **Add extension**.
 4. Open a new tab and confirm keeping the new-tab change.
-5. Your browser now receives signed OTA updates automatically from GitHub Pages (`updates.xml`, permanent Extension ID: `mdggfngopaambloccjenlcicfjodkghd`), or you can click **Update** on `helium://extensions` anytime.
+5. Helium checks signed OTA updates from GitHub Pages (`updates.xml`, permanent Extension ID: `mdggfngopaambloccjenlcicfjodkghd`), or you can click **Update** on `helium://extensions` anytime to pull a new release immediately (note: GitHub Pages caches `updates.xml` for up to 10 minutes after a release).
+
+> **Other Chromium browsers (Chrome, Edge, Brave):** On Windows and macOS, mainstream Chromium browsers typically restrict sideloaded off-store `.crx` packages unless managed by enterprise policy. Use **Option 2 (Unpacked `.zip`)** on those browsers. Native `.crx` OTA updates are verified on **Helium**.
 
 > **Migrating from an unpacked ZIP install?** Export your setup first in **Customize → Backup & restore → Export JSON**, remove the unpacked extension, install the `.crx`, and import your JSON backup. Note that local **Personal photo** wallpapers are not included in v1 JSON backups, so keep your original image file handy if you use one.
 
-### Option 2: Unpacked `.zip` (Manual)
+### Option 2: Unpacked `.zip` (Manual / Other Chromium Browsers)
 
 1. Download `helium-prism-new-tab-<version>.zip` from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** and extract it.
 2. Open `helium://extensions` (or `chrome://extensions`) in your browser.

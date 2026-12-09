@@ -2,7 +2,7 @@
 
 ![Helium Prism New Tab](docs/assets/helium-prism-readme.png)
 
-**[Download latest release](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)**
+**[Download latest release](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** · **[OTA Update Feed](https://bibitupa-b.github.io/helium-prism-new-tab/)**
 
 A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — combining the **Helium Prism WebGL2 Shimmer**, an interactive **3D dithered Helium logo**, **10,000+ offline `!bangs`**, live search suggestions, quick-access tray, and 5 built-in productivity tools (**Inline Calculator**, **Quick Scratchpad**, **Synced Pomodoro Focus Timer**, **Opt-in Weather**, and **JSON Backup & Restore**).
 
@@ -34,6 +34,7 @@ A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — comb
 - **Synced Focus / Pomodoro Timer:** Compact top-left pill (`25:00`) that expands on click with **Start/Pause**, **Reset**, **Focus/Break** mode switching, customizable durations (`5–90 min` / `1–30 min`), live tab-title countdown (`24:15 · Focus`), cross-tab timestamp sync, and a gentle optional Web Audio chime.
 - **Privacy-First Weather (Off by Default):** Optional inline readout beside the date (`Tuesday, December 8 · 14°C Clear`). Zero network requests until enabled with a manual city; fetches via [Open-Meteo](https://open-meteo.com/) with 30-minute local caching, `°C`/`°F` selector, zero API keys, and zero geolocation.
 - **JSON Backup & Restore:** 1-click **Export JSON** and schema-validated **Import JSON** in **Customize → Backup & restore** covering all preferences, pinned sites, fonts, widgets, and scratchpad notes.
+- **GitHub OTA Auto-Updates & What’s New:** Signed **CRX3** builds auto-update natively via GitHub Pages (`updates.xml`). Unpacked installs stay strictly offline by default with a dismissible **Auto-update off** pill next to **Customize**, manual/opt-in daily checks in **Customize → Updates**, and a one-time offline **What’s new** modal after updates.
 
 ### Appearance & Performance
 - **Helium Prism WebGL2 Shimmer, Color Styles & 3D Dithered Logo:** Ships out of the box with **Dark + Prism Shimmer + 3D Helium Logo + JetBrains Mono**, plus full color customization: **Prism**, **Monochrome**, **Match wallpaper** (adaptive accent extraction), **Custom** accent color, **OLED Black** (`#000000`) theme/shimmer, custom Shimmer base & highlight colors, Light/Dark/System, custom installed fonts, and 37 interface languages.
@@ -43,18 +44,21 @@ A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — comb
 
 ## Installation
 
-### Option 1: Signed CRX with GitHub OTA Auto-Updates (Recommended for Helium / Chromium)
-1. Download the latest `.crx` from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)**.
-2. Open `helium://extensions` (or `chrome://extensions`) and enable **Developer mode**.
-3. Drag and drop the `.crx` file onto the extensions page and confirm installation.
-4. Your browser will automatically check for signed updates via GitHub Pages (`updates.xml`), or you can click **Update** on the extensions page anytime.
+### Option 1: Signed `.crx` with GitHub OTA Auto-Updates (Recommended for Helium / Chromium)
+1. Download `helium-prism-new-tab-<version>.crx` from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** (or via the **[OTA download page](https://bibitupa-b.github.io/helium-prism-new-tab/)**).
+2. Open `helium://extensions` (or `chrome://extensions`) and enable **Developer mode** (top-right toggle).
+3. Drag and drop the downloaded `.crx` file onto the extensions page and click **Add extension**.
+4. Open a new tab and confirm keeping the new-tab change.
+5. Your browser now receives signed OTA updates automatically from GitHub Pages (`updates.xml`, permanent Extension ID: `mdggfngopaambloccjenlcicfjodkghd`), or you can click **Update** on `helium://extensions` anytime.
 
-### Option 2: Unpacked ZIP (Manual)
-1. Download the latest `.zip` from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** and extract it.
-2. Open `chrome://extensions` (or `helium://extensions`) in your browser.
+> **Migrating from an unpacked ZIP install?** Export your setup first in **Customize → Backup & restore → Export JSON**, remove the unpacked extension, install the `.crx`, and import your JSON backup.
+
+### Option 2: Unpacked `.zip` (Manual)
+1. Download `helium-prism-new-tab-<version>.zip` from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** and extract it.
+2. Open `helium://extensions` (or `chrome://extensions`) in your browser.
 3. Enable **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the extracted folder (or `dist/` when building from source).
-5. Open a new tab and confirm keeping the new-tab change. You can enable daily release notifications or check manually in **Customize → Updates**.
+5. Open a new tab and confirm keeping the new-tab change. You can check manually or enable daily release notifications in **Customize → Updates**.
 
 *(For the full default typography, install [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono/releases) on your system, or pick any installed font in **Customize → Fonts**.)*
 
@@ -73,7 +77,8 @@ Other scripts:
 - `bun run dev` — build, watch `src/`, and preview on `http://127.0.0.1:4173`
 - `bun run lint` — run Oxlint (`--deny-warnings`)
 - `bun test` — run unit & build tests
-- `bun run package` — build and create release ZIP + SHA-256 checksum in `release/`
+- `bun run package` — build and create release `.zip`, signed `.crx` (when `crx-key.pem` or `CRX_PRIVATE_KEY` is present), SHA-256 checksums, and OTA feed (`pages/`)
+- `bun run crx:keygen` — generate a local RSA-2048 signing key (`crx-key.pem`, gitignored)
 
 ---
 

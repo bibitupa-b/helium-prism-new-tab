@@ -68,7 +68,26 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" release/* --verify-tag --title "Helium Prism New Tab $RELEASE_TAG" --generate-notes
+          VERSION="${RELEASE_TAG#v}"
+          cat <<EOF > release-install-notes.md
+          ### Installation
+
+          #### Option 1: Signed \`.crx\` with Automatic GitHub OTA Updates (Recommended for Helium / Chromium)
+          1. Download \`helium-prism-new-tab-${VERSION}.crx\` from the assets below.
+          2. Open \`helium://extensions\` (or \`chrome://extensions\`) and enable **Developer mode**.
+          3. Drag and drop the \`.crx\` file onto the extensions page and click **Add extension**.
+          4. Your browser will automatically check for signed OTA updates via GitHub Pages (\`updates.xml\`), or click **Update** on the extensions page anytime.
+
+          > **Switching from an unpacked install?** Export your settings in **Customize → Backup & restore → Export JSON**, remove the unpacked extension, install the \`.crx\`, and import your backup.
+
+          #### Option 2: Unpacked \`.zip\` (Manual)
+          1. Download and extract \`helium-prism-new-tab-${VERSION}.zip\`.
+          2. Open \`helium://extensions\` (or \`chrome://extensions\`), enable **Developer mode**, click **Load unpacked**, and select the extracted folder.
+          3. Check manually or enable daily release notifications in **Customize → Updates**.
+
+          ---
+          EOF
+          gh release create "$RELEASE_TAG" release/* --verify-tag --title "Helium Prism New Tab $RELEASE_TAG" --notes-file release-install-notes.md --generate-notes
 
       - name: Configure GitHub Pages
         if: steps.check_pages.outputs.exists == 'true'

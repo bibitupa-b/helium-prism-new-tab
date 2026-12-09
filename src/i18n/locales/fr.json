@@ -96,5 +96,22 @@
   "showSearchBar": "Afficher la barre de recherche",
   "quickAccessSource": "Source d’accès rapide",
   "quickAccessAuto": "Récents / Auto",
-  "quickAccessEmpty": "Ajoutez des sites épinglés dans Personnaliser"
+  "quickAccessEmpty": "Ajoutez des sites épinglés dans Personnaliser",
+  "otaOffReminder": "Mises à jour auto désactivées",
+  "dismissOtaReminder": "Masquer le rappel de mise à jour",
+  "whatsNewTitle": "Nouveautés",
+  "whatsNewClose": "Fermer",
+  "whatsNewGotIt": "Compris",
+  "releaseNotes": "Notes de version",
+  "updates": "Mises à jour",
+  "checkUpdatesAuto": "Vérifier les mises à jour chaque jour",
+  "checkUpdatesAutoHelp": "Désactivé par défaut. Une fois activé, vérifie GitHub Pages une fois par jour pour les nouvelles versions. Sans télémétrie ni suivi.",
+  "checkForUpdates": "Vérifier les mises à jour",
+  "checkingUpdates": "Vérification…",
+  "updatesUpToDate": "Vous êtes à jour",
+  "updateAvailable": "Mise à jour disponible",
+  "updateCheckError": "Impossible de vérifier les mises à jour.",
+  "otaChannelNative": "Mises à jour auto actives (CRX)",
+  "otaChannelManual": "Installation manuelle (Unpacked)",
+  "downloadCrx": "Télécharger CRX"
 }

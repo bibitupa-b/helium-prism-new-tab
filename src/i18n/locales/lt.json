@@ -96,5 +96,22 @@
   "showSearchBar": "Rodyti paieškos juostą",
   "quickAccessSource": "Greitos prieigos šaltinis",
   "quickAccessAuto": "Naujausi / Auto",
-  "quickAccessEmpty": "Pridėkite prisegtų svetainių skiltyje Tinkinti"
+  "quickAccessEmpty": "Pridėkite prisegtų svetainių skiltyje Tinkinti",
+  "otaOffReminder": "Autom. naujinimas išjungtas",
+  "dismissOtaReminder": "Slėpti naujinimo priminimą",
+  "whatsNewTitle": "Kas naujo",
+  "whatsNewClose": "Uždaryti",
+  "whatsNewGotIt": "Supratau",
+  "releaseNotes": "Leidimo pastabos",
+  "updates": "Atnaujinimai",
+  "checkUpdatesAuto": "Tikrinti atnaujinimus kasdien",
+  "checkUpdatesAutoHelp": "Išjungta pagal numatytuosius nustatymus. Įjungus kartą per dieną tikrina GitHub Pages dėl naujų versijų. Be telemetrijos ir sekimo.",
+  "checkForUpdates": "Tikrinti atnaujinimus",
+  "checkingUpdates": "Tikrinama…",
+  "updatesUpToDate": "Naudojate naujausią versiją",
+  "updateAvailable": "Yra atnaujinimas",
+  "updateCheckError": "Nepavyko patikrinti atnaujinimų.",
+  "otaChannelNative": "Automatiniai atnaujinimai (CRX)",
+  "otaChannelManual": "Rankinis diegimas (Unpacked)",
+  "downloadCrx": "Atsisiųsti CRX"
 }

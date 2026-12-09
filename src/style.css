@@ -1849,3 +1849,253 @@ kbd {
   border-color: rgba(248, 113, 113, 0.55);
   color: #fca5a5;
 }
+
+/* Subtle "Auto-update off" reminder pill next to Customize */
+.ota-reminder {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, color-mix(in srgb, var(--text) 14%, transparent));
+  background: color-mix(in srgb, var(--shimmer-base, var(--surface)) 54%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.ota-reminder-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px 8px 11px;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.ota-reminder-link:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.ota-reminder-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.ota-reminder-dismiss {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border-left: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.ota-reminder-dismiss:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.ota-reminder-dismiss svg {
+  width: 13px;
+  height: 13px;
+}
+
+.settings-button.has-update::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* One-time "What's new" modal dialog */
+.whats-new-dialog {
+  width: min(460px, calc(100vw - 32px));
+  max-height: min(82dvh, 560px);
+  margin: auto;
+  padding: 22px 24px;
+  overflow-y: auto;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, color-mix(in srgb, var(--text) 14%, transparent));
+  background: color-mix(in srgb, var(--shimmer-base, var(--panel)) 84%, transparent);
+  backdrop-filter: blur(30px) saturate(140%);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  color: var(--text);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.44),
+    0 0 36px color-mix(in srgb, var(--accent) 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 12%, transparent);
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity 200ms ease,
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete;
+}
+
+.whats-new-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.whats-new-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.whats-new-dialog::backdrop {
+  background: rgba(8, 10, 24, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete;
+}
+
+.whats-new-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .whats-new-dialog[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+
+  .whats-new-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.whats-new-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.whats-new-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.whats-new-heading h1 {
+  margin: 0;
+  min-height: 0;
+  font-family: var(--interface-font, system-ui, sans-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.whats-new-version {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  color: var(--accent);
+  font-family: var(--mono-font, monospace);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.whats-new-close {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--secondary);
+}
+
+.whats-new-close:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  color: var(--text);
+}
+
+.whats-new-close svg {
+  width: 17px;
+  height: 17px;
+}
+
+.whats-new-list {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--secondary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.whats-new-list li::marker {
+  color: var(--accent);
+}
+
+.whats-new-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.whats-new-link {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.whats-new-link:hover {
+  text-decoration: underline;
+}
+
+.whats-new-confirm {
+  padding: 8px 18px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #0b0e1f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.whats-new-confirm:hover {
+  filter: brightness(1.08);
+}
+
+@supports (color: color(from red xyz x y z)) and (opacity: sign(1)) {
+  .whats-new-confirm {
+    --wcag-y-threshold: 0.17913;
+    --y: max(0, sign(var(--wcag-y-threshold) - y));
+    color: color(from var(--accent) xyz calc(var(--y) * 0.9505) var(--y) calc(var(--y) * 1.089));
+  }
+}
+
+@supports (color: contrast-color(red)) {
+  .whats-new-confirm {
+    color: contrast-color(var(--accent));
+  }
+}

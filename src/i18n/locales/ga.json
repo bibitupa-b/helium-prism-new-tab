@@ -96,5 +96,22 @@
   "showSearchBar": "Taispeáin an barra cuardaigh",
   "quickAccessSource": "Foinse rochtana tapa",
   "quickAccessAuto": "Le déanaí / Uathoibríoch",
-  "quickAccessEmpty": "Cuir suíomhanna pionnáilte leis i Saincheap"
+  "quickAccessEmpty": "Cuir suíomhanna pionnáilte leis i Saincheap",
+  "otaOffReminder": "Uath-nuashonrú as",
+  "dismissOtaReminder": "Cuir an meabhrúchán nuashonraithe as",
+  "whatsNewTitle": "Cad atá nua",
+  "whatsNewClose": "Dún",
+  "whatsNewGotIt": "Tuigim",
+  "releaseNotes": "Nótaí eisiúna",
+  "updates": "Nuashonruithe",
+  "checkUpdatesAuto": "Seiceáil le haghaidh nuashonruithe go laethúil",
+  "checkUpdatesAutoHelp": "As de réir réamhshocraithe. Nuair a bheidh sé ar siúl, seiceálann sé GitHub Pages uair sa lá le haghaidh leaganacha nua. Gan rianú.",
+  "checkForUpdates": "Seiceáil nuashonruithe",
+  "checkingUpdates": "Ag seiceáil…",
+  "updatesUpToDate": "Tá an leagan is déanaí agat",
+  "updateAvailable": "Nuashonrú ar fáil",
+  "updateCheckError": "Níorbh fhéidir nuashonruithe a sheiceáil.",
+  "otaChannelNative": "Uath-nuashonrú cumasaithe (CRX)",
+  "otaChannelManual": "Suiteáil láimhe (Unpacked)",
+  "downloadCrx": "Íoslódáil CRX"
 }

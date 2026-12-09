@@ -37,6 +37,18 @@ import { createScratchpad } from "./lib/scratchpad.js";
 import { createPomodoro } from "./lib/pomodoro.js";
 import { createWeather } from "./lib/weather.js";
 import { buildBackupPayload, downloadBackup, parseBackupPayload } from "./lib/backup.js";
+import {
+  checkForUpdates,
+  compareSemver,
+  dismissOtaReminder,
+  getInstallInfo,
+  isOtaReminderDismissed,
+  readCachedUpdateCheck,
+  shouldShowOtaReminder,
+  UPDATE_STATUS,
+} from "./lib/updater.js";
+import { createWhatsNewDialog } from "./lib/whats-new.js";
+import whatsNewCatalog from "./data/whats-new.json";
 
 function showStoredWallpaper() {
   const id = document.documentElement.dataset.wallpaper;
@@ -137,8 +149,86 @@ const $ = (id) => document.getElementById(id);
 // bootstrap.js runs first and has already validated and applied these.
 let preferences = window.__heliumTabPreferences;
 let pinned = window.__heliumTabSites ?? loadPinnedSites();
+const hadStoredPreferences = Boolean(window.__heliumTabHadPreferences);
 delete window.__heliumTabPreferences;
 delete window.__heliumTabSites;
+delete window.__heliumTabHadPreferences;
+
+const installInfo = getInstallInfo(typeof __APP_VERSION__ === "string" ? __APP_VERSION__ : "0.0.0");
+let updateState = {
+  status: UPDATE_STATUS.idle,
+  currentVersion: installInfo.version,
+  latest: null,
+};
+
+const cachedUpdate = readCachedUpdateCheck();
+
+if (cachedUpdate) {
+  const hasUpdate = compareSemver(cachedUpdate.latest.version, installInfo.version) > 0;
+  updateState = {
+    status: hasUpdate ? UPDATE_STATUS.available : UPDATE_STATUS.upToDate,
+    currentVersion: installInfo.version,
+    latest: cachedUpdate.latest,
+    checkedAt: cachedUpdate.checkedAt,
+  };
+}
+
+const whatsNew = createWhatsNewDialog({
+  dialog: $("whats-new-dialog"),
+  versionEl: $("whats-new-version"),
+  listEl: $("whats-new-list"),
+  releaseLinkEl: $("whats-new-release-link"),
+  currentVersion: installInfo.version,
+  catalog: whatsNewCatalog,
+});
+
+function syncOtaReminder() {
+  const reminder = $("ota-reminder");
+  const settingsBtn = $("open-settings");
+
+  if (settingsBtn) {
+    settingsBtn.classList.toggle("has-update", updateState.status === UPDATE_STATUS.available);
+  }
+
+  if (!reminder) {
+    return;
+  }
+
+  const show =
+    updateState.status !== UPDATE_STATUS.available &&
+    shouldShowOtaReminder({
+      hasNativeOta: installInfo.hasNativeOta,
+      checkUpdates: preferences.checkUpdates,
+      dismissed: isOtaReminderDismissed(),
+    });
+
+  reminder.hidden = !show;
+}
+
+async function runUpdateCheck({ force = false } = {}) {
+  updateState = { ...updateState, status: UPDATE_STATUS.checking };
+  settings?.refresh();
+
+  const result = await checkForUpdates({
+    currentVersion: installInfo.version,
+    force,
+  });
+
+  updateState = result;
+  syncOtaReminder();
+  settings?.refresh();
+
+  return result;
+}
+
+$("ota-reminder-open")?.addEventListener("click", () => {
+  void openSettings("updates-settings");
+});
+
+$("ota-reminder-dismiss")?.addEventListener("click", () => {
+  dismissOtaReminder();
+  syncOtaReminder();
+});
 
 const translator = createTranslator();
 const clock = createClock({ clock: $("clock"), date: $("date"), container: $("clock-block") });
@@ -364,6 +454,8 @@ function applyPreferences(updateAppearance = true) {
   if (!preferences.showScratchpad && scratchpad.isOpen()) {
     scratchpad.close();
   }
+
+  syncOtaReminder();
 }
 
 let settings;
@@ -405,6 +497,8 @@ async function openSettings(sectionId) {
       settings = createSettings({
         getPreferences: () => preferences,
         getPinnedSites: () => pinned.sites,
+        getInstallInfo: () => installInfo,
+        getUpdateState: () => updateState,
         hasUnsyncedChanges: () => unsyncedItems.size > 0,
         translator,
         languages,
@@ -414,6 +508,14 @@ async function openSettings(sectionId) {
           }
 
           updatePreference(key, value);
+
+          if (key === "checkUpdates" && value) {
+            void runUpdateCheck({ force: false });
+          }
+        },
+        onCheckUpdates: () => runUpdateCheck({ force: true }),
+        onOpenWhatsNew() {
+          whatsNew.open();
         },
         onPinnedSitesChange: updatePinnedSites,
         onExportBackup() {
@@ -495,7 +597,14 @@ function updatePreference(key, value) {
   preferenceChanges++;
 
   if (key === "language") {
-    void updateLanguage();
+    void updateLanguage().then(() => {
+  syncOtaReminder();
+  whatsNew.checkAndShowOnStartup(hadStoredPreferences);
+
+  if (preferences.checkUpdates) {
+    void runUpdateCheck({ force: false });
+  }
+});
   } else if (key.endsWith("Font")) {
     applyAppearance(preferences);
   } else {
@@ -691,7 +800,14 @@ void readSyncedSnapshot(() => siteChanges, PINNED_SITES_KEY).then(({ value, stal
   }
 });
 
-void updateLanguage();
+void updateLanguage().then(() => {
+  syncOtaReminder();
+  whatsNew.checkAndShowOnStartup(hadStoredPreferences);
+
+  if (preferences.checkUpdates) {
+    void runUpdateCheck({ force: false });
+  }
+});
 
 async function updateLanguage(updateAppearance = false) {
   const selection = resolveLanguage(preferences.language, navigator.languages);
@@ -715,6 +831,13 @@ async function updateLanguage(updateAppearance = false) {
 
 window.addEventListener("languagechange", () => {
   if (preferences.language === "auto") {
-    void updateLanguage();
+    void updateLanguage().then(() => {
+  syncOtaReminder();
+  whatsNew.checkAndShowOnStartup(hadStoredPreferences);
+
+  if (preferences.checkUpdates) {
+    void runUpdateCheck({ force: false });
+  }
+});
   }
 });

@@ -205,6 +205,27 @@
           </svg>
           <span>Notes</span>
         </button>
+        <div id="ota-reminder" class="ota-reminder" hidden>
+          <button
+            id="ota-reminder-open"
+            class="ota-reminder-link"
+            type="button"
+          >
+            <span class="ota-reminder-dot" aria-hidden="true"></span>
+            <span data-i18n="otaOffReminder">Auto-update off</span>
+          </button>
+          <button
+            id="ota-reminder-dismiss"
+            class="ota-reminder-dismiss"
+            type="button"
+            aria-label="Dismiss update reminder"
+            data-i18n-label="dismissOtaReminder"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m7 7 10 10M17 7 7 17" />
+            </svg>
+          </button>
+        </div>
         <button
           class="settings-button"
           id="open-settings"
@@ -253,6 +274,56 @@
         </div>
       </div>
     </aside>
+
+    <dialog
+      id="whats-new-dialog"
+      class="whats-new-dialog"
+      closedby="any"
+      aria-labelledby="whats-new-title"
+    >
+      <div class="whats-new-header">
+        <div class="whats-new-heading">
+          <h1 id="whats-new-title" data-i18n="whatsNewTitle">What’s new</h1>
+          <span id="whats-new-version" class="whats-new-version"></span>
+        </div>
+        <form method="dialog">
+          <button
+            class="whats-new-close"
+            type="submit"
+            aria-label="Close"
+            data-i18n-label="whatsNewClose"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </form>
+      </div>
+      <ul id="whats-new-list" class="whats-new-list"></ul>
+      <div class="whats-new-footer">
+        <a
+          id="whats-new-release-link"
+          class="whats-new-link"
+          href="https://github.com/bibitupa-b/helium-prism-new-tab/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="releaseNotes"
+        >
+          Release notes
+        </a>
+        <form method="dialog">
+          <button
+            class="whats-new-confirm"
+            type="submit"
+            value="ok"
+            autofocus
+            data-i18n="whatsNewGotIt"
+          >
+            Got it
+          </button>
+        </form>
+      </div>
+    </dialog>
 
     <p id="status" class="toast" role="status"></p>
   </body>

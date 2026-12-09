@@ -96,5 +96,22 @@
   "showSearchBar": "Arama çubuğunu göster",
   "quickAccessSource": "Hızlı erişim kaynağı",
   "quickAccessAuto": "Son kullanılanlar / Otomatik",
-  "quickAccessEmpty": "Özelleştir bölümünden sabitlenmiş siteler ekleyin"
+  "quickAccessEmpty": "Özelleştir bölümünden sabitlenmiş siteler ekleyin",
+  "otaOffReminder": "Otomatik güncelleme kapalı",
+  "dismissOtaReminder": "Güncelleme hatırlatıcısını kapat",
+  "whatsNewTitle": "Yenilikler",
+  "whatsNewClose": "Kapat",
+  "whatsNewGotIt": "Anladım",
+  "releaseNotes": "Sürüm notları",
+  "updates": "Güncellemeler",
+  "checkUpdatesAuto": "Güncellemeleri günlük denetle",
+  "checkUpdatesAutoHelp": "Varsayılan olarak kapalıdır. Açıldığında günde bir kez GitHub Pages üzerinden yeni sürümleri denetler. Telemetri veya izleme yoktur.",
+  "checkForUpdates": "Güncellemeleri denetle",
+  "checkingUpdates": "Denetleniyor…",
+  "updatesUpToDate": "Güncelsiniz",
+  "updateAvailable": "Güncelleme mevcut",
+  "updateCheckError": "Güncellemeler denetlenemedi.",
+  "otaChannelNative": "Otomatik güncelleme etkin (CRX)",
+  "otaChannelManual": "Elle kurulum (Unpacked)",
+  "downloadCrx": "CRX indir"
 }

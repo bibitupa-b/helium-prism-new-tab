@@ -41,13 +41,20 @@ A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — comb
 
 ---
 
-## Installation (Unpacked)
+## Installation
 
-1. Download the latest ZIP from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** and extract it.
+### Option 1: Signed CRX with GitHub OTA Auto-Updates (Recommended for Helium / Chromium)
+1. Download the latest `.crx` from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)**.
+2. Open `helium://extensions` (or `chrome://extensions`) and enable **Developer mode**.
+3. Drag and drop the `.crx` file onto the extensions page and confirm installation.
+4. Your browser will automatically check for signed updates via GitHub Pages (`updates.xml`), or you can click **Update** on the extensions page anytime.
+
+### Option 2: Unpacked ZIP (Manual)
+1. Download the latest `.zip` from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** and extract it.
 2. Open `chrome://extensions` (or `helium://extensions`) in your browser.
 3. Enable **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the extracted folder (or `dist/` when building from source).
-5. Open a new tab and confirm keeping the new-tab change.
+5. Open a new tab and confirm keeping the new-tab change. You can enable daily release notifications or check manually in **Customize → Updates**.
 
 *(For the full default typography, install [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono/releases) on your system, or pick any installed font in **Customize → Fonts**.)*
 

@@ -96,5 +96,22 @@
   "showSearchBar": "Zoekbalk tonen",
   "quickAccessSource": "Bron voor snelle toegang",
   "quickAccessAuto": "Recent / Auto",
-  "quickAccessEmpty": "Voeg vastgemaakte sites toe in Aanpassen"
+  "quickAccessEmpty": "Voeg vastgemaakte sites toe in Aanpassen",
+  "otaOffReminder": "Auto-update uit",
+  "dismissOtaReminder": "Updateherinnering verbergen",
+  "whatsNewTitle": "Wat is er nieuw",
+  "whatsNewClose": "Sluiten",
+  "whatsNewGotIt": "Begrepen",
+  "releaseNotes": "Releaseopmerkingen",
+  "updates": "Updates",
+  "checkUpdatesAuto": "Dagelijks controleren op updates",
+  "checkUpdatesAutoHelp": "Standaard uit. Controleert indien ingeschakeld eenmaal per dag GitHub Pages op nieuwe versies. Geen telemetrie of tracking.",
+  "checkForUpdates": "Controleren op updates",
+  "checkingUpdates": "Controleren…",
+  "updatesUpToDate": "Je bent up-to-date",
+  "updateAvailable": "Update beschikbaar",
+  "updateCheckError": "Kan niet op updates controleren.",
+  "otaChannelNative": "Automatische updates actief (CRX)",
+  "otaChannelManual": "Handmatige installatie (Unpacked)",
+  "downloadCrx": "CRX downloaden"
 }

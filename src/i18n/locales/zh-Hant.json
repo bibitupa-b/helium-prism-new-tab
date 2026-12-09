@@ -96,5 +96,22 @@
   "showSearchBar": "顯示搜尋列",
   "quickAccessSource": "快速存取來源",
   "quickAccessAuto": "最近 / 自動",
-  "quickAccessEmpty": "在自訂中新增釘選網站"
+  "quickAccessEmpty": "在自訂中新增釘選網站",
+  "otaOffReminder": "自動更新已關閉",
+  "dismissOtaReminder": "關閉更新提醒",
+  "whatsNewTitle": "最新功能",
+  "whatsNewClose": "關閉",
+  "whatsNewGotIt": "知道了",
+  "releaseNotes": "發行說明",
+  "updates": "更新",
+  "checkUpdatesAuto": "每日檢查更新",
+  "checkUpdatesAutoHelp": "預設關閉。啟用後每天透過 GitHub Pages 檢查一次新版本，無遙測或追蹤。",
+  "checkForUpdates": "檢查更新",
+  "checkingUpdates": "正在檢查…",
+  "updatesUpToDate": "已是最新版本",
+  "updateAvailable": "有可用更新",
+  "updateCheckError": "無法檢查更新。",
+  "otaChannelNative": "已啟用自動更新 (CRX)",
+  "otaChannelManual": "手動安裝 (Unpacked)",
+  "downloadCrx": "下載 CRX"
 }

@@ -96,5 +96,22 @@
   "showSearchBar": "Näytä hakupalkki",
   "quickAccessSource": "Pikakäytön lähde",
   "quickAccessAuto": "Viimeisimmät / Auto",
-  "quickAccessEmpty": "Lisää kiinnitettyjä sivustoja kohdassa Mukauta"
+  "quickAccessEmpty": "Lisää kiinnitettyjä sivustoja kohdassa Mukauta",
+  "otaOffReminder": "Automaattipäivitys pois",
+  "dismissOtaReminder": "Sulje päivitysmuistutus",
+  "whatsNewTitle": "Mitä uutta",
+  "whatsNewClose": "Sulje",
+  "whatsNewGotIt": "Selvä",
+  "releaseNotes": "Julkaisutiedot",
+  "updates": "Päivitykset",
+  "checkUpdatesAuto": "Tarkista päivitykset päivittäin",
+  "checkUpdatesAutoHelp": "Pois päältä oletuksena. Käytössä ollessaan tarkistaa uudet julkaisut GitHub Pagesista kerran päivässä. Ei telemetriaa tai seurantaa.",
+  "checkForUpdates": "Tarkista päivitykset",
+  "checkingUpdates": "Tarkistetaan…",
+  "updatesUpToDate": "Käytät uusinta versiota",
+  "updateAvailable": "Päivitys saatavilla",
+  "updateCheckError": "Päivitysten tarkistus epäonnistui.",
+  "otaChannelNative": "Automaattipäivitykset käytössä (CRX)",
+  "otaChannelManual": "Manuaalinen asennus (Unpacked)",
+  "downloadCrx": "Lataa CRX"
 }

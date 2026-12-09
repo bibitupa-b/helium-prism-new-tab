@@ -96,5 +96,22 @@
   "showSearchBar": "Afișează bara de căutare",
   "quickAccessSource": "Sursă acces rapid",
   "quickAccessAuto": "Recente / Automat",
-  "quickAccessEmpty": "Adaugă site-uri fixate în Personalizează"
+  "quickAccessEmpty": "Adaugă site-uri fixate în Personalizează",
+  "otaOffReminder": "Actualizare automată oprită",
+  "dismissOtaReminder": "Ascunde notificarea de actualizare",
+  "whatsNewTitle": "Noutăți",
+  "whatsNewClose": "Închide",
+  "whatsNewGotIt": "Am înțeles",
+  "releaseNotes": "Note de lansare",
+  "updates": "Actualizări",
+  "checkUpdatesAuto": "Verifică actualizările zilnic",
+  "checkUpdatesAutoHelp": "Dezactivat implicit. Când este activat, verifică GitHub Pages o dată pe zi pentru versiuni noi. Fără telemetrie sau urmărire.",
+  "checkForUpdates": "Verifică actualizările",
+  "checkingUpdates": "Se verifică…",
+  "updatesUpToDate": "Ești la zi",
+  "updateAvailable": "Actualizare disponibilă",
+  "updateCheckError": "Nu s-au putut verifica actualizările.",
+  "otaChannelNative": "Actualizări automate active (CRX)",
+  "otaChannelManual": "Instalare manuală (Unpacked)",
+  "downloadCrx": "Descarcă CRX"
 }

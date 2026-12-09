@@ -96,5 +96,22 @@
   "showSearchBar": "Visa sökfält",
   "quickAccessSource": "Källa för snabbåtkomst",
   "quickAccessAuto": "Senaste / Auto",
-  "quickAccessEmpty": "Lägg till fästa webbplatser i Anpassa"
+  "quickAccessEmpty": "Lägg till fästa webbplatser i Anpassa",
+  "otaOffReminder": "Auto-uppdatering av",
+  "dismissOtaReminder": "Dölj uppdateringspåminnelse",
+  "whatsNewTitle": "Nyheter",
+  "whatsNewClose": "Stäng",
+  "whatsNewGotIt": "Uppfattat",
+  "releaseNotes": "Versionsanteckningar",
+  "updates": "Uppdateringar",
+  "checkUpdatesAuto": "Sök efter uppdateringar dagligen",
+  "checkUpdatesAutoHelp": "Av som standard. När aktiverat kontrolleras GitHub Pages en gång per dag efter nya versioner. Ingen telemetri eller spårning.",
+  "checkForUpdates": "Sök efter uppdateringar",
+  "checkingUpdates": "Söker…",
+  "updatesUpToDate": "Du har senaste versionen",
+  "updateAvailable": "Uppdatering tillgänglig",
+  "updateCheckError": "Kunde inte söka efter uppdateringar.",
+  "otaChannelNative": "Auto-uppdatering aktiv (CRX)",
+  "otaChannelManual": "Manuell installation (Unpacked)",
+  "downloadCrx": "Ladda ner CRX"
 }

@@ -96,5 +96,22 @@
   "showSearchBar": "Mostra la barra de cerca",
   "quickAccessSource": "Origen d’accés ràpid",
   "quickAccessAuto": "Recents / Automàtic",
-  "quickAccessEmpty": "Afegeix llocs fixats a Personalitza"
+  "quickAccessEmpty": "Afegeix llocs fixats a Personalitza",
+  "otaOffReminder": "Actualització automàtica desactivada",
+  "dismissOtaReminder": "Amaga el recordatori d’actualització",
+  "whatsNewTitle": "Novetats",
+  "whatsNewClose": "Tanca",
+  "whatsNewGotIt": "Entesos",
+  "releaseNotes": "Notes de la versió",
+  "updates": "Actualitzacions",
+  "checkUpdatesAuto": "Comprova actualitzacions diàriament",
+  "checkUpdatesAutoHelp": "Desactivat per defecte. Quan s’activa, comprova GitHub Pages un cop al dia per a noves versions. Sense telemetria ni seguiment.",
+  "checkForUpdates": "Comprova actualitzacions",
+  "checkingUpdates": "S’està comprovant…",
+  "updatesUpToDate": "Estàs al dia",
+  "updateAvailable": "Actualització disponible",
+  "updateCheckError": "No s’han pogut comprovar les actualitzacions.",
+  "otaChannelNative": "Actualitzacions automàtiques (CRX)",
+  "otaChannelManual": "Instal·lació manual (Unpacked)",
+  "downloadCrx": "Baixa el CRX"
 }

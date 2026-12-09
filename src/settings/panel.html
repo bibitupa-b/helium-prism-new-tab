@@ -668,6 +668,68 @@
       <p id="backup-status" class="sync-status" role="status"></p>
     </details>
 
+    <details class="settings-section" id="updates-settings">
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" />
+        </svg>
+        <span data-i18n="updates">Updates</span>
+        <small id="updates-summary"></small>
+      </summary>
+
+      <div class="updates-meta">
+        <span id="updates-version" class="updates-badge"></span>
+        <span id="updates-channel" class="updates-channel"></span>
+      </div>
+
+      <div class="setting">
+        <label for="check-updates" data-i18n="checkUpdatesAuto">Check for updates daily</label>
+        <input
+          id="check-updates"
+          type="checkbox"
+          role="switch"
+          aria-describedby="check-updates-help"
+        />
+      </div>
+
+      <p id="check-updates-help" class="setting-help" data-i18n="checkUpdatesAutoHelp">
+        Off by default. When enabled, checks GitHub Pages once a day for new releases. No telemetry
+        or tracking.
+      </p>
+
+      <div class="backup-actions">
+        <button id="check-updates-now" class="backup-button" type="button" data-i18n="checkForUpdates">
+          Check for updates
+        </button>
+        <button id="open-whats-new" class="backup-button" type="button" data-i18n="whatsNewTitle">
+          What’s new
+        </button>
+      </div>
+
+      <p id="updates-status" class="updates-status" role="status"></p>
+
+      <div id="updates-links" class="updates-links" hidden>
+        <a
+          id="updates-download-crx"
+          class="backup-button updates-download-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="downloadCrx"
+        >
+          Download CRX
+        </a>
+        <a
+          id="updates-release-notes"
+          class="backup-button updates-download-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="releaseNotes"
+        >
+          Release notes
+        </a>
+      </div>
+    </details>
+
     <div class="setting">
       <label for="language" class="language-label">
         <svg viewBox="0 0 24 24" aria-hidden="true">

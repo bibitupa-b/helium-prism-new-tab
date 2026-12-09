@@ -105,6 +105,7 @@ export async function build() {
     splitting: true,
     minify: true,
     modulePreload: false,
+    define: { __APP_VERSION__: JSON.stringify(version) },
     // Entry names are referenced from index.html; chunk hashes keep split names unique.
     naming: { entry: "[name].[ext]", chunk: "[name]-[hash].[ext]" },
   });

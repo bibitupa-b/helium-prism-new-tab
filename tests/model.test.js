@@ -185,4 +185,7 @@ test("validates accent and shimmer color preferences", () => {
     accentMode: "prism",
     customAccentColor: "",
   });
+  expect(defaults.checkUpdates).toBe(false);
+  expect(readPreferences({ checkUpdates: true }).checkUpdates).toBe(true);
+  expect(readPreferences({ checkUpdates: "yes" }).checkUpdates).toBe(false);
 });

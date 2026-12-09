@@ -96,5 +96,22 @@
   "showSearchBar": "Prikaži iskalno vrstico",
   "quickAccessSource": "Vir hitrega dostopa",
   "quickAccessAuto": "Nedavno / Samodejno",
-  "quickAccessEmpty": "Dodajte pripeta mesta v Prilagodi"
+  "quickAccessEmpty": "Dodajte pripeta mesta v Prilagodi",
+  "otaOffReminder": "Samodejno posodabljanje izkl.",
+  "dismissOtaReminder": "Skrij opomnik za posodobitve",
+  "whatsNewTitle": "Kaj je novega",
+  "whatsNewClose": "Zapri",
+  "whatsNewGotIt": "Razumem",
+  "releaseNotes": "Opombe ob izdaji",
+  "updates": "Posodobitve",
+  "checkUpdatesAuto": "Dnevno preverjaj posodobitve",
+  "checkUpdatesAutoHelp": "Privzeto izklopljeno. Ko je vklopljeno, enkrat dnevno preveri GitHub Pages za nove izdaje. Brez telemetrije ali sledenja.",
+  "checkForUpdates": "Preveri posodobitve",
+  "checkingUpdates": "Preverjanje…",
+  "updatesUpToDate": "Imate najnovejšo različico",
+  "updateAvailable": "Na voljo je posodobitev",
+  "updateCheckError": "Posodobitev ni bilo mogoče preveriti.",
+  "otaChannelNative": "Samodejne posodobitve (CRX)",
+  "otaChannelManual": "Ročna namestitev (Unpacked)",
+  "downloadCrx": "Prenesi CRX"
 }

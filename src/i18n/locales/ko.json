@@ -96,5 +96,22 @@
   "showSearchBar": "검색창 표시",
   "quickAccessSource": "빠른 실행 소스",
   "quickAccessAuto": "최근 / 자동",
-  "quickAccessEmpty": "사용자 지정에서 고정 사이트 추가"
+  "quickAccessEmpty": "사용자 지정에서 고정 사이트 추가",
+  "otaOffReminder": "자동 업데이트 꺼짐",
+  "dismissOtaReminder": "업데이트 알림 숨기기",
+  "whatsNewTitle": "새로운 기능",
+  "whatsNewClose": "닫기",
+  "whatsNewGotIt": "확인",
+  "releaseNotes": "릴리스 노트",
+  "updates": "업데이트",
+  "checkUpdatesAuto": "매일 업데이트 확인",
+  "checkUpdatesAutoHelp": "기본적으로 꺼져 있습니다. 켜면 하루에 한 번 GitHub Pages에서 새 버전을 확인합니다. 원격 분석이나 추적이 없습니다.",
+  "checkForUpdates": "업데이트 확인",
+  "checkingUpdates": "확인 중…",
+  "updatesUpToDate": "최신 버전입니다",
+  "updateAvailable": "업데이트 가능",
+  "updateCheckError": "업데이트를 확인할 수 없습니다.",
+  "otaChannelNative": "자동 업데이트 사용 중 (CRX)",
+  "otaChannelManual": "수동 설치 (Unpacked)",
+  "downloadCrx": "CRX 다운로드"
 }

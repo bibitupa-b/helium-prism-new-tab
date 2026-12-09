@@ -96,5 +96,22 @@
   "showSearchBar": "Показувати рядок пошуку",
   "quickAccessSource": "Джерело швидкого доступу",
   "quickAccessAuto": "Недавні / Авто",
-  "quickAccessEmpty": "Додайте закріплені сайти в Налаштувати"
+  "quickAccessEmpty": "Додайте закріплені сайти в Налаштувати",
+  "otaOffReminder": "Автооновлення вимкнено",
+  "dismissOtaReminder": "Приховати нагадування про оновлення",
+  "whatsNewTitle": "Що нового",
+  "whatsNewClose": "Закрити",
+  "whatsNewGotIt": "Зрозуміло",
+  "releaseNotes": "Примітки до релізу",
+  "updates": "Оновлення",
+  "checkUpdatesAuto": "Перевіряти оновлення щодня",
+  "checkUpdatesAutoHelp": "Вимкнено за замовчуванням. Коли увімкнено, раз на день перевіряє GitHub Pages на нові релізи. Без телеметрії чи відстеження.",
+  "checkForUpdates": "Перевірити оновлення",
+  "checkingUpdates": "Перевірка…",
+  "updatesUpToDate": "У вас остання версія",
+  "updateAvailable": "Доступне оновлення",
+  "updateCheckError": "Не вдалося перевірити оновлення.",
+  "otaChannelNative": "Автооновлення увімкнено (CRX)",
+  "otaChannelManual": "Ручне встановлення (Unpacked)",
+  "downloadCrx": "Завантажити CRX"
 }

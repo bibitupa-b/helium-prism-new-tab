@@ -96,5 +96,22 @@
   "showSearchBar": "Keresősáv megjelenítése",
   "quickAccessSource": "Gyorselérés forrása",
   "quickAccessAuto": "Legutóbbi / Automatikus",
-  "quickAccessEmpty": "Adj hozzá rögzített oldalakat a Testreszabásban"
+  "quickAccessEmpty": "Adj hozzá rögzített oldalakat a Testreszabásban",
+  "otaOffReminder": "Autofrissítés kikapcsolva",
+  "dismissOtaReminder": "Frissítési emlékeztető elrejtése",
+  "whatsNewTitle": "Újdonságok",
+  "whatsNewClose": "Bezárás",
+  "whatsNewGotIt": "Értem",
+  "releaseNotes": "Kiadási megjegyzések",
+  "updates": "Frissítések",
+  "checkUpdatesAuto": "Frissítések napi ellenőrzése",
+  "checkUpdatesAutoHelp": "Alapértelmezés szerint kikapcsolva. Bekapcsolva naponta egyszer ellenőrzi a GitHub Pages oldalt új kiadásokért. Telemetria és követés nélkül.",
+  "checkForUpdates": "Frissítések keresése",
+  "checkingUpdates": "Ellenőrzés…",
+  "updatesUpToDate": "Naprakész",
+  "updateAvailable": "Frissítés érhető el",
+  "updateCheckError": "Nem sikerült ellenőrizni a frissítéseket.",
+  "otaChannelNative": "Automatikus frissítés aktív (CRX)",
+  "otaChannelManual": "Kézi telepítés (Unpacked)",
+  "downloadCrx": "CRX letöltése"
 }

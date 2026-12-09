@@ -96,5 +96,22 @@
   "showSearchBar": "Zobraziť vyhľadávacie pole",
   "quickAccessSource": "Zdroj rýchleho prístupu",
   "quickAccessAuto": "Nedávne / Auto",
-  "quickAccessEmpty": "Pridajte pripnuté weby v Prispôsobiť"
+  "quickAccessEmpty": "Pridajte pripnuté weby v Prispôsobiť",
+  "otaOffReminder": "Autoaktualizácia vypnutá",
+  "dismissOtaReminder": "Skryť pripomienku aktualizácií",
+  "whatsNewTitle": "Čo je nové",
+  "whatsNewClose": "Zavrieť",
+  "whatsNewGotIt": "Rozumiem",
+  "releaseNotes": "Poznámky k vydaniu",
+  "updates": "Aktualizácie",
+  "checkUpdatesAuto": "Kontrolovať aktualizácie denne",
+  "checkUpdatesAutoHelp": "Predvolene vypnuté. Po zapnutí raz denne skontroluje GitHub Pages pre nové verzie. Bez telemetrie a sledovania.",
+  "checkForUpdates": "Skontrolovať aktualizácie",
+  "checkingUpdates": "Kontrola…",
+  "updatesUpToDate": "Máte najnovšiu verziu",
+  "updateAvailable": "Dostupná aktualizácia",
+  "updateCheckError": "Nepodarilo sa skontrolovať aktualizácie.",
+  "otaChannelNative": "Automatické aktualizácie (CRX)",
+  "otaChannelManual": "Manuálna inštalácia (Unpacked)",
+  "downloadCrx": "Stiahnuť CRX"
 }

@@ -1,0 +1,18 @@
+{
+  "1.2.0": {
+    "items": [
+      "GitHub OTA auto-updates via signed CRX3 packages and GitHub Pages update feed.",
+      "Opt-in in-extension update checker in Customize → Updates (off by default for strict privacy).",
+      "Subtle dismissible reminder next to Customize when auto-updates are off, plus this one-time What's new dialog after updates."
+    ]
+  },
+  "1.1.0": {
+    "items": [
+      "Clock position toggle: place the clock above or below the search bar.",
+      "Option to hide the search bar completely when you prefer the browser omnibox.",
+      "Quick-access tray source switcher: choose between Recent / Auto or all 8 Pinned sites.",
+      "Horizontal & vertical UI position sliders to frame wallpapers cleanly.",
+      "Monochrome, OLED Black, custom Shimmer colors, and wallpaper-adaptive accents."
+    ]
+  }
+}

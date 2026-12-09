@@ -96,5 +96,22 @@
   "showSearchBar": "検索バーを表示",
   "quickAccessSource": "クイックアクセスのソース",
   "quickAccessAuto": "最近 / 自動",
-  "quickAccessEmpty": "カスタマイズでピン留めサイトを追加"
+  "quickAccessEmpty": "カスタマイズでピン留めサイトを追加",
+  "otaOffReminder": "自動更新オフ",
+  "dismissOtaReminder": "更新リマインダーを閉じる",
+  "whatsNewTitle": "新機能",
+  "whatsNewClose": "閉じる",
+  "whatsNewGotIt": "了解",
+  "releaseNotes": "リリースノート",
+  "updates": "アップデート",
+  "checkUpdatesAuto": "毎日アップデートを確認",
+  "checkUpdatesAutoHelp": "デフォルトではオフです。有効にすると、GitHub Pages で新しいリリースを1日1回確認します。テレメトリや追跡はありません。",
+  "checkForUpdates": "アップデートを確認",
+  "checkingUpdates": "確認中…",
+  "updatesUpToDate": "最新バージョンです",
+  "updateAvailable": "アップデートがあります",
+  "updateCheckError": "アップデートの確認に失敗しました。",
+  "otaChannelNative": "自動更新が有効 (CRX)",
+  "otaChannelManual": "手動インストール (Unpacked)",
+  "downloadCrx": "CRX をダウンロード"
 }

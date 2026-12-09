@@ -96,5 +96,22 @@
   "showSearchBar": "显示搜索栏",
   "quickAccessSource": "快捷栏来源",
   "quickAccessAuto": "最近 / 自动",
-  "quickAccessEmpty": "在自定义中添加固定网站"
+  "quickAccessEmpty": "在自定义中添加固定网站",
+  "otaOffReminder": "自动更新已关闭",
+  "dismissOtaReminder": "关闭更新提醒",
+  "whatsNewTitle": "更新内容",
+  "whatsNewClose": "关闭",
+  "whatsNewGotIt": "知道了",
+  "releaseNotes": "发行说明",
+  "updates": "更新",
+  "checkUpdatesAuto": "每日检查更新",
+  "checkUpdatesAutoHelp": "默认关闭。开启后每天从 GitHub Pages 检查一次新版本，无任何遥测或追踪。",
+  "checkForUpdates": "检查更新",
+  "checkingUpdates": "正在检查…",
+  "updatesUpToDate": "已是最新版本",
+  "updateAvailable": "有可用更新",
+  "updateCheckError": "无法检查更新。",
+  "otaChannelNative": "已启用自动更新 (CRX)",
+  "otaChannelManual": "手动安装 (Unpacked)",
+  "downloadCrx": "下载 CRX"
 }

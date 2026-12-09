@@ -96,5 +96,22 @@
   "showSearchBar": "Zobrazit vyhledávací pole",
   "quickAccessSource": "Zdroj rychlého přístupu",
   "quickAccessAuto": "Nedávné / Auto",
-  "quickAccessEmpty": "Přidejte připnuté weby v Přizpůsobit"
+  "quickAccessEmpty": "Přidejte připnuté weby v Přizpůsobit",
+  "otaOffReminder": "Autoaktualizace vypnuta",
+  "dismissOtaReminder": "Skrýt připomínku aktualizací",
+  "whatsNewTitle": "Co je nového",
+  "whatsNewClose": "Zavřít",
+  "whatsNewGotIt": "Rozumím",
+  "releaseNotes": "Poznámky k vydání",
+  "updates": "Aktualizace",
+  "checkUpdatesAuto": "Kontrolovat aktualizace denně",
+  "checkUpdatesAutoHelp": "Ve výchozím nastavení vypnuto. Po zapnutí jednou denně zkontroluje GitHub Pages, zda vyšla nová verze. Bez telemetrie a sledování.",
+  "checkForUpdates": "Zkontrolovat aktualizace",
+  "checkingUpdates": "Kontrola…",
+  "updatesUpToDate": "Máte nejnovější verzi",
+  "updateAvailable": "Dostupná aktualizace",
+  "updateCheckError": "Aktualizace se nepodařilo zkontrolovat.",
+  "otaChannelNative": "Automatické aktualizace (CRX)",
+  "otaChannelManual": "Ruční instalace (Unpacked)",
+  "downloadCrx": "Stáhnout CRX"
 }

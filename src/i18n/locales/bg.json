@@ -96,5 +96,22 @@
   "showSearchBar": "Показване на лентата за търсене",
   "quickAccessSource": "Източник за бърз достъп",
   "quickAccessAuto": "Последни / Авто",
-  "quickAccessEmpty": "Добавете закачени сайтове в Персонализиране"
+  "quickAccessEmpty": "Добавете закачени сайтове в Персонализиране",
+  "otaOffReminder": "Автообновяването е изкл.",
+  "dismissOtaReminder": "Скриване на напомнянето за обновяване",
+  "whatsNewTitle": "Какво е новото",
+  "whatsNewClose": "Затваряне",
+  "whatsNewGotIt": "Разбрах",
+  "releaseNotes": "Бележки към версията",
+  "updates": "Обновявания",
+  "checkUpdatesAuto": "Ежедневна проверка за обновявания",
+  "checkUpdatesAutoHelp": "Изключено по подразбиране. Когато е включено, проверява GitHub Pages веднъж дневно за нови версии. Без телеметрия или проследяване.",
+  "checkForUpdates": "Проверка за обновявания",
+  "checkingUpdates": "Проверява се…",
+  "updatesUpToDate": "Използвате последната версия",
+  "updateAvailable": "Налична е актуализация",
+  "updateCheckError": "Неуспешна проверка за обновявания.",
+  "otaChannelNative": "Автообновяване (CRX)",
+  "otaChannelManual": "Ръчна инсталация (Unpacked)",
+  "downloadCrx": "Изтегляне на CRX"
 }

@@ -1,8 +1,16 @@
 import { loadPinnedSites, loadPreferences, applyAppearance } from "./lib/preferences.js";
-import { tabTrayModes } from "./lib/model.js";
+import { PREFERENCES_KEY, tabTrayModes } from "./lib/model.js";
 import { renderPinnedSites } from "./lib/site-tiles.js";
 import { applyWallpaper, WALLPAPER_KEY } from "./lib/wallpaper.js";
 import { resolveLanguage, translate } from "./i18n/languages.js";
+
+let hadStoredPreferences = false;
+
+try {
+  hadStoredPreferences = localStorage.getItem(PREFERENCES_KEY) !== null;
+} catch {
+  hadStoredPreferences = false;
+}
 
 const preferences = loadPreferences();
 // Load pinned sites immediately when either the pinned-sites row or the pinned tray is active.
@@ -30,6 +38,7 @@ try {
 // Hand off the validated preferences without rereading storage or resolving fonts.
 window.__heliumTabPreferences = preferences;
 window.__heliumTabSites = pinned;
+window.__heliumTabHadPreferences = hadStoredPreferences;
 
 // Draw pinned sites as soon as the parser adds their row, before its first paint, so the page
 // never shifts. Without sites, or while they are off, the row stays hidden and takes no space.

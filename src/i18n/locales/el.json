@@ -96,5 +96,22 @@
   "showSearchBar": "Εμφάνιση γραμμής αναζήτησης",
   "quickAccessSource": "Πηγή γρήγορης πρόσβασης",
   "quickAccessAuto": "Πρόσφατα / Αυτόματα",
-  "quickAccessEmpty": "Προσθέστε καρφιτσωμένους ιστότοπους στην Προσαρμογή"
+  "quickAccessEmpty": "Προσθέστε καρφιτσωμένους ιστότοπους στην Προσαρμογή",
+  "otaOffReminder": "Αυτόμ. ενημέρωση ανενεργή",
+  "dismissOtaReminder": "Απόκρυψη υπενθύμισης ενημέρωσης",
+  "whatsNewTitle": "Τι νέο υπάρχει",
+  "whatsNewClose": "Κλείσιμο",
+  "whatsNewGotIt": "Εντάξει",
+  "releaseNotes": "Σημειώσεις έκδοσης",
+  "updates": "Ενημερώσεις",
+  "checkUpdatesAuto": "Καθημερινός έλεγχος ενημερώσεων",
+  "checkUpdatesAutoHelp": "Ανενεργό από προεπιλογή. Όταν ενεργοποιηθεί, ελέγχει το GitHub Pages μία φορά την ημέρα για νέες εκδόσεις. Χωρίς τηλεμετρία ή παρακολούθηση.",
+  "checkForUpdates": "Έλεγχος για ενημερώσεις",
+  "checkingUpdates": "Έλεγχος…",
+  "updatesUpToDate": "Έχετε την τελευταία έκδοση",
+  "updateAvailable": "Διαθέσιμη ενημέρωση",
+  "updateCheckError": "Αποτυχία ελέγχου ενημερώσεων.",
+  "otaChannelNative": "Αυτόματες ενημερώσεις (CRX)",
+  "otaChannelManual": "Χειροκίνητη εγκατάσταση (Unpacked)",
+  "downloadCrx": "Λήψη CRX"
 }

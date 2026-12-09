@@ -19,7 +19,8 @@
     "chrome": "readonly",
     "Bun": "readonly",
     "process": "readonly",
-    "__PAGE_MESSAGES__": "readonly"
+    "__PAGE_MESSAGES__": "readonly",
+    "__APP_VERSION__": "readonly"
   },
   "ignorePatterns": ["dist/**", "src/vendor/**"]
 }

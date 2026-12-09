@@ -96,5 +96,22 @@
   "showSearchBar": "Sýna leitarstiku",
   "quickAccessSource": "Uppruni flýtiaðgangs",
   "quickAccessAuto": "Nýlegt / Sjálfvirkt",
-  "quickAccessEmpty": "Bættu við festum síðum í Sérsníða"
+  "quickAccessEmpty": "Bættu við festum síðum í Sérsníða",
+  "otaOffReminder": "Sjálfvirk uppfærsla af",
+  "dismissOtaReminder": "Fela uppfærsluáminningu",
+  "whatsNewTitle": "Hvað er nýtt",
+  "whatsNewClose": "Loka",
+  "whatsNewGotIt": "Skil",
+  "releaseNotes": "Útgáfuskýrslur",
+  "updates": "Uppfærslur",
+  "checkUpdatesAuto": "Athuga uppfærslur daglega",
+  "checkUpdatesAutoHelp": "Slökkt sjálfgefið. Þegar kveikt er athugar það GitHub Pages einu sinni á dag fyrir nýjar útgáfur. Engin rakning.",
+  "checkForUpdates": "Athuga uppfærslur",
+  "checkingUpdates": "Athuga…",
+  "updatesUpToDate": "Þú ert með nýjustu útgáfu",
+  "updateAvailable": "Uppfærsla í boði",
+  "updateCheckError": "Ekki tókst að athuga uppfærslur.",
+  "otaChannelNative": "Sjálfvirk uppfærsla virk (CRX)",
+  "otaChannelManual": "Handvirk uppsetning (Unpacked)",
+  "downloadCrx": "Sækja CRX"
 }

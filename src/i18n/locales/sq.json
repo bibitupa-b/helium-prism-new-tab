@@ -96,5 +96,22 @@
   "showSearchBar": "Shfaq shiritin e kërkimit",
   "quickAccessSource": "Burimi i qasjes së shpejtë",
   "quickAccessAuto": "Të fundit / Auto",
-  "quickAccessEmpty": "Shto faqe të fiksuara te Personalizo"
+  "quickAccessEmpty": "Shto faqe të fiksuara te Personalizo",
+  "otaOffReminder": "Përditësimi automatik joaktiv",
+  "dismissOtaReminder": "Hiq kujtesën e përditësimit",
+  "whatsNewTitle": "Çfarë ka të re",
+  "whatsNewClose": "Mbyll",
+  "whatsNewGotIt": "Kuptova",
+  "releaseNotes": "Shënimet e versionit",
+  "updates": "Përditësimet",
+  "checkUpdatesAuto": "Kontrollo për përditësime çdo ditë",
+  "checkUpdatesAutoHelp": "Joaktiv si parazgjedhje. Kur aktivizohet, kontrollon GitHub Pages një herë në ditë për versione të reja. Pa telemetri ose gjurmim.",
+  "checkForUpdates": "Kontrollo përditësimet",
+  "checkingUpdates": "Duke kontrolluar…",
+  "updatesUpToDate": "Jeni me versionin më të fundit",
+  "updateAvailable": "Përditësim i disponueshëm",
+  "updateCheckError": "Nuk u arrit kontrolli i përditësimeve.",
+  "otaChannelNative": "Përditësime automatike (CRX)",
+  "otaChannelManual": "Instalim manual (Unpacked)",
+  "downloadCrx": "Shkarko CRX"
 }

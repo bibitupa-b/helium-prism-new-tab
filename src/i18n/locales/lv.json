@@ -96,5 +96,22 @@
   "showSearchBar": "Rādīt meklēšanas joslu",
   "quickAccessSource": "Ātrās piekļuves avots",
   "quickAccessAuto": "Nesenie / Automātiski",
-  "quickAccessEmpty": "Pievienojiet piespraustās vietnes sadaļā Pielāgot"
+  "quickAccessEmpty": "Pievienojiet piespraustās vietnes sadaļā Pielāgot",
+  "otaOffReminder": "Auto-atjaunināšana izslēgta",
+  "dismissOtaReminder": "Paslēpt atjauninājumu atgādinājumu",
+  "whatsNewTitle": "Kas jauns",
+  "whatsNewClose": "Aizvērt",
+  "whatsNewGotIt": "Sapratu",
+  "releaseNotes": "Izlaiduma piezīmes",
+  "updates": "Atjauninājumi",
+  "checkUpdatesAuto": "Pārbaudīt atjauninājumus katru dienu",
+  "checkUpdatesAutoHelp": "Pēc noklusējuma izslēgts. Ieslēdzot, reizi dienā pārbauda GitHub Pages par jaunām versijām. Bez telemetrijas un izsekošanas.",
+  "checkForUpdates": "Pārbaudīt atjauninājumus",
+  "checkingUpdates": "Pārbauda…",
+  "updatesUpToDate": "Jums ir jaunākā versija",
+  "updateAvailable": "Pieejams atjauninājums",
+  "updateCheckError": "Neizdevās pārbaudīt atjauninājumus.",
+  "otaChannelNative": "Automātiski atjauninājumi (CRX)",
+  "otaChannelManual": "Manuāla instalācija (Unpacked)",
+  "downloadCrx": "Lejupielādēt CRX"
 }

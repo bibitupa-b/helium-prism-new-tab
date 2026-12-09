@@ -96,5 +96,22 @@
   "showSearchBar": "Vis søgefelt",
   "quickAccessSource": "Kilde til hurtig adgang",
   "quickAccessAuto": "Seneste / Auto",
-  "quickAccessEmpty": "Tilføj fastgjorte sider i Tilpas"
+  "quickAccessEmpty": "Tilføj fastgjorte sider i Tilpas",
+  "otaOffReminder": "Auto-opdatering fra",
+  "dismissOtaReminder": "Afvis opdateringspåmindelse",
+  "whatsNewTitle": "Nyheder",
+  "whatsNewClose": "Luk",
+  "whatsNewGotIt": "Forstået",
+  "releaseNotes": "Udgivelsesnoter",
+  "updates": "Opdateringer",
+  "checkUpdatesAuto": "Søg efter opdateringer dagligt",
+  "checkUpdatesAutoHelp": "Slået fra som standard. Når aktiveret, tjekker GitHub Pages én gang dagligt for nye versioner. Ingen telemetri eller sporing.",
+  "checkForUpdates": "Søg efter opdateringer",
+  "checkingUpdates": "Tjekker…",
+  "updatesUpToDate": "Du er opdateret",
+  "updateAvailable": "Opdatering tilgængelig",
+  "updateCheckError": "Kunne ikke søge efter opdateringer.",
+  "otaChannelNative": "Auto-opdatering aktiveret (CRX)",
+  "otaChannelManual": "Manuel installation (Unpacked)",
+  "downloadCrx": "Hent CRX"
 }

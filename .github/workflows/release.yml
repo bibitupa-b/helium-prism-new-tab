@@ -8,6 +8,8 @@ permissions:
   contents: write
   id-token: write
   attestations: write
+  pages: write
+
 env:
   HUSKY: "0"
 
@@ -19,6 +21,8 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      has_pages: ${{ steps.check_pages.outputs.exists }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,11 +41,27 @@ jobs:
       - run: bun scripts/package.js
         env:
           RELEASE_TAG: ${{ github.ref_name }}
+          CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
 
-      - name: Attest package provenance
+      - name: Check OTA Pages output
+        id: check_pages
+        run: |
+          if [ -f pages/updates.xml ] && [ -f pages/latest.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Attest ZIP provenance
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: release/*.zip
+
+      - name: Attest CRX provenance
+        if: steps.check_pages.outputs.exists == 'true'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: release/*.crx
 
       - name: Publish GitHub release
         env:
@@ -49,3 +69,29 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           gh release create "$RELEASE_TAG" release/* --verify-tag --title "Helium Prism New Tab $RELEASE_TAG" --generate-notes
+
+      - name: Configure GitHub Pages
+        if: steps.check_pages.outputs.exists == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload OTA Pages artifact
+        if: steps.check_pages.outputs.exists == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages
+
+  deploy-pages:
+    needs: release
+    if: needs.release.outputs.has_pages == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy OTA feed to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

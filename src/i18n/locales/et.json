@@ -96,5 +96,22 @@
   "showSearchBar": "Kuva otsinguriba",
   "quickAccessSource": "Kiirjuurdepääsu allikas",
   "quickAccessAuto": "Hiljutised / Auto",
-  "quickAccessEmpty": "Lisa kinnitatud saidid jaotises Kohanda"
+  "quickAccessEmpty": "Lisa kinnitatud saidid jaotises Kohanda",
+  "otaOffReminder": "Automaatuuendus väljas",
+  "dismissOtaReminder": "Peida uuenduse meeldetuletus",
+  "whatsNewTitle": "Mis on uut",
+  "whatsNewClose": "Sulge",
+  "whatsNewGotIt": "Selge",
+  "releaseNotes": "Väljalaskemärkmed",
+  "updates": "Uuendused",
+  "checkUpdatesAuto": "Kontrolli uuendusi iga päev",
+  "checkUpdatesAutoHelp": "Vaikimisi väljas. Sisselülitamisel kontrollib kord päevas GitHub Pagesi uute versioonide suhtes. Ilma telemeetria ja jälgimiseta.",
+  "checkForUpdates": "Kontrolli uuendusi",
+  "checkingUpdates": "Kontrollimine…",
+  "updatesUpToDate": "Kasutad uusimat versiooni",
+  "updateAvailable": "Uuendus saadaval",
+  "updateCheckError": "Uuenduste kontrollimine ebaõnnestus.",
+  "otaChannelNative": "Automaatuuendused sees (CRX)",
+  "otaChannelManual": "Käsitsi paigaldus (Unpacked)",
+  "downloadCrx": "Laadi CRX alla"
 }

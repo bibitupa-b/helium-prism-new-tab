@@ -96,5 +96,22 @@
   "showSearchBar": "Uri l-istrixxa tat-tfittxija",
   "quickAccessSource": "Sors tal-aċċess rapidu",
   "quickAccessAuto": "Riċenti / Awtomatiku",
-  "quickAccessEmpty": "Żid siti fissi f’Ippersonalizza"
+  "quickAccessEmpty": "Żid siti fissi f’Ippersonalizza",
+  "otaOffReminder": "Aġġornament awtomatiku mitfi",
+  "dismissOtaReminder": "Aħbi t-tfakkira tal-aġġornament",
+  "whatsNewTitle": "X’hemm ġdid",
+  "whatsNewClose": "Agħlaq",
+  "whatsNewGotIt": "Fhimt",
+  "releaseNotes": "Noti tar-rilaxx",
+  "updates": "Aġġornamenti",
+  "checkUpdatesAuto": "Iċċekkja għal aġġornamenti kuljum",
+  "checkUpdatesAutoHelp": "Mitfi b’mod awtomatiku. Meta jkun mixgħul, jiċċekkja GitHub Pages darba kuljum għal verżjonijiet ġodda. L-ebda traċċar.",
+  "checkForUpdates": "Iċċekkja aġġornamenti",
+  "checkingUpdates": "Qed jiċċekkja…",
+  "updatesUpToDate": "Għandek l-aħħar verżjoni",
+  "updateAvailable": "Aġġornament disponibbli",
+  "updateCheckError": "Ma setax jiċċekkja għal aġġornamenti.",
+  "otaChannelNative": "Aġġornamenti awtomatiċi (CRX)",
+  "otaChannelManual": "Installazzjoni manwali (Unpacked)",
+  "downloadCrx": "Niżżel CRX"
 }

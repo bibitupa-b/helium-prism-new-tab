@@ -96,5 +96,22 @@
   "showSearchBar": "Prikaži traku za pretragu",
   "quickAccessSource": "Izvor brzog pristupa",
   "quickAccessAuto": "Nedavno / Automatski",
-  "quickAccessEmpty": "Dodajte prikačene stranice u Prilagodi"
+  "quickAccessEmpty": "Dodajte prikačene stranice u Prilagodi",
+  "otaOffReminder": "Auto-ažuriranje isključeno",
+  "dismissOtaReminder": "Sakrij podsjetnik za ažuriranje",
+  "whatsNewTitle": "Šta je novo",
+  "whatsNewClose": "Zatvori",
+  "whatsNewGotIt": "Razumijem",
+  "releaseNotes": "Bilješke o izdanju",
+  "updates": "Ažuriranja",
+  "checkUpdatesAuto": "Provjeravaj ažuriranja dnevno",
+  "checkUpdatesAutoHelp": "Isključeno zadano. Kada je uključeno, jednom dnevno provjerava GitHub Pages za nova izdanja. Bez telemetrije ili praćenja.",
+  "checkForUpdates": "Provjeri ažuriranja",
+  "checkingUpdates": "Provjeravanje…",
+  "updatesUpToDate": "Koristite najnoviju verziju",
+  "updateAvailable": "Dostupno ažuriranje",
+  "updateCheckError": "Provjera ažuriranja nije uspjela.",
+  "otaChannelNative": "Auto-ažuriranje uključeno (CRX)",
+  "otaChannelManual": "Ručna instalacija (Unpacked)",
+  "downloadCrx": "Preuzmi CRX"
 }

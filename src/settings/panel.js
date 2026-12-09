@@ -23,6 +23,7 @@ import {
 import { serviceIconsSupported } from "../lib/service-icons.js";
 import { showSiteFavicons } from "../lib/site-favicons.js";
 import { createSiteIcon } from "../lib/site-tiles.js";
+import { UPDATE_STATUS } from "../lib/updater.js";
 import {
   clearWallpaper,
   getSavedWallpaper,
@@ -52,8 +53,12 @@ const SITE_FOCUS_ORDER = {
 export function createSettings({
   getPreferences,
   getPinnedSites,
+  getInstallInfo,
+  getUpdateState,
   hasUnsyncedChanges,
   onChange,
+  onCheckUpdates,
+  onOpenWhatsNew,
   onPinnedSitesChange,
   onExportBackup,
   onImportBackup,
@@ -213,6 +218,7 @@ export function createSettings({
     ["pomodoro-break-minutes", "pomodoroBreakMinutes"],
     ["show-weather", "showWeather"],
     ["weather-unit", "weatherUnit"],
+    ["check-updates", "checkUpdates"],
     ["show-pinned-sites", "showPinnedSites"],
     ["show-service-icons", "showServiceIcons"],
     ...["ui", "mono", "clock", "date", "search"].map((key) => [`${key}-font`, `${key}Font`]),
@@ -543,6 +549,76 @@ export function createSettings({
       x === 0 && y === 0 ? "0%, 0%" : `${formatOffset(x)}, ${formatOffset(y)}`;
   }
 
+  function syncUpdates() {
+    const info = getInstallInfo?.() ?? { version: "0.0.0", hasNativeOta: false };
+    const state = getUpdateState?.() ?? { status: UPDATE_STATUS.idle, latest: null };
+    const checkButton = find("check-updates-now");
+    const statusEl = find("updates-status");
+    const linksEl = find("updates-links");
+    const crxLink = find("updates-download-crx");
+    const notesLink = find("updates-release-notes");
+
+    find("updates-version").textContent = `v${info.version}`;
+    find("updates-channel").textContent = translator.text(
+      info.hasNativeOta ? "otaChannelNative" : "otaChannelManual",
+    );
+
+    const isChecking = state.status === UPDATE_STATUS.checking;
+    checkButton.disabled = isChecking;
+
+    switch (state.status) {
+      case UPDATE_STATUS.checking:
+        statusEl.textContent = translator.text("checkingUpdates");
+        statusEl.dataset.state = "checking";
+        find("updates-summary").textContent = `v${info.version}`;
+        linksEl.hidden = true;
+        break;
+
+      case UPDATE_STATUS.available: {
+        const nextVersion = state.latest?.version ? `v${state.latest.version}` : "";
+        statusEl.textContent = `${translator.text("updateAvailable")}: ${nextVersion}`.trim();
+        statusEl.dataset.state = "available";
+        find("updates-summary").textContent = `${translator.text("updateAvailable")} · ${nextVersion}`;
+        linksEl.hidden = false;
+
+        if (state.latest?.crxUrl) {
+          crxLink.href = state.latest.crxUrl;
+          crxLink.hidden = false;
+        } else {
+          crxLink.hidden = true;
+        }
+
+        if (state.latest?.releaseUrl) {
+          notesLink.href = state.latest.releaseUrl;
+          notesLink.hidden = false;
+        } else {
+          notesLink.hidden = true;
+        }
+        break;
+      }
+
+      case UPDATE_STATUS.upToDate:
+        statusEl.textContent = translator.text("updatesUpToDate");
+        statusEl.dataset.state = "ok";
+        find("updates-summary").textContent = `v${info.version}`;
+        linksEl.hidden = true;
+        break;
+
+      case UPDATE_STATUS.error:
+        statusEl.textContent = translator.text("updateCheckError");
+        statusEl.dataset.state = "error";
+        find("updates-summary").textContent = `v${info.version}`;
+        linksEl.hidden = true;
+        break;
+
+      default:
+        statusEl.textContent = "";
+        delete statusEl.dataset.state;
+        find("updates-summary").textContent = `v${info.version}`;
+        linksEl.hidden = true;
+    }
+  }
+
   function summarizeFonts() {
     const prefs = getPreferences();
     const families = ["ui", "mono"].map((key) =>
@@ -647,6 +723,7 @@ export function createSettings({
     }
 
     summarizeFonts();
+    syncUpdates();
     renderSiteList();
     showSyncStatus();
   }
@@ -685,6 +762,15 @@ export function createSettings({
   find("export-backup").addEventListener("click", () => {
     onExportBackup?.();
     backupStatus.textContent = "Backup exported as JSON.";
+  });
+
+  find("check-updates-now").addEventListener("click", () => {
+    void onCheckUpdates?.();
+  });
+
+  find("open-whats-new").addEventListener("click", () => {
+    dialog.close();
+    onOpenWhatsNew?.();
   });
 
   find("import-backup").addEventListener("click", () => {

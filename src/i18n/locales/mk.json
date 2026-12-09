@@ -96,5 +96,22 @@
   "showSearchBar": "Прикажи лента за пребарување",
   "quickAccessSource": "Извор за брз пристап",
   "quickAccessAuto": "Неодамнешни / Автоматски",
-  "quickAccessEmpty": "Додајте закачени страници во Прилагоди"
+  "quickAccessEmpty": "Додајте закачени страници во Прилагоди",
+  "otaOffReminder": "Авто-ажурирање исклучено",
+  "dismissOtaReminder": "Скриј потсетник за ажурирање",
+  "whatsNewTitle": "Што е ново",
+  "whatsNewClose": "Затвори",
+  "whatsNewGotIt": "Разбрав",
+  "releaseNotes": "Белешки за изданието",
+  "updates": "Ажурирања",
+  "checkUpdatesAuto": "Проверувај ажурирања дневно",
+  "checkUpdatesAutoHelp": "Исклучено стандардно. Кога е вклучено, проверува GitHub Pages еднаш дневно за нови верзии. Без телеметрија или следење.",
+  "checkForUpdates": "Провери ажурирања",
+  "checkingUpdates": "Проверка…",
+  "updatesUpToDate": "Ја имате најновата верзија",
+  "updateAvailable": "Достапно ажурирање",
+  "updateCheckError": "Не може да се проверат ажурирањата.",
+  "otaChannelNative": "Авто-ажурирања вклучени (CRX)",
+  "otaChannelManual": "Рачна инсталација (Unpacked)",
+  "downloadCrx": "Преземи CRX"
 }

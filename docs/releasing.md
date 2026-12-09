@@ -26,9 +26,26 @@ Use Conventional Commits, for example `fix: preserve the selected language on re
 3. Run `bun install` to refresh package metadata in the lockfile, then `bun run check`.
 4. Commit and push the release, then tag that commit with `v<package version>` and push the tag.
 5. The Release workflow validates the tag, checks the source, builds the package, attests its
-   build provenance, and creates a GitHub release with a ZIP and SHA-256 checksum. GitHub
-   supplies the matching source archives. Verify a downloaded ZIP with
-   `gh attestation verify helium-new-tab-<version>.zip --repo exsesx/helium-new-tab`.
+   build provenance, and creates a GitHub release with a ZIP, signed CRX3 (when `CRX_PRIVATE_KEY`
+   is configured), and SHA-256 checksums, then publishes `updates.xml` and `latest.json` to GitHub
+   Pages for OTA updates.
+
+### GitHub OTA Auto-Updates (One-Time Setup)
+
+To enable signed `.crx` builds and automatic GitHub Pages OTA updates:
+
+1. Generate a permanent RSA-2048 signing key locally once:
+
+```sh
+bun run crx:keygen
+```
+
+2. Back up `crx-key.pem` safely offline (it is gitignored; losing it changes the Extension ID).
+3. Copy the contents of `crx-key.pem` into **GitHub → Settings → Secrets and variables → Actions**
+   as `CRX_PRIVATE_KEY`.
+4. Enable **GitHub → Settings → Pages → Build and deployment → Source: GitHub Actions**.
+5. Before tagging a new release, add release highlights for the new version in `src/data/whats-new.json`
+   so upgrading users see the one-time **What’s new** dialog.
 
 `bun run package` also creates these files locally in `release/`. The ZIP contains the
 contents of `dist/`, with `manifest.json` at its root. It includes privacy and license

@@ -96,5 +96,22 @@
   "showSearchBar": "Show search bar",
   "quickAccessSource": "Quick-access source",
   "quickAccessAuto": "Recent / Auto",
-  "quickAccessEmpty": "Add pinned sites in Customize"
+  "quickAccessEmpty": "Add pinned sites in Customize",
+  "otaOffReminder": "Auto-update off",
+  "dismissOtaReminder": "Dismiss update reminder",
+  "whatsNewTitle": "What’s new",
+  "whatsNewClose": "Close",
+  "whatsNewGotIt": "Got it",
+  "releaseNotes": "Release notes",
+  "updates": "Updates",
+  "checkUpdatesAuto": "Check for updates daily",
+  "checkUpdatesAutoHelp": "Off by default. When enabled, checks GitHub Pages once a day for new releases. No telemetry or tracking.",
+  "checkForUpdates": "Check for updates",
+  "checkingUpdates": "Checking…",
+  "updatesUpToDate": "You’re up to date",
+  "updateAvailable": "Update available",
+  "updateCheckError": "Could not check for updates.",
+  "otaChannelNative": "Auto-updates enabled (CRX)",
+  "otaChannelManual": "Manual install (Unpacked)",
+  "downloadCrx": "Download CRX"
 }

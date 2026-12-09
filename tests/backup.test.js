@@ -18,6 +18,7 @@ describe("settings JSON backup", () => {
         layoutOffsetY: 16,
         accentMode: "monochrome",
         shimmerMode: "oled",
+        checkUpdates: true,
       },
       pinnedSites: [{ url: "https://github.com/", title: "GitHub" }],
       scratchpad: "Ship Helium Prism New Tab",
@@ -37,6 +38,7 @@ describe("settings JSON backup", () => {
     expect(parsed.preferences.layoutOffsetY).toBe(16);
     expect(parsed.preferences.accentMode).toBe("monochrome");
     expect(parsed.preferences.shimmerMode).toBe("oled");
+    expect(parsed.preferences.checkUpdates).toBe(true);
     expect(parsed.pinnedSites).toEqual([{ url: "https://github.com/", title: "GitHub" }]);
     expect(parsed.scratchpad).toBe("Ship Helium Prism New Tab");
   });

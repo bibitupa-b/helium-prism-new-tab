@@ -61,6 +61,7 @@ export const defaults = {
   showWeather: false,
   weatherCity: "",
   weatherUnit: "C",
+  checkUpdates: false,
   uiFont: "custom",
   monoFont: "custom",
   uiCustomFont: "JetBrains Mono",
@@ -168,6 +169,7 @@ export function readPreferences(value) {
     "showScratchpad",
     "showPomodoro",
     "showWeather",
+    "checkUpdates",
   ]) {
     if (typeof value[key] === "boolean") {
       result[key] = value[key];

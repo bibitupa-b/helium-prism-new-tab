@@ -96,5 +96,22 @@
   "showSearchBar": "Pokaż pasek wyszukiwania",
   "quickAccessSource": "Źródło szybkiego dostępu",
   "quickAccessAuto": "Ostatnie / Auto",
-  "quickAccessEmpty": "Dodaj przypięte strony w Dostosuj"
+  "quickAccessEmpty": "Dodaj przypięte strony w Dostosuj",
+  "otaOffReminder": "Autoaktualizacja wyłączona",
+  "dismissOtaReminder": "Ukryj przypomnienie o aktualizacjach",
+  "whatsNewTitle": "Co nowego",
+  "whatsNewClose": "Zamknij",
+  "whatsNewGotIt": "Rozumiem",
+  "releaseNotes": "Informacje o wydaniu",
+  "updates": "Aktualizacje",
+  "checkUpdatesAuto": "Sprawdzaj aktualizacje codziennie",
+  "checkUpdatesAutoHelp": "Domyślnie wyłączone. Po włączeniu sprawdza GitHub Pages raz dziennie w poszukiwaniu nowych wersji. Bez telemetrii i śledzenia.",
+  "checkForUpdates": "Sprawdź aktualizacje",
+  "checkingUpdates": "Sprawdzanie…",
+  "updatesUpToDate": "Masz najnowszą wersję",
+  "updateAvailable": "Dostępna aktualizacja",
+  "updateCheckError": "Nie udało się sprawdzić aktualizacji.",
+  "otaChannelNative": "Automatyczne aktualizacje (CRX)",
+  "otaChannelManual": "Instalacja ręczna (Unpacked)",
+  "downloadCrx": "Pobierz CRX"
 }

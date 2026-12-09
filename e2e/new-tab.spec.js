@@ -103,11 +103,13 @@ test("loads without errors or remote requests", async ({ page }) => {
 });
 
 for (const [name, colorScheme, preferences, background] of [
-  ["light device", "light", {}, "rgb(255, 255, 255)"],
-  ["dark device", "dark", {}, "rgb(39, 41, 41)"],
-  ["forced dark", "light", { theme: "dark" }, "rgb(39, 41, 41)"],
-  ["forced light", "dark", { theme: "light" }, "rgb(255, 255, 255)"],
-  ["Blended dark", "dark", { background: "blend" }, "rgb(30, 32, 32)"],
+  ["default dark Shimmer", "dark", {}, "rgb(21, 25, 50)"],
+  ["light device", "light", { theme: "system", backdrop: "theme" }, "rgb(255, 255, 255)"],
+  ["dark device", "dark", { theme: "system", backdrop: "theme" }, "rgb(39, 41, 41)"],
+  ["forced dark", "light", { theme: "dark", backdrop: "theme" }, "rgb(39, 41, 41)"],
+  ["forced light", "dark", { theme: "light", backdrop: "theme" }, "rgb(255, 255, 255)"],
+  ["Blended dark", "dark", { theme: "dark", backdrop: "theme", background: "blend" }, "rgb(30, 32, 32)"],
+  ["OLED black", "dark", { theme: "dark", backdrop: "theme", background: "oled" }, "rgb(0, 0, 0)"],
 ]) {
   test(`paints the ${name} background`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
@@ -126,6 +128,7 @@ test("chooses a local wallpaper, paints it without app.js, and removes it across
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Customize" }).click();
+  await page.getByRole("radio", { name: "Light", exact: true }).check();
   await page.getByRole("radio", { name: "Solid color", exact: true }).check();
   await expect(page.locator("html")).toHaveCSS("background-color", "rgb(219, 228, 255)");
   const chooser = page.waitForEvent("filechooser");
@@ -237,6 +240,7 @@ test("a photo larger than the screen is stored at screen size, sharp, and transp
   }
 
   // Half see-through, so black or white text depends on the appearance: keep the theme's.
+  await page.getByRole("radio", { name: "Match device", exact: true }).check();
   await expect(page.locator("html")).not.toHaveAttribute("data-photo-ink");
   await expect(page.locator("html")).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await page.emulateMedia({ colorScheme: "dark" });
@@ -286,7 +290,8 @@ test("Shimmer keeps its static bands if WebGL is unavailable", async ({ page }) 
       return getContext.call(this, type, options);
     };
   });
-  await page.goto("/");
+  await savePreferences(page, { backdrop: "theme", show3dLogo: false });
+  await page.reload();
   await page.getByRole("button", { name: "Customize" }).click();
   await page.getByRole("radio", { name: "Shimmer" }).check();
   await expect.poll(() => page.evaluate(() => window.shimmerAttempts)).toBe(1);
@@ -295,7 +300,7 @@ test("Shimmer keeps its static bands if WebGL is unavailable", async ({ page }) 
     pseudo: "before",
   });
 
-  await page.getByRole("radio", { name: "Dark", exact: true }).check();
+  await page.getByRole("radio", { name: "Light", exact: true }).check();
   await expect(page.locator("body")).toHaveCSS("background-image", /linear-gradient/, {
     pseudo: "before",
   });
@@ -316,9 +321,9 @@ test("the first solid color follows the appearance and the chosen color survives
   await expect(swatch).toHaveValue("#242c48");
   await swatch.fill("#777777");
   await expect(page.locator("#date")).toHaveCSS("color", "rgb(0, 0, 0)");
-  await expect(page.locator("#search-form")).toHaveCSS("background-color", "rgb(235, 235, 235)");
+  await expect(page.locator("#search")).toHaveCSS("color", "rgb(41, 43, 43)");
   await expect(page.locator("footer")).toHaveCSS("color", "rgb(0, 0, 0)");
-  await expect(page.getByRole("dialog")).toHaveCSS("background-color", "rgb(36, 38, 38)");
+  await expect(page.locator("html")).toHaveAttribute("data-color-ink", "dark");
 
   await page.getByRole("radio", { name: "Shimmer", exact: true }).check();
   await expect(swatch).toBeHidden();
@@ -386,6 +391,7 @@ test("the dark background setting appears only with a dark appearance", async ({
   await page.goto("/");
 
   await page.getByRole("button", { name: "Customize" }).click();
+  await page.locator('input[name="backdrop"][value="theme"]').check();
   await page.getByRole("radio", { name: "Light", exact: true }).check();
 
   await expect(page.getByLabel("Dark background")).toBeHidden();
@@ -1217,7 +1223,7 @@ test("Customize says when a change is saved here but sync rejected it", async ({
   await expect(status).toHaveRole("status");
   await expect(status).toBeHidden();
 
-  await page.getByRole("radio", { name: "Dark", exact: true }).check();
+  await page.getByRole("radio", { name: "Light", exact: true }).check();
 
   await expect(status).toBeVisible();
   await expect(status).toHaveText(NOT_SYNCED);
@@ -1227,19 +1233,19 @@ test("Customize says when a change is saved here but sync rejected it", async ({
     PREFERENCES_KEY,
   );
 
-  expect(saved.theme).toBe("dark");
+  expect(saved.theme).toBe("light");
 
   // The next write that sync takes clears the message.
   await page.evaluate(() => {
     window.failSyncWrites = false;
   });
-  await page.getByRole("radio", { name: "Light", exact: true }).check();
+  await page.getByRole("radio", { name: "Dark", exact: true }).check();
 
   await expect(status).toBeHidden();
 
   const synced = await page.evaluate((key) => window.syncData[key], PREFERENCES_KEY);
 
-  expect(synced.theme).toBe("light");
+  expect(synced.theme).toBe("dark");
 });
 
 test("an older list too large for sync stays local until it is short enough", async ({ page }) => {
@@ -1354,3 +1360,119 @@ for (const [name, options, expected] of [
     expect(stillHere).toBe(1);
   });
 }
+
+test("clock position, hidden search bar, and layout offsets apply and persist", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  await page.getByRole("button", { name: "Customize" }).click();
+  await page.locator("#clock-settings > summary").click();
+  await page.getByLabel("Clock position").selectOption("above");
+
+  await expect(page.locator("html")).toHaveAttribute("data-clock-position", "above");
+
+  await page.locator("#layout-settings > summary").click();
+  await page.locator("#layout-offset-x").fill("12");
+  await page.locator("#layout-offset-x").dispatchEvent("input");
+  await page.locator("#layout-offset-y").fill("-8");
+  await page.locator("#layout-offset-y").dispatchEvent("input");
+
+  await expect(page.locator("#layout-summary")).toHaveText("+12%, -8%");
+
+  await page.locator("#search-settings > summary").click();
+  await page.getByRole("switch", { name: "Show search bar" }).uncheck();
+
+  await expect(page.locator("#search-form")).toBeHidden();
+  await expect(page.locator(".keyboard-hint")).toBeHidden();
+
+  await page.reload();
+
+  await expect(page.locator("html")).toHaveAttribute("data-clock-position", "above");
+  await expect(page.locator("html")).toHaveAttribute("data-show-search-bar", "false");
+  await expect(page.locator("#search-form")).toBeHidden();
+  await expect(page.locator("html")).toHaveCSS("--layout-offset-x", "12vw");
+  await expect(page.locator("html")).toHaveCSS("--layout-offset-y", "-8svh");
+
+  await page.getByRole("button", { name: "Customize" }).click();
+  await page.locator("#layout-settings > summary").click();
+  await page.locator("#reset-layout-position").click();
+
+  await expect(page.locator("#layout-summary")).toHaveText("0%, 0%");
+});
+
+test("quick-access tray switches between Auto and Pinned sites modes", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#tab-tray")).toHaveAttribute("data-mode", "auto");
+  await expect(page.locator("#tab-tray a")).toHaveCount(4);
+
+  await page.getByRole("button", { name: "Customize" }).click();
+  await page.locator("#search-settings > summary").click();
+  await page.getByLabel("Quick-access source").selectOption("pinned");
+
+  await expect(page.locator("#tab-tray")).toHaveAttribute("data-mode", "pinned");
+  await expect(page.locator("#tab-tray .tab-empty-button")).toBeVisible();
+
+  await savePinnedSites(page, [
+    { url: "https://github.com/", title: "GitHub" },
+    { url: "https://example.com/", title: "Example" },
+    { url: "https://developer.mozilla.org/", title: "MDN" },
+  ]);
+  await page.evaluate((key) => {
+    const prefs = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({ ...prefs, tabTrayMode: "pinned" }));
+  }, PREFERENCES_KEY);
+  await page.reload();
+
+  await expect(page.locator("#tab-tray")).toHaveAttribute("data-mode", "pinned");
+  await expect(page.locator("#tab-tray a")).toHaveCount(3);
+  await expect(page.locator("#tab-tray a").first()).toHaveAttribute("href", "https://github.com/");
+});
+
+test("monochrome, OLED Shimmer, and custom accent modes update surface styling", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Customize" }).click();
+
+  await page.getByLabel("Color style").selectOption("monochrome");
+  await expect(page.locator("html")).toHaveAttribute("data-accent-mode", "monochrome");
+
+  await page.getByLabel("Shimmer colors").selectOption("oled");
+  await expect(page.locator("html")).toHaveAttribute("data-shimmer-mode", "oled");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(0, 0, 0)");
+
+  await page.getByLabel("Color style").selectOption("custom");
+  await expect(page.locator("#custom-accent-row")).toBeVisible();
+  await page.locator("#custom-accent-color").fill("#33aa66");
+  await page.locator("#custom-accent-color").dispatchEvent("change");
+
+  await expect(page.locator("html")).toHaveAttribute("data-accent-mode", "custom");
+  await expect(page.locator("html")).toHaveCSS("--custom-accent", "#33aa66");
+});
+
+test("OTA reminder pill opens Updates, persists dismissal, and What's new opens on demand", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const reminder = page.locator("#ota-reminder");
+  await expect(reminder).toBeVisible();
+  await expect(page.locator("#whats-new-dialog")).toBeHidden();
+
+  await page.locator("#ota-reminder-open").click();
+  await expect(page.locator("#updates-settings")).toHaveAttribute("open", "");
+
+  await page.locator("#open-whats-new").click();
+  const whatsNewDialog = page.locator("#whats-new-dialog");
+  await expect(whatsNewDialog).toBeVisible();
+  await expect(page.locator("#whats-new-list li")).not.toHaveCount(0);
+  await page.getByRole("button", { name: "Got it" }).click();
+  await expect(whatsNewDialog).toBeHidden();
+
+  await page.locator("#ota-reminder-dismiss").click();
+  await expect(reminder).toBeHidden();
+
+  await page.reload();
+  await expect(reminder).toBeHidden();
+});

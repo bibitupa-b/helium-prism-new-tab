@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { fileURLToPath } from "node:url";
 import { languages, resolveLanguage, createTranslator } from "../src/i18n/index.js";
 import { readPreferences } from "../src/lib/model.js";
 import english from "../src/i18n/locales/en.json";
@@ -32,7 +33,7 @@ test("all 37 bundled catalogs are complete and preserve substitutions", async ()
   expect(Object.keys(languages)).toHaveLength(37);
 
   const files = await Array.fromAsync(
-    new Bun.Glob("*.json").scan(new URL("../src/i18n/locales", import.meta.url).pathname),
+    new Bun.Glob("*.json").scan(fileURLToPath(new URL("../src/i18n/locales", import.meta.url))),
   );
 
   expect(files.map((name) => name.replace(".json", "")).sort()).toEqual(

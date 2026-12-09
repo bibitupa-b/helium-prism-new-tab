@@ -16,28 +16,39 @@ const WMO_LABELS = {
   51: "Drizzle",
   53: "Drizzle",
   55: "Drizzle",
+  56: "Freezing drizzle",
+  57: "Freezing drizzle",
   61: "Rain",
   63: "Rain",
   65: "Heavy rain",
+  66: "Freezing rain",
+  67: "Freezing rain",
   71: "Snow",
   73: "Snow",
   75: "Heavy snow",
+  77: "Snow grains",
   80: "Showers",
   81: "Showers",
   82: "Heavy showers",
+  85: "Snow showers",
+  86: "Heavy snow showers",
   95: "Storm",
   96: "Storm",
   99: "Storm",
 };
 
-function describeWeather(code) {
-  return WMO_LABELS[code] ?? "Clear";
+export function describeWeather(code) {
+  return Object.hasOwn(WMO_LABELS, code) ? WMO_LABELS[code] : "Clear";
 }
 
 function readCache() {
   try {
     const parsed = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY));
-    if (!parsed || typeof parsed !== "object") {return null;}
+
+    if (!parsed || typeof parsed !== "object") {
+      return null;
+    }
+
     return parsed;
   } catch {
     return null;
@@ -56,10 +67,14 @@ async function fetchWeatherForCity(city, unit) {
   const geoRes = await fetch(
     `${GEOCODE_URL}?name=${encodeURIComponent(city)}&count=1&language=en&format=json`,
   );
-  if (!geoRes.ok) {return null;}
+
+  if (!geoRes.ok) {
+    return null;
+  }
 
   const geoData = await geoRes.json();
   const place = geoData?.results?.[0];
+
   if (!place || !Number.isFinite(place.latitude) || !Number.isFinite(place.longitude)) {
     return null;
   }
@@ -68,7 +83,10 @@ async function fetchWeatherForCity(city, unit) {
   const forecastRes = await fetch(
     `${FORECAST_URL}?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,weather_code&temperature_unit=${tempUnit}`,
   );
-  if (!forecastRes.ok) {return null;}
+
+  if (!forecastRes.ok) {
+    return null;
+  }
 
   const forecastData = await forecastRes.json();
   const current = forecastData?.current;
@@ -133,7 +151,10 @@ export function createWeather({ element, getPreferences }) {
 
     try {
       const fresh = await fetchWeatherForCity(city, unit);
-      if (currentRequest !== requestId) {return;}
+
+      if (currentRequest !== requestId) {
+        return;
+      }
 
       if (fresh) {
         writeCache(fresh);

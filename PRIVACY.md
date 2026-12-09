@@ -1,6 +1,6 @@
 # Privacy
 
-Helium New Tab stores appearance, language, clock, font, and service-icon preferences, and the
+Helium Prism New Tab stores appearance, language, clock, font, and service-icon preferences, and the
 addresses and names of sites you pin, in local storage within your browser profile. It also
 copies them, except the service-icon choice, to the browser's extension sync storage. If your
 browser syncs extension data through your browser account, those preferences and pinned sites
@@ -44,4 +44,4 @@ navigates to that website. Those destinations have their own privacy policies. T
 preview uses DuckDuckGo because it does not have access to the browser search API.
 
 Uninstalling the extension removes its stored preferences. To report a privacy concern,
-[open an issue](https://github.com/exsesx/helium-new-tab/issues) without including private data.
+[open an issue](https://github.com/bibitupa-b/helium-prism-new-tab/issues) without including private data.

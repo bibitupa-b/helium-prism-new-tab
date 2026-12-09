@@ -1,7 +1,7 @@
 import { PREFERENCES_KEY } from "./model.js";
 
-// Permissions differ per device, so each device keeps its own service-icon choice.
-const DEVICE_KEYS = ["showServiceIcons"];
+// Permissions and update channels differ per device, so each device keeps its own choices.
+const DEVICE_KEYS = ["showServiceIcons", "checkUpdates"];
 // Stay well below chrome.storage.sync's write quota while someone types a font name.
 const WRITE_DELAY = 1000;
 // Names this device in its changes. Local storage is per device, so it is never synced.
@@ -31,13 +31,6 @@ export function mergeSynced(value, local) {
 
   for (const key of DEVICE_KEYS) {
     result[key] = local[key];
-  }
-
-  // shortcut: versions before 1.6.0 drop the background keys they do not know, so a copy
-  // without them keeps this device's background. Remove once no device runs 1.5.0 or older.
-  if (!("backdrop" in value)) {
-    result.backdrop = local.backdrop;
-    result.pageColor = local.pageColor;
   }
 
   return result;

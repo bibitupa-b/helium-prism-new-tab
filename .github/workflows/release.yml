@@ -4,11 +4,7 @@ on:
   push:
     tags: ["v*.*.*"]
 
-permissions:
-  contents: write
-  id-token: write
-  attestations: write
-  pages: write
+permissions: {}
 
 env:
   HUSKY: "0"
@@ -21,18 +17,25 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      pages: write
     outputs:
       has_pages: ${{ steps.check_pages.outputs.exists }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version-file: .bun-version
 
       - run: bun install --frozen-lockfile
 
       - run: bun run lint
+
+      - run: bun run format:check
 
       - run: bun test
 
@@ -53,13 +56,13 @@ jobs:
           fi
 
       - name: Attest ZIP provenance
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
           subject-path: release/*.zip
 
       - name: Attest CRX provenance
         if: steps.check_pages.outputs.exists == 'true'
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
           subject-path: release/*.crx
 
@@ -78,7 +81,7 @@ jobs:
           3. Drag and drop the saved \`.crx\` file onto the extensions page and click **Add extension**.
           4. Your browser will automatically check for signed OTA updates via GitHub Pages (\`updates.xml\`), or click **Update** on the extensions page anytime.
 
-          > **Switching from an unpacked install?** Export your settings in **Customize → Backup & restore → Export JSON**, remove the unpacked extension, install the \`.crx\`, and import your backup.
+          > **Switching from an unpacked install?** Export your settings in **Customize → Backup & restore → Export JSON**, remove the unpacked extension, install the \`.crx\`, and import your backup. Note that local Personal photo wallpapers are not included in v1 JSON backups.
 
           #### Option 2: Unpacked \`.zip\` (Manual)
           1. Download and extract \`helium-prism-new-tab-${VERSION}.zip\`.
@@ -91,11 +94,11 @@ jobs:
 
       - name: Configure GitHub Pages
         if: steps.check_pages.outputs.exists == 'true'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       - name: Upload OTA Pages artifact
         if: steps.check_pages.outputs.exists == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: pages
 
@@ -113,4 +116,4 @@ jobs:
     steps:
       - name: Deploy OTA feed to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

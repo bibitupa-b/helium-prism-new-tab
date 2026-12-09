@@ -4,7 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { refreshBangs } from "../scripts/refresh-bangs.js";
 
-const LICENSE = await Bun.file(new URL("../licenses/bangs-MIT.txt", import.meta.url)).text();
+const LICENSE = (
+  await Bun.file(new URL("../licenses/bangs-MIT.txt", import.meta.url)).text()
+).replaceAll("\r\n", "\n");
 const ENTRY = { s: "Example", ts: ["ex"], u: "https://example.com/?q={searchTerms}" };
 const GENERATED_AT = "2026-09-22T08:00:00.000Z";
 const NOTICES =
@@ -48,7 +50,13 @@ test("refreshes JSONC, preserves all fields, and updates only snapshot metadata"
     return new Response(feed(entries));
   };
 
-  expect(await refreshBangs({ request, root })).toBe(true);
+  expect(
+    await refreshBangs({
+      request,
+      root,
+      format: (items) => `${JSON.stringify(items, null, 2)}\n`,
+    }),
+  ).toBe(true);
 
   const [catalog, notices] = await snapshot();
   expect(JSON.parse(catalog)).toEqual(entries);

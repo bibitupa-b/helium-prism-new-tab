@@ -6,7 +6,11 @@ import {
   UPDATE_STATUS,
   validateLatestPayload,
 } from "../src/lib/updater.js";
-import { resolveWhatsNewEntry, shouldShowWhatsNew } from "../src/lib/whats-new.js";
+import {
+  hasWhatsNewEntry,
+  resolveWhatsNewEntry,
+  shouldShowWhatsNew,
+} from "../src/lib/whats-new.js";
 
 function memoryStorage() {
   const map = new Map();
@@ -156,12 +160,34 @@ test("shows What's new dialog strictly once on upgrade and never on brand-new in
     "1.1.0": { items: ["Clock position"] },
   };
 
+  expect(hasWhatsNewEntry(catalog, "1.2.0")).toBe(true);
+  expect(hasWhatsNewEntry(catalog, "1.2.1")).toBe(false);
+  expect(hasWhatsNewEntry(catalog, "toString")).toBe(false);
+
+  expect(
+    shouldShowWhatsNew({
+      currentVersion: "1.2.1",
+      lastSeenVersion: "1.2.0",
+      hasExistingPreferences: true,
+      catalog,
+    }),
+  ).toBe(false);
+
+  expect(
+    shouldShowWhatsNew({
+      currentVersion: "1.2.0",
+      lastSeenVersion: "1.1.0",
+      hasExistingPreferences: true,
+      catalog,
+    }),
+  ).toBe(true);
+
   expect(resolveWhatsNewEntry(catalog, "1.2.0")).toEqual({
     version: "1.2.0",
     items: ["OTA updates"],
   });
-  expect(resolveWhatsNewEntry(catalog, "1.3.0")).toEqual({
-    version: "1.3.0",
+  expect(resolveWhatsNewEntry(catalog, "1.2.1")).toEqual({
+    version: "1.2.0",
     items: ["OTA updates"],
   });
 });

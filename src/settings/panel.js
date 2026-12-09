@@ -711,9 +711,18 @@ export function createSettings({
     find("clock-summary").textContent = clockParts.join(" · ") || "—";
 
     const widgetParts = [];
-    if (preferences.showScratchpad) {widgetParts.push("Notes");}
-    if (preferences.showPomodoro) {widgetParts.push("Focus");}
-    if (preferences.showWeather) {widgetParts.push("Weather");}
+
+    if (preferences.showScratchpad) {
+      widgetParts.push("Notes");
+    }
+
+    if (preferences.showPomodoro) {
+      widgetParts.push("Focus");
+    }
+
+    if (preferences.showWeather) {
+      widgetParts.push("Weather");
+    }
     find("widget-summary").textContent = widgetParts.join(" · ") || "Off";
     find("weather-city-row").hidden = !preferences.showWeather;
     find("weather-unit-row").hidden = !preferences.showWeather;
@@ -781,7 +790,9 @@ export function createSettings({
   backupFileInput.addEventListener("change", async () => {
     const file = backupFileInput.files?.[0];
     backupFileInput.value = "";
-    if (!file) {return;}
+    if (!file) {
+      return;
+    }
 
     try {
       const text = await file.text();

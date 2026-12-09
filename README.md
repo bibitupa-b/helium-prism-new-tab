@@ -33,7 +33,7 @@ A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — comb
 - **Quick Scratchpad (`Alt+N`):** Slide-over monospace notepad with debounced autosave across open new tabs (`chrome.storage.local`), live word & character counter, **Copy**, and 2-step safe **Clear**.
 - **Synced Focus / Pomodoro Timer:** Compact top-left pill (`25:00`) that expands on click with **Start/Pause**, **Reset**, **Focus/Break** mode switching, customizable durations (`5–90 min` / `1–30 min`), live tab-title countdown (`24:15 · Focus`), cross-tab timestamp sync, and a gentle optional Web Audio chime.
 - **Privacy-First Weather (Off by Default):** Optional inline readout beside the date (`Tuesday, December 8 · 14°C Clear`). Zero network requests until enabled with a manual city; fetches via [Open-Meteo](https://open-meteo.com/) with 30-minute local caching, `°C`/`°F` selector, zero API keys, and zero geolocation.
-- **JSON Backup & Restore:** 1-click **Export JSON** and schema-validated **Import JSON** in **Customize → Backup & restore** covering all preferences, pinned sites, fonts, widgets, and scratchpad notes.
+- **JSON Backup & Restore:** 1-click **Export JSON** and schema-validated **Import JSON** in **Customize → Backup & restore** covering all preferences, pinned sites, fonts, widgets, and scratchpad notes *(note: personal wallpaper photos stored locally in OPFS are not included in v1 JSON backups and need to be re-selected after reinstalling)*.
 - **GitHub OTA Auto-Updates & What’s New:** Signed **CRX3** builds auto-update natively via GitHub Pages (`updates.xml`). Unpacked installs stay strictly offline by default with a dismissible **Auto-update off** pill next to **Customize**, manual/opt-in daily checks in **Customize → Updates**, and a one-time offline **What’s new** modal after updates.
 
 ### Appearance & Performance
@@ -52,7 +52,7 @@ A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — comb
 4. Open a new tab and confirm keeping the new-tab change.
 5. Your browser now receives signed OTA updates automatically from GitHub Pages (`updates.xml`, permanent Extension ID: `mdggfngopaambloccjenlcicfjodkghd`), or you can click **Update** on `helium://extensions` anytime.
 
-> **Migrating from an unpacked ZIP install?** Export your setup first in **Customize → Backup & restore → Export JSON**, remove the unpacked extension, install the `.crx`, and import your JSON backup.
+> **Migrating from an unpacked ZIP install?** Export your setup first in **Customize → Backup & restore → Export JSON**, remove the unpacked extension, install the `.crx`, and import your JSON backup. Note that local **Personal photo** wallpapers are not included in v1 JSON backups, so keep your original image file handy if you use one.
 
 ### Option 2: Unpacked `.zip` (Manual)
 1. Download `helium-prism-new-tab-<version>.zip` from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** and extract it.

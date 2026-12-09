@@ -11,7 +11,7 @@ for (const file of files.filter((entry) => entry.isFile())) {
 }
 
 const { version } = await Bun.file(join(dist, "manifest.json")).json();
-const zip = await stat(`release/helium-new-tab-${version}.zip`);
+const zip = await stat(`release/helium-prism-new-tab-${version}.zip`);
 const context = await chromium.launchPersistentContext("", {
   channel: "chromium",
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,

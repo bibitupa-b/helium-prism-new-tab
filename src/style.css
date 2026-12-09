@@ -958,10 +958,9 @@ kbd {
   background: #fbfcff;
 }
 
-:root[data-backdrop="shimmer"][data-accent-mode="monochrome"]:not([data-wallpaper]):is(
-    [data-shimmer-intro],
-    :has(#shimmer)
-  )
+:root[data-backdrop="shimmer"][data-accent-mode="monochrome"][data-shimmer-mode="auto"]:not(
+    [data-wallpaper]
+  ):is([data-shimmer-intro], :has(#shimmer))
   body {
   background: #f9f9fa;
 }
@@ -975,7 +974,7 @@ kbd {
     background: #0e1123;
   }
 
-  :root[data-backdrop="shimmer"][data-accent-mode="monochrome"]:not(
+  :root[data-backdrop="shimmer"][data-accent-mode="monochrome"][data-shimmer-mode="auto"]:not(
       [data-theme="light"],
       [data-wallpaper]
     ):is([data-shimmer-intro], :has(#shimmer))
@@ -992,7 +991,7 @@ kbd {
   background: #0e1123;
 }
 
-:root[data-theme="dark"][data-backdrop="shimmer"][data-accent-mode="monochrome"]:not(
+:root[data-theme="dark"][data-backdrop="shimmer"][data-accent-mode="monochrome"][data-shimmer-mode="auto"]:not(
     [data-wallpaper]
   ):is([data-shimmer-intro], :has(#shimmer))
   body {
@@ -1022,12 +1021,18 @@ kbd {
 
 /* --- Ported from custom-helium-start (Repo 1 + Repo 3 integration) --- */
 
+:root[data-show3d-logo="true"] .helium-logo,
 .helium-logo.has-3d-logo {
   width: 96px;
   height: 96px;
   margin-bottom: 18px;
   display: grid;
   place-items: center;
+}
+
+:root[data-show3d-logo="true"] .helium-logo > svg {
+  width: 56px;
+  height: 56px;
 }
 
 .helium-logo.has-3d-logo > svg {
@@ -1165,12 +1170,14 @@ kbd {
 .tab-tray {
   --tray-cols: 4;
   width: 94%;
+  min-height: 52px;
   margin: -6px auto 0;
   padding: 11px 6px 6px;
   position: relative;
   z-index: 10;
   display: grid;
   grid-template-columns: repeat(var(--tray-cols), minmax(0, 1fr));
+  align-content: start;
   gap: 4px;
   overflow: hidden;
   border-radius: 0 0 18px 18px;
@@ -1209,6 +1216,7 @@ kbd {
 
 :root[data-show-search-bar="false"] .tab-tray {
   width: 100%;
+  min-height: 48px;
   margin-top: 0;
   padding: 6px;
   border-radius: 16px;
@@ -1229,6 +1237,7 @@ kbd {
 
 .tab-link {
   min-width: 0;
+  min-height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1237,6 +1246,7 @@ kbd {
   border-radius: 11px;
   color: var(--secondary);
   font-size: 12px;
+  line-height: 16px;
   font-weight: 500;
   text-decoration: none;
   position: relative;
@@ -1997,7 +2007,7 @@ kbd {
   min-width: 0;
 }
 
-.whats-new-heading h1 {
+.whats-new-heading h2 {
   margin: 0;
   min-height: 0;
   font-family: var(--interface-font, system-ui, sans-serif);

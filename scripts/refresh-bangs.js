@@ -10,7 +10,28 @@ function checksum(entries) {
   return new Bun.CryptoHasher("sha256").update(JSON.stringify(entries)).digest("hex");
 }
 
-export async function refreshBangs({ request = fetch, root = ROOT, check = false } = {}) {
+async function formatWithOxfmt(entries) {
+  const formatter = Bun.spawn(
+    [process.execPath, "run", "oxfmt", "--stdin-filepath", "src/data/bangs.json"],
+    {
+      cwd: ROOT,
+      stdin: new Blob([JSON.stringify(entries)]),
+      stdout: "pipe",
+      stderr: "inherit",
+    },
+  );
+  const formatted = await new Response(formatter.stdout).text();
+  assert.equal(await formatter.exited, 0, "Catalog formatting failed");
+
+  return formatted;
+}
+
+export async function refreshBangs({
+  request = fetch,
+  root = ROOT,
+  check = false,
+  format = formatWithOxfmt,
+} = {}) {
   const response = await request(CATALOG_URL, { signal: AbortSignal.timeout(30_000) });
   assert(response.ok, `Bang catalog download failed: HTTP ${response.status}`);
 
@@ -25,7 +46,10 @@ export async function refreshBangs({ request = fetch, root = ROOT, check = false
     .match(/^\/\/ MIT License\n(?:\/\/[^\n]*\n)*/m)?.[0]
     .replace(/^\/\/ ?/gm, "")
     .trim();
-  const savedLicense = await Bun.file(join(root, "licenses/bangs-MIT.txt")).text();
+  const savedLicense = (await Bun.file(join(root, "licenses/bangs-MIT.txt")).text()).replaceAll(
+    "\r\n",
+    "\n",
+  );
   assert.equal(
     license,
     savedLicense.trim(),
@@ -63,17 +87,7 @@ export async function refreshBangs({ request = fetch, root = ROOT, check = false
     `downloaded on ${downloadedOn}. Its generation timestamp is \`${generatedAt}\`.`,
   );
 
-  const formatter = Bun.spawn(
-    [process.execPath, "run", "oxfmt", "--stdin-filepath", "src/data/bangs.json"],
-    {
-      cwd: ROOT,
-      stdin: new Blob([JSON.stringify(entries)]),
-      stdout: "pipe",
-      stderr: "inherit",
-    },
-  );
-  const formatted = await new Response(formatter.stdout).text();
-  assert.equal(await formatter.exited, 0, "Catalog formatting failed");
+  const formatted = await format(entries);
 
   await Bun.write(catalogPath, formatted);
   await Bun.write(noticesPath, updatedNotices);

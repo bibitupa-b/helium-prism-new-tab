@@ -270,9 +270,13 @@ const searchWrapper = document.querySelector(".search-wrapper");
 
 document.addEventListener("keydown", (event) => {
   if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === "n") {
-    if (!preferences.showScratchpad) {return;}
+    if (!preferences.showScratchpad) {
+      return;
+    }
+
     event.preventDefault();
     scratchpad.toggle();
+
     return;
   }
 
@@ -597,14 +601,7 @@ function updatePreference(key, value) {
   preferenceChanges++;
 
   if (key === "language") {
-    void updateLanguage().then(() => {
-  syncOtaReminder();
-  whatsNew.checkAndShowOnStartup(hadStoredPreferences);
-
-  if (preferences.checkUpdates) {
-    void runUpdateCheck({ force: false });
-  }
-});
+    void updateLanguage();
   } else if (key.endsWith("Font")) {
     applyAppearance(preferences);
   } else {
@@ -831,13 +828,6 @@ async function updateLanguage(updateAppearance = false) {
 
 window.addEventListener("languagechange", () => {
   if (preferences.language === "auto") {
-    void updateLanguage().then(() => {
-  syncOtaReminder();
-  whatsNew.checkAndShowOnStartup(hadStoredPreferences);
-
-  if (preferences.checkUpdates) {
-    void runUpdateCheck({ force: false });
-  }
-});
+    void updateLanguage();
   }
 });

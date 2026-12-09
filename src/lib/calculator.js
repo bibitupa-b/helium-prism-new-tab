@@ -53,13 +53,19 @@ function tokenize(source) {
       while (i < source.length && (/\d/.test(source[i]) || source[i] === ".")) {
         if (source[i] === ".") {
           dots++;
-          if (dots > 1) {return null;}
+
+          if (dots > 1) {
+            return null;
+          }
         }
         numStr += source[i++];
       }
 
       const value = Number(numStr);
-      if (!Number.isFinite(value)) {return null;}
+
+      if (!Number.isFinite(value)) {
+        return null;
+      }
 
       // Support trailing % as divide by 100 (e.g. 200 * 15%)
       if (source[i] === "%" && (i + 1 === source.length || /[\s+\-*/^)]/.test(source[i + 1]))) {
@@ -94,12 +100,19 @@ function parseTokens(tokens) {
 
   function parseExpression() {
     let left = parseTerm();
-    if (left === null) {return null;}
+
+    if (left === null) {
+      return null;
+    }
 
     while (peek()?.type === "op" && (peek().value === "+" || peek().value === "-")) {
       const op = consume().value;
       const right = parseTerm();
-      if (right === null) {return null;}
+
+      if (right === null) {
+        return null;
+      }
+
       left = op === "+" ? left + right : left - right;
     }
 
@@ -108,7 +121,10 @@ function parseTokens(tokens) {
 
   function parseTerm() {
     let left = parsePower();
-    if (left === null) {return null;}
+
+    if (left === null) {
+      return null;
+    }
 
     while (
       peek()?.type === "op" &&
@@ -116,10 +132,15 @@ function parseTokens(tokens) {
     ) {
       const op = consume().value;
       const right = parsePower();
-      if (right === null) {return null;}
+
+      if (right === null) {
+        return null;
+      }
+
       if ((op === "/" || op === "%") && right === 0) {
         return null;
       }
+
       if (op === "*") {
         left *= right;
       } else if (op === "/") {
@@ -134,12 +155,19 @@ function parseTokens(tokens) {
 
   function parsePower() {
     const base = parseUnary();
-    if (base === null) {return null;}
+
+    if (base === null) {
+      return null;
+    }
 
     if (peek()?.type === "op" && peek().value === "^") {
       consume();
       const exponent = parsePower();
-      if (exponent === null) {return null;}
+
+      if (exponent === null) {
+        return null;
+      }
+
       return base ** exponent;
     }
 
@@ -150,7 +178,11 @@ function parseTokens(tokens) {
     if (peek()?.type === "op" && (peek().value === "+" || peek().value === "-")) {
       const op = consume().value;
       const operand = parseUnary();
-      if (operand === null) {return null;}
+
+      if (operand === null) {
+        return null;
+      }
+
       return op === "-" ? -operand : operand;
     }
 
@@ -159,36 +191,62 @@ function parseTokens(tokens) {
 
   function parsePrimary() {
     const token = peek();
-    if (!token) {return null;}
+
+    if (!token) {
+      return null;
+    }
 
     if (token.type === "num") {
       consume();
+
       return token.value;
     }
 
     if (token.type === "paren" && token.value === "(") {
       consume();
       const inner = parseExpression();
-      if (inner === null) {return null;}
-      if (peek()?.type !== "paren" || peek().value !== ")") {return null;}
+
+      if (inner === null) {
+        return null;
+      }
+
+      if (peek()?.type !== "paren" || peek().value !== ")") {
+        return null;
+      }
+
       consume();
+
       return inner;
     }
 
     if (token.type === "ident") {
       consume();
+
       if (Object.hasOwn(CONSTANTS, token.value)) {
         return CONSTANTS[token.value];
       }
+
       if (Object.hasOwn(FUNCTIONS, token.value)) {
-        if (peek()?.type !== "paren" || peek().value !== "(") {return null;}
+        if (peek()?.type !== "paren" || peek().value !== "(") {
+          return null;
+        }
+
         consume();
         const arg = parseExpression();
-        if (arg === null) {return null;}
-        if (peek()?.type !== "paren" || peek().value !== ")") {return null;}
+
+        if (arg === null) {
+          return null;
+        }
+
+        if (peek()?.type !== "paren" || peek().value !== ")") {
+          return null;
+        }
+
         consume();
+
         return FUNCTIONS[token.value](arg);
       }
+
       return null;
     }
 
@@ -204,8 +262,13 @@ function parseTokens(tokens) {
 }
 
 export function formatCalculation(value) {
-  if (!Number.isFinite(value)) {return "";}
-  if (Object.is(value, -0) || Math.abs(value) < 1e-12) {return "0";}
+  if (!Number.isFinite(value)) {
+    return "";
+  }
+
+  if (Object.is(value, -0) || Math.abs(value) < 1e-12) {
+    return "0";
+  }
 
   // Clean IEEE-754 noise (e.g. 0.1 + 0.2 -> 0.3)
   const rounded = Number(value.toPrecision(12));
@@ -219,15 +282,22 @@ export function formatCalculation(value) {
 }
 
 export function evaluateExpression(rawInput) {
-  if (typeof rawInput !== "string") {return null;}
+  if (typeof rawInput !== "string") {
+    return null;
+  }
 
   const trimmed = rawInput.trim();
-  if (!trimmed || trimmed.length > MAX_EXPRESSION_LENGTH) {return null;}
+
+  if (!trimmed || trimmed.length > MAX_EXPRESSION_LENGTH) {
+    return null;
+  }
 
   const explicit = trimmed.startsWith("=");
   const expr = (explicit ? trimmed.slice(1) : trimmed).trim();
 
-  if (!expr) {return null;}
+  if (!expr) {
+    return null;
+  }
 
   // Avoid triggering on plain dates, IP addresses, or single bare numbers unless prefixed with "="
   if (!explicit && (IP_OR_DATE_RE.test(expr) || !OPERATOR_OR_FUNC_RE.test(expr))) {
@@ -241,19 +311,32 @@ export function evaluateExpression(rawInput) {
   );
 
   const tokens = tokenize(normalized);
-  if (!tokens || tokens.length === 0) {return null;}
+
+  if (!tokens || tokens.length === 0) {
+    return null;
+  }
 
   // Require at least one operator/function/constant so bare "-5" or "42" isn't noisy without "="
-  if (!explicit && tokens.length < 2) {return null;}
+  if (!explicit && tokens.length < 2) {
+    return null;
+  }
 
   const value = parseTokens(tokens);
-  if (value === null) {return null;}
+
+  if (value === null) {
+    return null;
+  }
 
   const raw = formatCalculation(value);
-  if (!raw) {return null;}
+
+  if (!raw) {
+    return null;
+  }
 
   // Skip echoing identical bare numbers when not explicit
-  if (!explicit && raw === expr) {return null;}
+  if (!explicit && raw === expr) {
+    return null;
+  }
 
   return {
     expression: expr,

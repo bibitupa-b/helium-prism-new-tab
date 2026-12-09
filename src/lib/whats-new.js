@@ -22,12 +22,27 @@ export function writeLastSeenVersion(version, storage = globalThis.localStorage)
   }
 }
 
+export function hasWhatsNewEntry(catalog, version) {
+  return Boolean(
+    catalog &&
+    typeof catalog === "object" &&
+    Object.hasOwn(catalog, version) &&
+    Array.isArray(catalog[version]?.items) &&
+    catalog[version].items.length > 0,
+  );
+}
+
 export function shouldShowWhatsNew({
   currentVersion,
   lastSeenVersion,
   hasExistingPreferences,
+  catalog,
 }) {
   if (!currentVersion || !/^\d+\.\d+\.\d+/.test(currentVersion)) {
+    return false;
+  }
+
+  if (catalog && !hasWhatsNewEntry(catalog, currentVersion)) {
     return false;
   }
 
@@ -44,18 +59,20 @@ export function resolveWhatsNewEntry(catalog, version) {
     return null;
   }
 
-  if (Object.hasOwn(catalog, version)) {
-    return { version, items: catalog[version].items ?? [] };
+  if (hasWhatsNewEntry(catalog, version)) {
+    return { version, items: catalog[version].items };
   }
 
-  const versions = Object.keys(catalog).sort((a, b) => compareSemver(b, a));
+  const versions = Object.keys(catalog)
+    .filter((key) => hasWhatsNewEntry(catalog, key))
+    .sort((a, b) => compareSemver(b, a));
   const fallback = versions[0];
 
   if (!fallback) {
     return null;
   }
 
-  return { version, items: catalog[fallback].items ?? [] };
+  return { version: fallback, items: catalog[fallback].items };
 }
 
 function attachLightDismissFallback(dialog) {
@@ -114,14 +131,15 @@ export function createWhatsNewDialog({
 
   function render() {
     const entry = resolveWhatsNewEntry(catalog, currentVersion);
+    const displayVersion = entry?.version || currentVersion;
     const items = entry?.items ?? [];
 
     if (versionEl) {
-      versionEl.textContent = `v${currentVersion}`;
+      versionEl.textContent = `v${displayVersion}`;
     }
 
     if (releaseLinkEl) {
-      releaseLinkEl.href = `${REPO_RELEASES_URL}/tag/v${currentVersion}`;
+      releaseLinkEl.href = `${REPO_RELEASES_URL}/tag/v${displayVersion}`;
     }
 
     if (listEl) {
@@ -148,9 +166,9 @@ export function createWhatsNewDialog({
   function checkAndShowOnStartup(hasExistingPreferences) {
     const lastSeenVersion = readLastSeenVersion(storage);
 
-    if (shouldShowWhatsNew({ currentVersion, lastSeenVersion, hasExistingPreferences })) {
+    if (shouldShowWhatsNew({ currentVersion, lastSeenVersion, hasExistingPreferences, catalog })) {
       open();
-    } else if (!lastSeenVersion) {
+    } else if (lastSeenVersion !== currentVersion) {
       writeLastSeenVersion(currentVersion, storage);
     }
   }

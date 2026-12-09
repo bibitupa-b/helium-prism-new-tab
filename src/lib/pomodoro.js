@@ -20,7 +20,10 @@ function formatClock(ms) {
 function playGentleChime() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) {return;}
+
+    if (!AudioCtx) {
+      return;
+    }
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
 
@@ -51,7 +54,10 @@ function playGentleChime() {
 
 function normalizeState(raw, focusMs, breakMs) {
   const next = { ...DEFAULT_STATE, remainingMs: focusMs };
-  if (!raw || typeof raw !== "object") {return next;}
+
+  if (!raw || typeof raw !== "object") {
+    return next;
+  }
 
   if (raw.mode === "focus" || raw.mode === "break") {
     next.mode = raw.mode;

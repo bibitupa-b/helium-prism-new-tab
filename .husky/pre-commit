@@ -1,1 +1,8 @@
-bun x lint-staged
+if command -v bun >/dev/null 2>&1; then
+  bun x lint-staged
+elif command -v npx >/dev/null 2>&1; then
+  npx -y bun@1.4.5 x lint-staged
+else
+  echo "Bun is required for pre-commit checks (set HUSKY=0 to skip)." >&2
+  exit 1
+fi

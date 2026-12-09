@@ -111,7 +111,7 @@ function buildPagesIndexHtml({ version, tag, releaseUrl, crxUrl, zipUrl }) {
       <h1>Helium Prism New Tab (${tag})</h1>
       <p>Self-hosted OTA update feed for Helium and Chromium browsers.</p>
       <ul>
-        <li><a href="${crxUrl}">Download CRX (${version}) — auto-updating</a></li>
+        <li><a href="${crxUrl}">Download CRX (${version}) — auto-updating</a> <em>(Right-click &rarr; Save link as&hellip;, then drag onto helium://extensions)</em></li>
         <li><a href="${zipUrl}">Download ZIP (${version}) — unpacked</a></li>
         <li><a href="${releaseUrl}">GitHub Release Notes</a></li>
         <li><a href="./updates.xml">updates.xml</a> · <a href="./latest.json">latest.json</a></li>

@@ -73,9 +73,9 @@ jobs:
           ### Installation
 
           #### Option 1: Signed \`.crx\` with Automatic GitHub OTA Updates (Recommended for Helium / Chromium)
-          1. Download \`helium-prism-new-tab-${VERSION}.crx\` from the assets below.
+          1. **Right-click** \`helium-prism-new-tab-${VERSION}.crx\` in the assets below and choose **Save link as…** (do **not** left-click the link directly, or Chromium will intercept it and show \`CRX_REQUIRED_PROOF_MISSING\`).
           2. Open \`helium://extensions\` (or \`chrome://extensions\`) and enable **Developer mode**.
-          3. Drag and drop the \`.crx\` file onto the extensions page and click **Add extension**.
+          3. Drag and drop the saved \`.crx\` file onto the extensions page and click **Add extension**.
           4. Your browser will automatically check for signed OTA updates via GitHub Pages (\`updates.xml\`), or click **Update** on the extensions page anytime.
 
           > **Switching from an unpacked install?** Export your settings in **Customize → Backup & restore → Export JSON**, remove the unpacked extension, install the \`.crx\`, and import your backup.

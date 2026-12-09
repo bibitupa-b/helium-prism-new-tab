@@ -45,9 +45,10 @@ A fast, zero-bloat New Tab extension for **Helium** (and Chromium 117+) — comb
 ## Installation
 
 ### Option 1: Signed `.crx` with GitHub OTA Auto-Updates (Recommended for Helium / Chromium)
-1. Download `helium-prism-new-tab-<version>.crx` from **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)** (or via the **[OTA download page](https://bibitupa-b.github.io/helium-prism-new-tab/)**).
+1. Go to **[Releases](https://github.com/bibitupa-b/helium-prism-new-tab/releases/latest)**, **right-click** `helium-prism-new-tab-<version>.crx` and choose **Save link as…** to save it to disk.
+   > **Important:** Do **not** left-click the `.crx` link directly — Chromium intercepts left-clicks on `.crx` links and shows `CRX_REQUIRED_PROOF_MISSING`. Always use **Right-click → Save link as…**.
 2. Open `helium://extensions` (or `chrome://extensions`) and enable **Developer mode** (top-right toggle).
-3. Drag and drop the downloaded `.crx` file onto the extensions page and click **Add extension**.
+3. Drag and drop the saved `.crx` file onto the extensions page and click **Add extension**.
 4. Open a new tab and confirm keeping the new-tab change.
 5. Your browser now receives signed OTA updates automatically from GitHub Pages (`updates.xml`, permanent Extension ID: `mdggfngopaambloccjenlcicfjodkghd`), or you can click **Update** on `helium://extensions` anytime.
 
